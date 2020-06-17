@@ -52,7 +52,7 @@ const styles = (theme) =>
 			marginBottom : theme.spacing(3)
 		}
 	});
-const eduMeetUrl='https://edumeet.org';
+const cetiMeetUrl='https://ceti.systems';
 const About = ({
 	aboutOpen,
 	handleCloseAbout,
@@ -75,25 +75,26 @@ const About = ({
 			</DialogTitle>
 			<DialogContent dividers>
 				<DialogContentText paragraph>
-					Contributions to this work were made on behalf of the GÉANT
-					project, a project that has received funding from the
-					European Union’s Horizon 2020 research and innovation
-					programme under Grant Agreement No. 731122 (GN4-2).
-					On behalf of GÉANT project, GÉANT Association is the sole
-					owner of the copyright in all material which was developed
-					by a member of the GÉANT project.
+					<FormattedMessage
+						id='room.room.about-description-1'
+						defaultMessage='CETI as a socially responsible company; in this time of global emergency where technology can contribute to a great extent to the fulfillment of distancing measures, through video-conferences.'
+					/>
 				</DialogContentText>
 				<DialogContentText paragraph>
-					GÉANT Vereniging (Association) is registered with the
-					Chamber of Commerce in Amsterdam with registration number
-					40535155 and operates in the UK as a branch of GÉANT
-					Vereniging. Registered office: Hoekenrode 3, 1102BR
-					Amsterdam, The Netherlands. UK branch address: City House,
-					126-130 Hills Road, Cambridge CB2 1PQ, UK.
+					<FormattedMessage
+						id='room.room.about-description-2'
+						defaultMessage='CETI Meet allows you to conduct video conferences without time limits or users, and totally free. It is a perfect solution for telepresence in work environments, virtual classes for educational institutes or conferences with your relatives.'
+					/>
+				</DialogContentText>
+				<DialogContentText paragraph>
+					<FormattedMessage
+						id='room.room.about-description-3'
+						defaultMessage='CETI Meet application is in beta version, use it under your responsibility. If you have suggestions and / or comments do not hesitate to send them by entering our website.'
+					/>
 				</DialogContentText>
 				<DialogContentText align='center' paragraph>
-					<Link href={eduMeetUrl} target='_blank' rel='noreferrer' color='secondary' variant='h6'>
-						{eduMeetUrl}
+					<Link href={cetiMeetUrl} target='_blank' rel='noreferrer' color='secondary' variant='h6'>
+						{cetiMeetUrl}
 					</Link>
 				</DialogContentText>
 				<DialogContentText align='center' variant='body2'>
