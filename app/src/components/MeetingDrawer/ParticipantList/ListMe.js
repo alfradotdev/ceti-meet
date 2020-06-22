@@ -16,7 +16,7 @@ const styles = (theme) =>
 		root :
 		{
 			width    : '100%',
-			overflow : 'hidden',
+			overflow : 'visible',
 			cursor   : 'auto',
 			display  : 'flex'
 		},

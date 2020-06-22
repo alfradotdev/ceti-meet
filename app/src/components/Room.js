@@ -23,6 +23,7 @@ import FullScreenView from './VideoContainers/FullScreenView';
 import VideoWindow from './VideoWindow/VideoWindow';
 import LockDialog from './AccessControl/LockDialog/LockDialog';
 import Settings from './Settings/Settings';
+import Confirm from './General/Confirm';
 import TopBar from './Controls/TopBar';
 import WakeLock from 'react-wakelock-react16';
 import ExtraVideo from './Controls/ExtraVideo';
@@ -275,6 +276,10 @@ class Room extends React.PureComponent
 
 				{ room.settingsOpen &&
 					<Settings />
+				}
+
+				{ room.confirmOpen &&
+					<Confirm />
 				}
 
 				{ room.extraVideoOpen &&

@@ -108,17 +108,6 @@ const SpeakerPeer = (props) =>
 				style={spacingStyle}
 			>
 				<div className={classnames(classes.viewContainer)} style={style}>
-					{ !videoVisible &&
-						<div className={classes.videoInfo}>
-							<p>
-								<FormattedMessage
-									id='room.videoPaused'
-									defaultMessage='This video is paused'
-								/>
-							</p>
-						</div>
-					}
-
 					<VideoView
 						advancedMode={advancedMode}
 						peer={peer}

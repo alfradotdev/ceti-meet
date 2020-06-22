@@ -64,6 +64,12 @@ export const setSettingsOpen = (settingsOpen) =>
 		payload : { settingsOpen }
 	});
 
+export const setConfirmOpen = (confirmOpen) =>
+	({
+		type    : 'SET_CONFIRM_OPEN',
+		payload : { confirmOpen }
+	});
+
 export const setExtraVideoOpen = (extraVideoOpen) =>
 	({
 		type    : 'SET_EXTRA_VIDEO_OPEN',

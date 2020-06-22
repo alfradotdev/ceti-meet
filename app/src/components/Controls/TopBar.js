@@ -36,11 +36,14 @@ import PeopleIcon from '@material-ui/icons/People';
 import LockIcon from '@material-ui/icons/Lock';
 import LockOpenIcon from '@material-ui/icons/LockOpen';
 import VideoCallIcon from '@material-ui/icons/VideoCall';
-import Button from '@material-ui/core/Button';
 import Tooltip from '@material-ui/core/Tooltip';
 import MoreIcon from '@material-ui/icons/MoreVert';
 import HelpIcon from '@material-ui/icons/Help';
 import InfoIcon from '@material-ui/icons/Info';
+import { CallEnd } from '@material-ui/icons';
+import Fab from '@material-ui/core/Fab';
+import PanIcon from '@material-ui/icons/PanTool';
+import ConfirmButton from '../General/ConfirmButton';
 
 const styles = (theme) =>
 	({
@@ -138,6 +141,15 @@ const styles = (theme) =>
 		moreAction :
 		{
 			margin : theme.spacing(0.5, 0, 0.5, 1.5)
+		},
+		leaveRoom :
+		{
+			margin          : theme.spacing(1, 0),
+			padding         : theme.spacing(0, 1),
+			backgroundColor :	'red',
+			width        			: '30px',
+			height       			: '30px',
+			borderRadius 			: '15px'
 		}
 	});
 
@@ -224,6 +236,7 @@ const TopBar = (props) =>
 		fullscreen,
 		onFullscreen,
 		setSettingsOpen,
+		setConfirmOpen,
 		setExtraVideoOpen,
 		setHelpOpen,
 		setAboutOpen,
@@ -308,7 +321,7 @@ const TopBar = (props) =>
 						color='inherit'
 						noWrap
 					>
-						{ window.config.title ? window.config.title : 'Multiparty meeting' }
+						{ window.config.title ? window.config.title : 'CETI Meet' }
 					</Typography>
 					<div className={classes.grow} />
 					<div className={classes.sectionDesktop}>
@@ -509,23 +522,35 @@ const TopBar = (props) =>
 						</IconButton>
 					</div>
 					<div className={classes.divider} />
-					<Button
+					<IconButton
 						aria-label={intl.formatMessage({
-							id             : 'label.leave',
+							id             : 'tooltip.leave',
 							defaultMessage : 'Leave'
 						})}
-						className={classes.actionButton}
-						variant='contained'
-						color='secondary'
-						onClick={() => roomClient.close()}
+						className={classes.leaveRoom}
+						color='inherit'
 					>
-						<FormattedMessage
-							id='label.leave'
-							defaultMessage='Leave'
+						<ConfirmButton
+							onClick={{
+								'leave' : () => { roomClient.close(); },
+								'share' : () =>
+								{
+									const aux = document.createElement('input');
+
+									aux.setAttribute('value', window.location.href);
+									document.body.appendChild(aux);
+									aux.select();
+									document.execCommand('copy');
+									document.body.removeChild(aux);
+
+									setConfirmOpen(window.location.href);
+								}
+							}}
 						/>
-					</Button>
+					</IconButton>
 				</Toolbar>
 			</AppBar>
+
 			<Popover
 				anchorEl={anchorEl}
 				anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
@@ -784,6 +809,7 @@ TopBar.propTypes =
 	onFullscreen         : PropTypes.func.isRequired,
 	setToolbarsVisible   : PropTypes.func.isRequired,
 	setSettingsOpen      : PropTypes.func.isRequired,
+	setConfirmOpen       : PropTypes.func.isRequired,
 	setExtraVideoOpen    : PropTypes.func.isRequired,
 	setHelpOpen          : PropTypes.func.isRequired,
 	setAboutOpen         : PropTypes.func.isRequired,
@@ -840,6 +866,10 @@ const mapDispatchToProps = (dispatch) =>
 		setSettingsOpen : (settingsOpen) =>
 		{
 			dispatch(roomActions.setSettingsOpen(settingsOpen));
+		},
+		setConfirmOpen : (confirmOpen) =>
+		{
+			dispatch(roomActions.setConfirmOpen(confirmOpen));
 		},
 		setExtraVideoOpen : (extraVideoOpen) =>
 		{

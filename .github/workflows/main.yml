@@ -18,14 +18,14 @@ jobs:
     steps:
     - uses: actions/checkout@v2
       with:
-          path: multiparty-meeting
+          path: ceti-meet
     - name: Use Node.js ${{ matrix.node-version }}
       uses: actions/setup-node@v1
       with:
         node-version: ${{ matrix.node-version }}
     - run: |
         sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install jq npm build-essential || true
-        cd multiparty-meeting
+        cd ceti-meet
         cp server/config/config.example.js server/config/config.js
         cp app/public/config/config.example.js app/public/config/config.js
         cd app
@@ -40,41 +40,41 @@ jobs:
         mkdir -p /home/runner/package
         cd /home/runner/package
         mkdir DEBIAN
-        mkdir -p usr/local/src/multiparty-meeting/server
+        mkdir -p usr/local/src/ceti-meet/server
         mkdir -p etc/systemd/system/
         tar -xf /home/runner/work/***/***/***/server/***-server-$VERSION.tgz package/ 1>/dev/null 2>/dev/null || true
-        mv package/* usr/local/src/multiparty-meeting/server/
+        mv package/* usr/local/src/ceti-meet/server/
         mv /home/runner/work/***/***/***/*.service etc/systemd/system/
         rm -rf package
         touch DEBIAN/md5sums
         touch DEBIAN/md5sums
         touch DEBIAN/control
         find . -type f ! -regex '.*.hg.*' ! -regex '.*?debian-binary.*' ! -regex '.*?DEBIAN.*' -printf '%P ' | xargs md5sum  1>/dev/null 2>/dev/null || true
-        echo """Package: multiparty-meeting
+        echo """Package: ceti-meet
         Version: $VERSION
         Maintainer: Mert CELEN <mcelen94@gmail.com>
         Section: admin
         Date : $DATE
         Architecture: amd64
         Priority: important
-        Description: Multiparty web-meetings using mediasoup and WebRTC
+        Description: CETI web-meetings using mediasoup and WebRTC
         Depends: nodejs (>= 12), redis
         """ > DEBIAN/control
         echo """#!/bin/bash
         mkdir -p /etc/meeting/
-        ln -s /usr/local/src/multiparty-meeting/server/config/config.js /etc/meeting/server-config.js || true
-        ln -s /usr/local/src/multiparty-meeting/server/public/config/config.js /etc/meeting/client-config.js || true
+        ln -s /usr/local/src/ceti-meet/server/config/config.js /etc/meeting/server-config.js || true
+        ln -s /usr/local/src/ceti-meet/server/public/config/config.js /etc/meeting/client-config.js || true
         systemctl daemon-reload
-        systemctl enable multiparty-meeting
-        echo "Multiparty Meeting is installed, but you need the configure the server and client with your ip adresses in configuration files under /etc/meeting/ \n"
-        echo "\n\nAfter the configuration, you can start service with 'sudo systemctl start multiparty-meeting' command.\n\n"
+        systemctl enable ceti-meet
+        echo "CETI Meet is installed, but you need the configure the server and client with your ip adresses in configuration files under /etc/meeting/ \n"
+        echo "\n\nAfter the configuration, you can start service with 'sudo systemctl start ceti-meet' command.\n\n"
         """ > DEBIAN/postinst
         chmod 775 DEBIAN/postinst
         cd ../
         dpkg-deb -Zgzip --build package
-        mv /home/runner/package.deb /home/runner/multiparty-meeting.deb
+        mv /home/runner/package.deb /home/runner/ceti-meet.deb
     - name : Release Package
       uses: actions/upload-artifact@v1
       with:
-        name: multiparty-meeting
-        path: "/home/runner/multiparty-meeting.deb"
+        name: ceti-meet
+        path: "/home/runner/ceti-meet.deb"

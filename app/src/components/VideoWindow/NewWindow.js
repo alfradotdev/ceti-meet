@@ -74,8 +74,8 @@ class NewWindow extends React.PureComponent
 	static defaultProps =
 	{
 		url        : '',
-		name       : 'Multiparty Meeting',
-		title      : 'Multiparty Meeting',
+		name       : 'CETI Meet',
+		title      : 'CETI Meet',
 		features   : { width: '800px', height: '600px' },
 		onBlock    : null,
 		onUnload   : null,

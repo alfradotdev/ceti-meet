@@ -16,13 +16,14 @@ import Volume from './Volume';
 import Fab from '@material-ui/core/Fab';
 import IconButton from '@material-ui/core/IconButton';
 import Tooltip from '@material-ui/core/Tooltip';
-import MicIcon from '@material-ui/icons/Mic';
-import MicOffIcon from '@material-ui/icons/MicOff';
+import MicIcon from '../Room/MicIcon';
+import ShareScreen from '../Room/ShareScreen';
+import RaisedHand from '../Room/RaisedHand';
 import VideoIcon from '@material-ui/icons/Videocam';
-import VideoOffIcon from '@material-ui/icons/VideocamOff';
-import ScreenIcon from '@material-ui/icons/ScreenShare';
-import ScreenOffIcon from '@material-ui/icons/StopScreenShare';
+import WebCam from '../Room/WebCam';
 
+const avatars = [];
+// // 'var(--peer-empty-avatar)',
 const styles = (theme) =>
 	({
 		root :
@@ -446,207 +447,46 @@ const Me = (props) =>
 							}}
 						>
 							<React.Fragment>
-								<Tooltip title={micTip} placement='left'>
-									{ smallContainer ?
-										<div>
-											<IconButton
-												aria-label={intl.formatMessage({
-													id             : 'device.muteAudio',
-													defaultMessage : 'Mute audio'
-												})}
-												className={classes.smallContainer}
-												disabled={!me.canSendMic || me.audioInProgress}
-												color={
-													micState === 'on' ?
-														settings.voiceActivatedUnmute && !me.isAutoMuted ?
-															'primary'
-															: 'default'
-														: 'secondary'}
-												size='small'
-												onClick={() =>
-												{
-													if (micState === 'off')
-														roomClient.updateMic({ start: true });
-													else if (micState === 'on')
-														roomClient.muteMic();
-													else
-														roomClient.unmuteMic();
-												}}
-											>
-												{ micState === 'on' ?
-													<MicIcon
-														color={me.isAutoMuted ? 'secondary' : 'primary'}
-														style={{ opacity: noiseVolume }}
-													/>
-													:
-													<MicOffIcon />
-												}
-											</IconButton>
-										</div>
-										:
-										<div>
-											<Fab
-												aria-label={intl.formatMessage({
-													id             : 'device.muteAudio',
-													defaultMessage : 'Mute audio'
-												})}
-												className={classes.fab}
-												disabled={!me.canSendMic || me.audioInProgress}
-												color={micState === 'on' ?
-													settings.voiceActivatedUnmute && !me.isAutoMuted? 'primary'
-														: 'default'
-													: 'secondary'}
-												size='large'
-												onClick={() =>
-												{
-													if (micState === 'off')
-														roomClient.updateMic({ start: true });
-													else if (micState === 'on')
-														roomClient.muteMic();
-													else
-														roomClient.unmuteMic();
-												}}
-											>
-												{ micState === 'on' ?
-													<MicIcon
-														color={me.isAutoMuted && settings.voiceActivatedUnmute ?
-															'secondary' : 'primary'}
-														style={me.isAutoMuted && settings.voiceActivatedUnmute ?
-															{ opacity: noiseVolume }
-															: { opacity: 1 }}
-													/>
-													:
-													<MicOffIcon />
-												}
-											</Fab>
-										</div>
-									}
-								</Tooltip>
-								<Tooltip title={webcamTip} placement='left'>
-									{ smallContainer ?
-										<div>
-											<IconButton
-												aria-label={intl.formatMessage({
-													id             : 'device.startVideo',
-													defaultMessage : 'Start video'
-												})}
-												className={classes.smallContainer}
-												disabled={!me.canSendWebcam || me.webcamInProgress}
-												color={webcamState === 'on' ? 'primary' : 'secondary'}
-												size='small'
-												onClick={() =>
-												{
-													webcamState === 'on' ?
-														roomClient.disableWebcam() :
-														roomClient.updateWebcam({ start: true });
-												}}
-											>
-												{ webcamState === 'on' ?
-													<VideoIcon />
-													:
-													<VideoOffIcon />
-												}
-											</IconButton>
-										</div>
-										:
-										<div>
-											<Fab
-												aria-label={intl.formatMessage({
-													id             : 'device.startVideo',
-													defaultMessage : 'Start video'
-												})}
-												className={classes.fab}
-												disabled={!me.canSendWebcam || me.webcamInProgress}
-												color={webcamState === 'on' ? 'default' : 'secondary'}
-												size='large'
-												onClick={() =>
-												{
-													webcamState === 'on' ?
-														roomClient.disableWebcam() :
-														roomClient.updateWebcam({ start: true });
-												}}
-											>
-												{ webcamState === 'on' ?
-													<VideoIcon />
-													:
-													<VideoOffIcon />
-												}
-											</Fab>
-										</div>
-									}
-								</Tooltip>
-								{ me.browser.platform !== 'mobile' &&
-									<Tooltip open={screenShareTooltipOpen}
-										onClose={screenShareTooltipHandleClose}
-										onOpen={screenShareTooltipHandleOpen}
-										title={screenTip} placement='left'
-									>
-										{ smallContainer ?
-											<div>
-												<IconButton
-													aria-label={intl.formatMessage({
-														id             : 'device.startScreenSharing',
-														defaultMessage : 'Start screen sharing'
-													})}
-													className={classes.smallContainer}
-													disabled={
-														!canShareScreen ||
-													!me.canShareScreen ||
-													me.screenShareInProgress
-													}
-													color='primary'
-													size='small'
-													onClick={() =>
-													{
-														if (screenState === 'off')
-															roomClient.updateScreenSharing({ start: true });
-														else if (screenState === 'on')
-															roomClient.disableScreenSharing();
-													}}
-												>
-													{ (screenState === 'on' || screenState === 'unsupported') &&
-													<ScreenOffIcon/>
-													}
-													{ screenState === 'off' &&
-													<ScreenIcon/>
-													}
-
-												</IconButton>
-											</div>
-											:
-											<div>
-												<Fab
-													aria-label={intl.formatMessage({
-														id             : 'device.startScreenSharing',
-														defaultMessage : 'Start screen sharing'
-													})}
-													className={classes.fab}
-													disabled={
-														!canShareScreen ||
-													!me.canShareScreen ||
-													me.screenShareInProgress
-													}
-													color={screenState === 'on' ? 'primary' : 'default'}
-													size='large'
-													onClick={() =>
-													{
-														if (screenState === 'off')
-															roomClient.updateScreenSharing({ start: true });
-														else if (screenState === 'on')
-															roomClient.disableScreenSharing();
-													}}
-												>
-													{ (screenState === 'on' || screenState === 'unsupported') &&
-													<ScreenOffIcon/>
-													}
-													{ screenState === 'off' &&
-													<ScreenIcon/>
-													}
-												</Fab>
-											</div>
-										}
-									</Tooltip>
-								}
+								<MicIcon
+									classes={classes}
+									micTip={micTip}
+									smallContainer={smallContainer}
+									micState={micState}
+									roomClient={roomClient}
+									settings={settings}
+									me={me}
+									noiseVolume={noiseVolume}
+								/>
+								<WebCam
+									classes={classes}
+									webcamTip={webcamTip}
+									smallContainer={smallContainer}
+									webcamState={webcamState}
+									roomClient={roomClient}
+									me={me}
+								/>
+								<ShareScreen
+									classes={classes}
+									screenShareTooltipOpen={screenShareTooltipOpen}
+									screenShareTooltipHandleClose={screenShareTooltipHandleClose}
+									screenShareTooltipHandleOpen={screenShareTooltipHandleOpen}
+									screenTip={screenTip}
+									smallContainer={smallContainer}
+									roomClient={roomClient}
+									platform={me.browser.platform}
+									canShareScreen={canShareScreen}
+									screenState={screenState}
+								/>
+								<RaisedHand
+									classes={classes}
+									micTip={micTip}
+									smallContainer={smallContainer}
+									micState={micState}
+									roomClient={roomClient}
+									settings={settings}
+									me={me}
+									noiseVolume={noiseVolume}
+								/>
 							</React.Fragment>
 						</div>
 					}

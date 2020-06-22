@@ -2,7 +2,7 @@ import React, { useEffect, Suspense } from 'react';
 import { useParams } from 'react-router';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import JoinDialog from './JoinDialog';
+import JoinRoom from './JoinRoom/JoinRoom';
 import LoadingView from './LoadingView';
 import { ReactLazyPreload } from './ReactLazyPreload';
 
@@ -26,7 +26,9 @@ const App = (props) =>
 	if (!room.joined)
 	{
 		return (
-			<JoinDialog roomId={id} />
+			<JoinRoom
+				roomId={id}
+			/>
 		);
 	}
 	else

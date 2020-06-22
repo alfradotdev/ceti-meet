@@ -6,14 +6,13 @@
 			name='viewport'
 			content='width=device-width, initial-scale=1, shrink-to-fit=no'
 		/>
-		<meta name='description' content='multiparty meeting - Simple web meetings'>
+		<meta name='description' content='CETI Meet - Web meetings'>
 		<meta name='theme-color' content='#000000' />
 
-		<link rel='preconnect' href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
 		<link rel='shortcut icon' href='%PUBLIC_URL%/favicon.ico' />
 		<link rel='manifest' href='%PUBLIC_URL%/manifest.json' />
 
-		<title>Multiparty Meeting</title>
+		<title>CETI Meet</title>
 
 		<script src='%PUBLIC_URL%/config/config.js' type='text/javascript'></script>
 
@@ -25,31 +24,24 @@
 				document.body.innerHTML = fallback;
 			};
 
-			if(navigator.userAgent.indexOf('MSIE') !== -1)
-			{
+			if(navigator.userAgent.indexOf('MSIE') !== -1) {
 				document.attachEvent('onreadystatechange', function() {
-					if (document.readyState === 'complete')
-					{
+					if (document.readyState === 'complete') {
 						document.detachEvent('onreadystatechange', arguments.callee);
-
 						fallbackCall();
 					}
 				});
 			}
 
-			if (navigator.appVersion.indexOf('Trident/') > -1)
-			{
+			if (navigator.appVersion.indexOf('Trident/') > -1) {
 				if (
 					document.readyState === 'complete' ||
 					(document.readyState !== 'loading' && !document.documentElement.doScroll)
-				)
-				{
+				) {
 					document.removeEventListener('DOMContentLoaded', fallbackCall);
 
 					fallbackCall();
-				}
-				else
-				{
+				} else {
 					document.addEventListener('DOMContentLoaded', fallbackCall);
 				}
 			}
@@ -57,9 +49,22 @@
 	</head>
 	<body>
 		<noscript>You need to enable JavaScript to run this app.</noscript>
-		<div id='multiparty-meeting'></div>
-		<script src="//code.tidio.co/j0batqwd0rbueedfote9a4g9hfo5tajj.js" async></script>
-		<script src="https://ceti.systems/tdrmj0batqwd0rbueedfote9a4g9hfo5tajj.js" async></script>
+		<div id='ceti-nuup'></div>
+		<script>
+			window.erxesSettings = {
+				messenger: {
+					brand_id: "tRsH6c",
+				},
+			};
+
+			/*(function() {
+				var script = document.createElement('script');
+				script.src = "https://support.ceti.systems/widgets/build/messengerWidget.bundle.js";
+				script.async = true;
+				var entry = document.getElementsByTagName('script')[0];
+				entry.parentNode.insertBefore(script, entry);
+			})();*/
+		</script>
 		<!-- Global site tag (gtag.js) - Google Analytics -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-169627272-2"></script>
 		<script>

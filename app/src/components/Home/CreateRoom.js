@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { connect } from 'react-redux';
 import { withStyles } from '@material-ui/core/styles';
-import { withRoomContext } from '../RoomContext';
+import { withRoomContext } from '../../RoomContext';
 import classnames from 'classnames';
 import isElectron from 'is-electron';
-import * as settingsActions from '../actions/settingsActions';
+import * as settingsActions from '../../actions/settingsActions';
 import PropTypes from 'prop-types';
 import { useIntl, FormattedMessage } from 'react-intl';
 import Dialog from '@material-ui/core/Dialog';
@@ -16,77 +16,64 @@ import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
 import Tooltip from '@material-ui/core/Tooltip';
-import CookieConsent from 'react-cookie-consent';
 import MuiDialogTitle from '@material-ui/core/DialogTitle';
 import MuiDialogContent from '@material-ui/core/DialogContent';
 import MuiDialogActions from '@material-ui/core/DialogActions';
 
+import InputRoom from './Input';
+import { Link } from 'react-router-dom';
+import randomString from 'random-string';
+import Grid from '@material-ui/core/Grid';
+import NuupTitle from '../General/NuupTitle';
+
 const styles = (theme) =>
 	({
-		root :
-		{
-			display              : 'flex',
-			width                : '100%',
-			height               : '100%',
-			backgroundColor      : 'var(--background-color)',
-			backgroundImage      : `url(${window.config ? window.config.background : null})`,
-			backgroundAttachment : 'fixed',
-			backgroundPosition   : 'center',
-			backgroundSize       : 'cover',
-			backgroundRepeat     : 'no-repeat'
+		root : {
+			position           : 'fixed',
+			display            : 'flex',
+			width              : '100%',
+			height             : '100%',
+			backgroundPosition : 'center',
+			backgroundSize     : 'cover',
+			backgroundRepeat   : 'no-repeat'
 		},
-		dialogTitle :
-		{
+		dialogTitle : {
 		},
-		dialogPaper :
-		{
+		dialogPaper : {
 			width                          : '30vw',
 			padding                        : theme.spacing(2),
-			[theme.breakpoints.down('lg')] :
-			{
+			[theme.breakpoints.down('lg')] : {
 				width : '40vw'
 			},
-			[theme.breakpoints.down('md')] :
-			{
+			[theme.breakpoints.down('md')] : {
 				width : '50vw'
 			},
-			[theme.breakpoints.down('sm')] :
-			{
+			[theme.breakpoints.down('sm')] : {
 				width : '70vw'
 			},
-			[theme.breakpoints.down('xs')] :
-			{
+			[theme.breakpoints.down('xs')] : {
 				width : '90vw'
 			}
 		},
-		logo :
-		{
+		logo : {
 			display       : 'block',
 			paddingBottom : '1vh'
 		},
-		loginButton :
-		{
+		loginButton : {
 			position : 'absolute',
 			right    : theme.spacing(2),
 			top      : theme.spacing(2),
 			padding  : 0
 		},
-		largeIcon :
-		{
+		largeIcon : {
 			fontSize : '2em'
 		},
-		largeAvatar :
-		{
+		largeAvatar : {
 			width  : 50,
 			height : 50
 		},
-		green :
-		{
+		green : {
 			color : 'rgba(0, 153, 0, 1)'
-		},
-		red :
-		{
-			color : 'rgba(153, 0, 0, 1)'
 		}
 	});
 
@@ -178,10 +165,9 @@ const DialogActions = withStyles((theme) => ({
 	}
 }))(MuiDialogActions);
 
-const JoinDialog = ({
+const CreateRoom = ({
 	roomClient,
 	room,
-	roomId,
 	displayName,
 	displayNameInProgress,
 	loggedIn,
@@ -212,186 +198,87 @@ const JoinDialog = ({
 		}
 	};
 
+	const [ roomId, setRoomId ] =
+		useState(randomString({ length: 8 }).toLowerCase());
+
+	const name = '';
+
 	return (
-		<div className={classes.root}>
-			<Dialog
-				open
-				classes={{
-					paper : classes.dialogPaper
-				}}
-			>
-				<DialogTitle
-					myPicture={myPicture}
-					onLogin={() =>
-					{
-						loggedIn ? roomClient.logout(roomId) : roomClient.login(roomId);
-					}}
-					loggedIn={loggedIn}
-				>
-					{ window.config.title ? window.config.title : 'Multiparty meeting' }
-					<hr />
-				</DialogTitle>
-				<DialogContent>
-					<DialogContentText gutterBottom>
-						<FormattedMessage
-							id='room.aboutToJoin'
-							defaultMessage='You are about to join a meeting'
-						/>
-					</DialogContentText>
-
-					<DialogContentText variant='h6' gutterBottom align='center'>
-						<FormattedMessage
-							id='room.roomId'
-							defaultMessage='Room ID: {roomName}'
-							values={{
-								roomName : roomId
-							}}
-						/>
-					</DialogContentText>
-
-					<DialogContentText gutterBottom>
-						<FormattedMessage
-							id='room.setYourName'
-							defaultMessage={
-								`Set your name for participation, 
-								and choose how you want to join:`
-							}
-						/>
-					</DialogContentText>
-
-					<TextField
-						id='displayname'
-						label={intl.formatMessage({
-							id             : 'label.yourName',
-							defaultMessage : 'Your name'
-						})}
-						value={displayName}
-						variant='outlined'
-						margin='normal'
-						disabled={displayNameInProgress}
-						onChange={(event) =>
-						{
-							const { value } = event.target;
-
-							changeDisplayName(value);
-						}}
-						onKeyDown={handleKeyDown}
-						onBlur={() =>
-						{
-							if (displayName === '')
-								changeDisplayName('Guest');
-							if (room.inLobby)
-								roomClient.changeDisplayName(displayName);
-						}}
-						fullWidth
-					/>
-					{!room.inLobby && room.overRoomLimit &&
-						<DialogContentText className={classes.red} variant='h6' gutterBottom>
+		<div>
+			<NuupTitle/>
+			<DialogContent>
+				<Grid container>
+					<Grid container md={12} spacing={1} alignItems='flex-end'>
+						<DialogContentText gutterBottom>
 							<FormattedMessage
-								id='room.overRoomLimit'
+								id='room.setYourName'
 								defaultMessage={
-									'The room is full, retry after some time.'
+									`Set your name for participation`
 								}
 							/>
 						</DialogContentText>
-					}
-
-				</DialogContent>
-
-				{ !room.inLobby ?
-					<DialogActions>
-						<Button
-							onClick={() =>
+						<TextField
+							id='displayname'
+							label={intl.formatMessage({
+								id             : 'label.yourName',
+								defaultMessage : 'Your name'
+							})}
+							value={displayName}
+							variant='outlined'
+							margin='normal'
+							disabled={displayNameInProgress}
+							onChange={(event) =>
 							{
-								roomClient.join({ roomId, joinVideo: false });
+								const { value } = event.target;
+
+								changeDisplayName(value);
 							}}
-							variant='contained'
-							color='secondary'
-						>
-							<FormattedMessage
-								id='room.audioOnly'
-								defaultMessage='Audio only'
-							/>
-						</Button>
-						<Button
-							onClick={() =>
+							onKeyDown={handleKeyDown}
+							onBlur={() =>
 							{
-								roomClient.join({ roomId, joinVideo: true });
+								if (displayName === '')
+									changeDisplayName('Guest');
+								if (room.inLobby)
+									roomClient.changeDisplayName(displayName);
 							}}
-							variant='contained'
-							color='secondary'
-						>
+							fullWidth
+						/>
+					</Grid>
+
+					<Grid container md={12} spacing={1} alignItems='flex-end' style={{ 'padding-top': '30px' }}>
+						<DialogContentText gutterBottom>
 							<FormattedMessage
-								id='room.audioVideo'
-								defaultMessage='Audio and Video'
-							/>
-						</Button>
-					</DialogActions>
-					:
-					<DialogContent>
-						<DialogContentText
-							className={classes.green}
-							gutterBottom
-							variant='h6'
-							style={{ fontWeight: '600' }}
-							align='center'
-						>
-							<FormattedMessage
-								id='room.youAreReady'
-								defaultMessage='Ok, you are ready'
+								id='room.chooseRoom'
+								defaultMessage='Choose the name of the room'
 							/>
 						</DialogContentText>
-						{ room.signInRequired ?
-							<DialogContentText
-								gutterBottom
-								variant='h5'
-								style={{ fontWeight: '600' }}
-							>
-								<FormattedMessage
-									id='room.emptyRequireLogin'
-									defaultMessage={
-										`The room is empty! You can Log In to start 
-										the meeting or wait until the host joins`
-									}
-								/>
-							</DialogContentText>
-							:
-							<DialogContentText
-								gutterBottom
-								variant='h5'
-								style={{ fontWeight: '600' }}
-							>
-								<FormattedMessage
-									id='room.locketWait'
-									defaultMessage='The room is locked - hang on until somebody lets you in ...'
-								/>
-							</DialogContentText>
-						}
-					</DialogContent>
-				}
+						<InputRoom
+							link={Link}
+							roomId={roomId}
+							onChange={(event) =>
+							{
+								const { value } = event.target;
 
-				{ !isElectron() &&
-					<CookieConsent buttonText={intl.formatMessage({
-						id             : 'room.consentUnderstand',
-						defaultMessage : 'I understand'
-					})}
-					>
-						<FormattedMessage
-							id='room.cookieConsent'
-							defaultMessage='This website uses cookies to enhance the user experience'
+								setRoomId(value.toLowerCase(), name);
+							}}
+							value={roomId}
+							label={intl.formatMessage({
+								id             : 'label.roomName',
+								defaultMessage : 'Room name'
+							})}
+							button={true}
 						/>
-					</CookieConsent>
-				}
-			</Dialog>
+					</Grid>
+				</Grid>
+			</DialogContent>
 		</div>
 	);
 };
 
-JoinDialog.propTypes =
+CreateRoom.propTypes =
 {
 	roomClient            : PropTypes.any.isRequired,
 	room                  : PropTypes.object.isRequired,
-	roomId                : PropTypes.string.isRequired,
 	displayName           : PropTypes.string.isRequired,
 	displayNameInProgress : PropTypes.bool.isRequired,
 	loginEnabled          : PropTypes.bool.isRequired,
@@ -442,4 +329,4 @@ export default withRoomContext(connect(
 			);
 		}
 	}
-)(withStyles(styles)(JoinDialog)));
+)(withStyles(styles)(CreateRoom)));

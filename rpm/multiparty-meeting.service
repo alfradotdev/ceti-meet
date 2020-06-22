@@ -1,14 +1,14 @@
 [Unit]
-Description=multiparty-meeting is a audio / video meeting service running in the browser and powered by webRTC
+Description=ceti-meet is a audio / video meeting service running in the browser and powered by webRTC
 After=network.target
 
 [Service]
-EnvironmentFile=-/etc/sysconfig/multiparty-meeting
-ExecStart=/opt/multiparty-meeting/server/server.js
+EnvironmentFile=-/etc/sysconfig/ceti-meet
+ExecStart=/opt/ceti-meet/server/server.js
 Restart=always
 User=mm
 Group=mm
-WorkingDirectory=/opt/multiparty-meeting/server
+WorkingDirectory=/opt/ceti-meet/server
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 ProtectSystem=full
 ProtectHome=true

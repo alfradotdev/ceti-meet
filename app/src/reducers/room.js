@@ -115,6 +115,13 @@ const room = (state = initialState, action) =>
 			return { ...state, settingsOpen };
 		}
 
+		case 'SET_CONFIRM_OPEN':
+		{
+			const { confirmOpen } = action.payload;
+
+			return { ...state, confirmOpen};
+		}
+
 		case 'SET_EXTRA_VIDEO_OPEN':
 		{
 			const { extraVideoOpen } = action.payload;

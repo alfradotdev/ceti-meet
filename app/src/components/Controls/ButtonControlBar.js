@@ -17,6 +17,8 @@ import VideoOffIcon from '@material-ui/icons/VideocamOff';
 import ScreenIcon from '@material-ui/icons/ScreenShare';
 import ScreenOffIcon from '@material-ui/icons/StopScreenShare';
 
+import PanIcon from '@material-ui/icons/PanTool';
+
 const styles = (theme) =>
 	({
 		root :
@@ -79,6 +81,16 @@ const styles = (theme) =>
 			{
 				left : '90vw'
 			}
+		},
+		blue :
+		{
+			margin : theme.spacing(1),
+			color  : 'blue'
+		},
+		buttons :
+		{
+			margin  : theme.spacing(1),
+			padding : theme.spacing(1)
 		}
 	});
 
@@ -169,6 +181,11 @@ const ButtonControlBar = (props) =>
 	let screenState;
 
 	let screenTip;
+
+	const raisedHandTip = intl.formatMessage({
+		id             : 'tooltip.raisedHand',
+		defaultMessage : 'Raised Hand'
+	});
 
 	if (!me.canShareScreen)
 	{
@@ -292,6 +309,25 @@ const ButtonControlBar = (props) =>
 					</Fab>
 				</Tooltip>
 			}
+			<Tooltip title={raisedHandTip} placement={smallScreen ? 'top' : 'right'}>
+				<Fab
+					title={intl.formatMessage({
+						id             : 'tooltip.raisedHand',
+						defaultMessage : 'Raise hand'
+					})}
+					className={
+						classnames(me.raisedHand ? classes.blue : null, classes.buttons)
+					}
+					color='default'
+					size={smallScreen ? 'large' : 'medium'}
+					onClick={() =>
+					{
+						roomClient.setRaisedHand(!me.raisedHand);
+					}}
+				>
+					<PanIcon />
+				</Fab>
+			</Tooltip>
 		</div>
 	);
 };
