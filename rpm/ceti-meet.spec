@@ -8,11 +8,11 @@
 %define _date           %(date +'%%Y%%m%%dT%%H%%M%%S')
 %define _release        1
 
-Name:                   multiparty-meeting
+Name:                   ceti-meet
 Version:                3.2.1
 License:                MIT
-Summary:                Multiparty web-meetings using mediasoup and WebRTC
-URL:                    https://github.com/havfo/multiparty-meeting
+Summary:                CETI web-meetings using mediasoup and WebRTC
+URL:                    https://github.com/ceti-systems/meet.git
 %if 0%{?commit:1}
 Release:	        %{_release}.git%{shortcommit}.%{_date}%{?dist}
 Source0:                %{url}/archive/%{commit}.tar.gz

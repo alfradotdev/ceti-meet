@@ -1,4 +1,4 @@
-# multiparty-meeting
+# ceti-meet
 
 A WebRTC meeting service using [mediasoup](https://mediasoup.org).
 
@@ -29,21 +29,21 @@ If you want the ansible approach, you can find ansible role [here](https://githu
 If you want to install it on the Debian & Ubuntu based operating systems.
 
 * Prerequisites:
-multiparty-meeting will run on nodejs v10.x and later versions. (v12.x has a know issue for now, please until it will be fixed use the 10.x version)
+ceti-meet will run on nodejs v10.x and later versions. (v12.x has a know issue for now, please until it will be fixed use the 10.x version)
 To install see here [here](https://github.com/nodesource/distributions/blob/master/README.md#debinstall).
 
-* Download .deb package from [here](https://github.com/havfo/multiparty-meeting/actions?query=workflow%3ADeployer+branch%3Amaster+is%3Asuccess) (job artifact)
+* Download .deb package from [here](https://github.com/havfo/ceti-meet/actions?query=workflow%3ADeployer+branch%3Amaster+is%3Asuccess) (job artifact)
 
 * Unzip the file
 
 ```bash
-$ unzip multiparty-meeting.zip
+$ unzip cei-meet.zip
 ```
 
 * Install the package
 
 ```bash
-$ sudo apt install multiparty-meeting/multiparty-meeting.deb
+$ sudo apt install ceti-meet/ceti-meet.deb
 ```
 
 * After package installation, don't forget the configure ip address in config file.
@@ -55,13 +55,13 @@ $ sudo nano /etc/meeting/server-config.js
 * Finally, start the service by (it's enabled by default)
 
 ```bash
-$ sudo systemctl start multiparty-meeting
+$ sudo systemctl start ceti-meet
 ```
 
 ## Manual installation
 
 * Prerequisites:
-Currently multiparty-meeting will only run on nodejs v13.x
+Currently ceti-meet will only run on nodejs v13.x
 To install see here [here](https://github.com/nodesource/distributions/blob/master/README.md#debinstall).
 
 ```bash
@@ -71,8 +71,8 @@ $ sudo apt install git npm build-essential redis
 * Clone the project:
 
 ```bash
-$ git clone https://github.com/havfo/multiparty-meeting.git
-$ cd multiparty-meeting
+$ git clone https://github.com/havfo/ceti-meet.git
+$ cd ceti-meet
 ```
 
 * Copy `server/config/config.example.js` to `server/config/config.js` :
@@ -121,24 +121,24 @@ $ npm start
 
 ## Deploy it in a server
 
-* Stop your locally running server. Copy systemd-service file `multiparty-meeting.service` to `/etc/systemd/system/` and check location path settings:
+* Stop your locally running server. Copy systemd-service file `ceti-meet.service` to `/etc/systemd/system/` and check location path settings:
 
 ```bash
-$ cp multiparty-meeting.service /etc/systemd/system/
-$ edit /etc/systemd/system/multiparty-meeting.service
+$ cp ceti-meet.service /etc/systemd/system/
+$ edit /etc/systemd/system/ceti-meet.service
 ```
 
 * Reload systemd configuration and start service:
 
 ```bash
 $ systemctl daemon-reload
-$ systemctl start multiparty-meeting
+$ systemctl start ceti-meet
 ```
 
-* If you want to start multiparty-meeting at boot time:
+* If you want to start ceti-meet at boot time:
 
 ```bash
-$ systemctl enable multiparty-meeting
+$ systemctl enable ceti-meet
 ```
 
 ## Ports and firewall

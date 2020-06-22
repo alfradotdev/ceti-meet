@@ -13,7 +13,7 @@ import RoomContext from './RoomContext';
 import deviceInfo from './deviceInfo';
 import * as meActions from './actions/meActions';
 import UnsupportedBrowser from './components/UnsupportedBrowser';
-import ChooseRoom from './components/ChooseRoom';
+import Home from './components/Home/Home';
 import LoadingView from './components/LoadingView';
 import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles';
 import { PersistGate } from 'redux-persist/lib/integration/react';
@@ -203,7 +203,7 @@ function run()
 					/>
 				</RawIntlProvider>
 			</MuiThemeProvider>,
-			document.getElementById('multiparty-meeting')
+			document.getElementById('ceti-nuup')
 		);
 
 		return;
@@ -240,7 +240,7 @@ function run()
 								<Router basename={basePath}>
 									<Suspense fallback={<LoadingView />}>
 										<React.Fragment>
-											<Route exact path='/' component={ChooseRoom} />
+											<Route exact path='/' component={Home} />
 											<Route path='/:id' component={App} />
 										</React.Fragment>
 									</Suspense>
@@ -251,7 +251,7 @@ function run()
 				</RawIntlProvider>
 			</MuiThemeProvider>
 		</Provider>,
-		document.getElementById('multiparty-meeting')
+		document.getElementById('ceti-nuup')
 	);
 }
 

@@ -209,17 +209,6 @@ const Peer = (props) =>
 				style={rootStyle}
 			>
 				<div className={classnames(classes.viewContainer)}>
-					{ !videoVisible &&
-						<div className={classes.videoInfo}>
-							<p>
-								<FormattedMessage
-									id='room.videoPaused'
-									defaultMessage='This video is paused'
-								/>
-							</p>
-						</div>
-					}
-
 					<div
 						className={classnames(classes.controls, hover ? 'hover' : null)}
 						onMouseOver={() => setHover(true)}

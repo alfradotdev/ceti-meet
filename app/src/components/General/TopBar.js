@@ -1,0 +1,285 @@
+import React from 'react';
+import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+import { lobbyPeersKeySelector, makePermissionSelector, peersLengthSelector, raisedHandsSelector } from '../Selectors';
+import { permissions } from '../../permissions';
+import * as appPropTypes from '../appPropTypes';
+import { withRoomContext } from '../../RoomContext';
+import { withStyles } from '@material-ui/core/styles';
+import * as roomActions from '../../actions/roomActions';
+import * as toolareaActions from '../../actions/toolareaActions';
+import classnames from 'classnames';
+import AppBar from '@material-ui/core/AppBar';
+import Toolbar from '@material-ui/core/Toolbar';
+import Typography from '@material-ui/core/Typography';
+import Logo from './Logo';
+
+const styles = (theme) =>
+	({
+		persistentDrawerOpen :
+		{
+			width                          : 'calc(100% - 30vw)',
+			marginLeft                     : '30vw',
+			[theme.breakpoints.down('lg')] :
+			{
+				width      : 'calc(100% - 40vw)',
+				marginLeft : '40vw'
+			},
+			[theme.breakpoints.down('md')] :
+			{
+				width      : 'calc(100% - 50vw)',
+				marginLeft : '50vw'
+			},
+			[theme.breakpoints.down('sm')] :
+			{
+				width      : 'calc(100% - 70vw)',
+				marginLeft : '70vw'
+			},
+			[theme.breakpoints.down('xs')] :
+			{
+				width      : 'calc(100% - 90vw)',
+				marginLeft : '90vw'
+			}
+		},
+		divider :
+		{
+			marginLeft : theme.spacing(3)
+		},
+		show :
+		{
+			opacity    : 1,
+			transition : 'opacity .5s'
+		},
+		hide :
+		{
+			opacity    : 0,
+			transition : 'opacity .5s'
+		},
+		grow :
+		{
+			flexGrow : 1
+		},
+		menuButton :
+		{
+			position    				: 'fixed',
+			width        			: '50px',
+			height       			: '50px',
+			margin          : 0,
+			left         			: '30px',
+			top             : '6px',
+			padding         : '6px',
+			backgroundImage : 'var(--molecule_logo_image)'
+		},
+		title :
+			{
+				display                      : 'none',
+				marginLeft                   : 70,
+				[theme.breakpoints.up('sm')] :
+					{
+						display : 'block'
+					}
+			},
+		logo :
+		{
+			display                      : 'none',
+			marginLeft                   : 25,
+			[theme.breakpoints.up('sm')] :
+				{
+					display : 'block'
+				}
+		},
+		sectionDesktop : {
+			display                      : 'none',
+			[theme.breakpoints.up('md')] : {
+				display : 'flex'
+			}
+		},
+		sectionMobile : {
+			display                      : 'flex',
+			[theme.breakpoints.up('md')] : {
+				display : 'none'
+			}
+		},
+		actionButton :
+		{
+			margin  : theme.spacing(1, 0),
+			padding : theme.spacing(0, 1)
+		},
+		disabledButton :
+		{
+			margin : theme.spacing(1, 0)
+		},
+		green :
+		{
+			color : 'rgba(0, 153, 0, 1)'
+		},
+		moreAction :
+		{
+			margin : theme.spacing(0.5, 0, 0.5, 1.5)
+		}
+	});
+
+const TopBar = (props) =>
+{
+	const {
+		room,
+		permanentTopBar,
+		drawerOverlayed,
+		toolAreaOpen,
+		isMobile,
+		classes
+	} = props;
+
+	return (
+		<React.Fragment>
+			<AppBar
+				style={{ 'background-color': '#4A83FF' }}
+				position='fixed'
+				className={classnames(
+					room.toolbarsVisible || permanentTopBar ?
+						// eslint-disable-next-line max-len
+						classes.show : classes.hide, !(isMobile || drawerOverlayed) && toolAreaOpen ? classes.persistentDrawerOpen : null
+				)}
+			>
+				<Toolbar>
+					<Logo/>
+					{ window.config.logo && <img alt='Logo' className={classes.logo} src={window.config.logo} /> }
+					<Typography
+						className={classes.title}
+						variant='h6'
+						color='inherit'
+						noWrap
+					>
+						{ window.config.title ? window.config.title : 'CETI Meet' }
+					</Typography>
+					<div className={classes.grow} />
+					<div className={classes.divider} />
+				</Toolbar>
+			</AppBar>
+		</React.Fragment>
+	);
+};
+
+TopBar.propTypes =
+{
+	roomClient           : PropTypes.object.isRequired,
+	room                 : appPropTypes.Room.isRequired,
+	isMobile             : PropTypes.bool.isRequired,
+	peersLength          : PropTypes.number,
+	lobbyPeers           : PropTypes.array,
+	permanentTopBar      : PropTypes.bool.isRequired,
+	drawerOverlayed      : PropTypes.bool.isRequired,
+	toolAreaOpen         : PropTypes.bool.isRequired,
+	myPicture            : PropTypes.string,
+	loggedIn             : PropTypes.bool.isRequired,
+	loginEnabled         : PropTypes.bool.isRequired,
+	fullscreenEnabled    : PropTypes.bool,
+	setToolbarsVisible   : PropTypes.func.isRequired,
+	setSettingsOpen      : PropTypes.func.isRequired,
+	setExtraVideoOpen    : PropTypes.func.isRequired,
+	setHelpOpen          : PropTypes.func.isRequired,
+	setAboutOpen         : PropTypes.func.isRequired,
+	setLockDialogOpen    : PropTypes.func.isRequired,
+	toggleToolArea       : PropTypes.func.isRequired,
+	openUsersTab         : PropTypes.func.isRequired,
+	unread               : PropTypes.number.isRequired,
+	canProduceExtraVideo : PropTypes.bool.isRequired,
+	canLock              : PropTypes.bool.isRequired,
+	canPromote           : PropTypes.bool.isRequired,
+	classes              : PropTypes.object.isRequired,
+	theme                : PropTypes.object.isRequired
+};
+
+const makeMapStateToProps = () =>
+{
+	const hasExtraVideoPermission =
+		makePermissionSelector(permissions.EXTRA_VIDEO);
+
+	const hasLockPermission =
+		makePermissionSelector(permissions.CHANGE_ROOM_LOCK);
+
+	const hasPromotionPermission =
+		makePermissionSelector(permissions.PROMOTE_PEER);
+
+	return (state) =>
+		({
+			room            : state.room,
+			isMobile        : state.me.browser.platform === 'mobile',
+			peersLength     : peersLengthSelector(state),
+			lobbyPeers      : lobbyPeersKeySelector(state),
+			permanentTopBar : state.settings.permanentTopBar,
+			drawerOverlayed : state.settings.drawerOverlayed,
+			toolAreaOpen    : state.toolarea.toolAreaOpen,
+			loggedIn        : state.me.loggedIn,
+			loginEnabled    : state.me.loginEnabled,
+			myPicture       : state.me.picture,
+			unread          : state.toolarea.unreadMessages +
+				state.toolarea.unreadFiles + raisedHandsSelector(state),
+			canProduceExtraVideo : hasExtraVideoPermission(state),
+			canLock              : hasLockPermission(state),
+			canPromote           : hasPromotionPermission(state)
+		});
+};
+
+const mapDispatchToProps = (dispatch) =>
+	({
+		setToolbarsVisible : (visible) =>
+		{
+			dispatch(roomActions.setToolbarsVisible(visible));
+		},
+		setSettingsOpen : (settingsOpen) =>
+		{
+			dispatch(roomActions.setSettingsOpen(settingsOpen));
+		},
+		setExtraVideoOpen : (extraVideoOpen) =>
+		{
+			dispatch(roomActions.setExtraVideoOpen(extraVideoOpen));
+		},
+		setHelpOpen : (helpOpen) =>
+		{
+			dispatch(roomActions.setHelpOpen(helpOpen));
+		},
+		setAboutOpen : (aboutOpen) =>
+		{
+			dispatch(roomActions.setAboutOpen(aboutOpen));
+		},
+		setLockDialogOpen : (lockDialogOpen) =>
+		{
+			dispatch(roomActions.setLockDialogOpen(lockDialogOpen));
+		},
+		toggleToolArea : () =>
+		{
+			dispatch(toolareaActions.toggleToolArea());
+		},
+		openUsersTab : () =>
+		{
+			dispatch(toolareaActions.openToolArea());
+			dispatch(toolareaActions.setToolTab('users'));
+		}
+	});
+
+export default withRoomContext(connect(
+	makeMapStateToProps,
+	mapDispatchToProps,
+	null,
+	{
+		areStatesEqual : (next, prev) =>
+		{
+			return (
+				prev.room === next.room &&
+				prev.peers === next.peers &&
+				prev.lobbyPeers === next.lobbyPeers &&
+				prev.settings.permanentTopBar === next.settings.permanentTopBar &&
+				prev.settings.drawerOverlayed === next.settings.drawerOverlayed &&
+				prev.me.loggedIn === next.me.loggedIn &&
+				prev.me.browser === next.me.browser &&
+				prev.me.loginEnabled === next.me.loginEnabled &&
+				prev.me.picture === next.me.picture &&
+				prev.me.roles === next.me.roles &&
+				prev.toolarea.unreadMessages === next.toolarea.unreadMessages &&
+				prev.toolarea.unreadFiles === next.toolarea.unreadFiles &&
+				prev.toolarea.toolAreaOpen === next.toolarea.toolAreaOpen
+			);
+		}
+	}
+)(withStyles(styles, { withTheme: true })(TopBar)));

@@ -22,7 +22,7 @@ const styles = (theme) =>
 			display        : 'flex',
 			flexDirection  : 'row',
 			flexWrap       : 'wrap',
-			overflow       : 'hidden',
+			overflow       : 'visible',
 			justifyContent : 'center',
 			alignItems     : 'center',
 			alignContent   : 'center'

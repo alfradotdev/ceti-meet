@@ -1,8 +1,8 @@
 {
-	"name": "multiparty-meeting",
+	"name": "ceti-nup",
 	"version": "3.3.0",
 	"private": true,
-	"description": "multiparty meeting service",
+	"description": "ceti meet service",
 	"author": "Håvar Aambø Fosstveit <h@fosstveit.net>",
 	"license": "MIT",
 	"homepage": "./",
@@ -10,6 +10,7 @@
 	"dependencies": {
 		"@material-ui/core": "^4.5.1",
 		"@material-ui/icons": "^4.5.1",
+		"@material-ui/lab": "^4.0.0-alpha.56",
 		"bowser": "^2.7.0",
 		"classnames": "^2.2.6",
 		"create-torrent": "^4.4.1",

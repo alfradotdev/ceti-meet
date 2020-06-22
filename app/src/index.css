@@ -1,14 +1,19 @@
 :root {
-	--background-color: rgba(114, 119, 143, 1.0);
-
 	--peer-shadow: 0px 1px 5px 0px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 3px 1px -2px rgba(0, 0, 0, 0.12);
 	--peer-border: 1px solid rgba(255, 255, 255, 0.15);
-	--peer-empty-avatar: url('./images/buddy.svg');
-	--peer-bg-color: rgba(42, 75, 88, 0.9);
-	--peer-video-bg-color: rgba(0, 0, 0, 0.75);
+	--peer-empty-avatar: url('./images/avatars/Avatar8.svg');
+	--nuup_image: url('./images/NUUP.PNG');
+	--molecule_logo_image: url('./images/Molecula_SVG-01.svg');
+	--peer-bg-color: rgba(96, 136, 152, 0.9);
+	--peer-video-bg-color: rgba(198, 152, 152, 0.75);
 
 	--active-speaker-border-color: rgba(255, 255, 255, 1.0);
 	--selected-peer-border-color: rgba(55, 126, 255, 1.0);
+	border-radius: 5px;
+}
+
+body{
+	color: #8390a2;
 }
 
 html
@@ -33,8 +38,50 @@ body
 	margin: 0;
 }
 
-#multiparty-meeting
+#ceti-nuup
 {
 	height: 100%;
 	width: 100%;
+}
+
+.MuiButton-containedSecondary{
+	text-decoration: none !important;
+    color: #fff !important;
+    background-color: #26a69a !important;
+    text-align: center !important;
+    letter-spacing: .5px !important;
+    -webkit-transition: background-color .2s ease-out !important;
+    transition: background-color .2s ease-out !important;
+    cursor: pointer !important;
+}
+
+.MuiButton-containedSecondary:hover{
+	position: relative !important;
+    cursor: pointer !important;
+    display: inline-block !important;
+    overflow: hidden !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    vertical-align: middle !important;
+    z-index: 1 !important;
+    -webkit-transition: .3s ease-out !important;
+    transition: .3s ease-out !important;
+}
+
+.MuiFab-primary {
+	text-decoration: none !important;
+	color: #fff !important;
+	background-color: #0766ff !important;
+	text-align: center !important;
+	letter-spacing: .5px !important;
+	-webkit-transition: background-color .2s ease-out !important;
+	transition: background-color .2s ease-out !important;
+	cursor: pointer !important;
+}
+
+.MuiFab-primary:hover {
+	background-color: #ec2626 !important;
 }

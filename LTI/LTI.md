@@ -57,5 +57,5 @@ Open fully the settings **Click on show more!!**
 
 ## moodle plugin
 
-Alternatively you can use multipartymeeting moodle plugin:
-[https://github.com/misi/moodle-mod_multipartymeeting](https://github.com/misi/moodle-mod_multipartymeeting)
+Alternatively you can use cetimeet moodle plugin:
+[https://github.com/ceti-systems/meet.git](https://github.com/ceti-systems/meet.git)
