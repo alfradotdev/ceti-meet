@@ -12,7 +12,7 @@ Name:                   ceti-meet
 Version:                3.2.1
 License:                MIT
 Summary:                CETI web-meetings using mediasoup and WebRTC
-URL:                    https://github.com/havfo/ceti-meet
+URL:                    https://github.com/ceti-systems/meet.git
 %if 0%{?commit:1}
 Release:	        %{_release}.git%{shortcommit}.%{_date}%{?dist}
 Source0:                %{url}/archive/%{commit}.tar.gz
