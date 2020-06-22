@@ -1,31 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { connect } from 'react-redux';
 import { withStyles } from '@material-ui/core/styles';
 import { withRoomContext } from '../../RoomContext';
-import classnames from 'classnames';
-import isElectron from 'is-electron';
 import * as settingsActions from '../../actions/settingsActions';
 import PropTypes from 'prop-types';
 import { useIntl, FormattedMessage } from 'react-intl';
-import Dialog from '@material-ui/core/Dialog';
 import DialogContentText from '@material-ui/core/DialogContentText';
-import IconButton from '@material-ui/core/IconButton';
-import AccountCircle from '@material-ui/icons/AccountCircle';
-import Avatar from '@material-ui/core/Avatar';
-import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
-import Tooltip from '@material-ui/core/Tooltip';
-import CookieConsent from 'react-cookie-consent';
-import MuiDialogTitle from '@material-ui/core/DialogTitle';
 import MuiDialogContent from '@material-ui/core/DialogContent';
 import MuiDialogActions from '@material-ui/core/DialogActions';
 import Grid from '@material-ui/core/Grid/Grid';
-import CreateRoom from '../Home/CreateRoom';
 import NuupImage from '../General/NuupImage';
 import NuupTitle from '../General/NuupTitle';
 import TextField from '@material-ui/core/TextField';
 import InputRoom from '../Home/Input';
-import Divider from '@material-ui/core/Divider';
 import Loading from '../General/Loading';
 
 const styles = (theme) =>

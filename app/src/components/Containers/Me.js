@@ -22,8 +22,6 @@ import RaisedHand from '../Room/RaisedHand';
 import VideoIcon from '@material-ui/icons/Videocam';
 import WebCam from '../Room/WebCam';
 
-const avatars = [];
-// // 'var(--peer-empty-avatar)',
 const styles = (theme) =>
 	({
 		root :

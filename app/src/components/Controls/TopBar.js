@@ -40,10 +40,8 @@ import Tooltip from '@material-ui/core/Tooltip';
 import MoreIcon from '@material-ui/icons/MoreVert';
 import HelpIcon from '@material-ui/icons/Help';
 import InfoIcon from '@material-ui/icons/Info';
-import { CallEnd } from '@material-ui/icons';
-import Fab from '@material-ui/core/Fab';
-import PanIcon from '@material-ui/icons/PanTool';
 import ConfirmButton from '../General/ConfirmButton';
+import Logo from '../General/Logo';
 
 const styles = (theme) =>
 	({
@@ -298,7 +296,9 @@ const TopBar = (props) =>
 				)}
 			>
 				<Toolbar>
+					<Logo/>
 					<PulsingBadge
+						style={{ 'display': 'none' }}
 						color='secondary'
 						badgeContent={unread}
 						onClick={() => toggleToolArea()}
@@ -316,6 +316,7 @@ const TopBar = (props) =>
 					</PulsingBadge>
 					{ window.config.logo && <img alt='Logo' className={classes.logo} src={window.config.logo} /> }
 					<Typography
+						style={{ 'padding-left': '45px' }}
 						className={classes.title}
 						variant='h6'
 						color='inherit'

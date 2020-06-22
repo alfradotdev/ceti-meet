@@ -1,8 +1,7 @@
 import React from 'react';
-import { makeStyles } from '@material-ui/core/styles';
 import IconButton from '@material-ui/core/IconButton';
-import {FormattedMessage, useIntl} from 'react-intl';
-import Mic_Icon from '@material-ui/icons/Mic';
+import { useIntl } from 'react-intl';
+import MicrIcon from '@material-ui/icons/Mic';
 import MicOffIcon from '@material-ui/icons/MicOff';
 import Fab from '@material-ui/core/Fab';
 import Tooltip from '@material-ui/core/Tooltip';
@@ -49,7 +48,7 @@ export default function MicIcon(options)
 						}}
 					>
 						{ micState === 'on' ?
-							<Mic_Icon
+							<MicrIcon
 								color={me.isAutoMuted ? 'secondary' : 'primary'}
 								style={{ opacity: noiseVolume }}
 							/>
@@ -83,7 +82,7 @@ export default function MicIcon(options)
 						}}
 					>
 						{ micState === 'on' ?
-							<Mic_Icon
+							<MicrIcon
 								color={me.isAutoMuted && settings.voiceActivatedUnmute ?
 									'secondary' : 'primary'}
 								style={me.isAutoMuted && settings.voiceActivatedUnmute ?

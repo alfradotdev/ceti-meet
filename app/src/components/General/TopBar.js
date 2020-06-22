@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import {
@@ -13,16 +13,13 @@ import { withRoomContext } from '../../RoomContext';
 import { withStyles } from '@material-ui/core/styles';
 import * as roomActions from '../../actions/roomActions';
 import * as toolareaActions from '../../actions/toolareaActions';
-import { useIntl, FormattedMessage } from 'react-intl';
+import { useIntl } from 'react-intl';
 import classnames from 'classnames';
 import AppBar from '@material-ui/core/AppBar';
 import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
-import IconButton from '@material-ui/core/IconButton';
 import Badge from '@material-ui/core/Badge';
-import Button from '@material-ui/core/Button';
-import Camera from '@material-ui/icons/CameraAlt';
-import Avatar from '@material-ui/core/Avatar/Avatar';
+import Logo from './Logo';
 
 const styles = (theme) =>
 	({
@@ -51,20 +48,6 @@ const styles = (theme) =>
 				marginLeft : '90vw'
 			}
 		},
-		menuButton :
-		{
-			margin  : 0,
-			padding : 0
-		},
-		logo :
-		{
-			display                      : 'none',
-			marginLeft                   : 20,
-			[theme.breakpoints.up('sm')] :
-			{
-				display : 'block'
-			}
-		},
 		divider :
 		{
 			marginLeft : theme.spacing(3)
@@ -83,14 +66,34 @@ const styles = (theme) =>
 		{
 			flexGrow : 1
 		},
+		menuButton :
+		{
+			position    				: 'fixed',
+			width        			: '50px',
+			height       			: '50px',
+			margin          : 0,
+			left         			: '30px',
+			top             : '6px',
+			padding         : '6px',
+			backgroundImage : 'var(--molecule_logo_image)'
+		},
 		title :
+			{
+				display                      : 'none',
+				marginLeft                   : 70,
+				[theme.breakpoints.up('sm')] :
+					{
+						display : 'block'
+					}
+			},
+		logo :
 		{
 			display                      : 'none',
-			marginLeft                   : 20,
+			marginLeft                   : 25,
 			[theme.breakpoints.up('sm')] :
-			{
-				display : 'block'
-			}
+				{
+					display : 'block'
+				}
 		},
 		sectionDesktop : {
 			display                      : 'none',
@@ -164,9 +167,6 @@ const TopBar = (props) =>
 		drawerOverlayed,
 		toolAreaOpen,
 		isMobile,
-		loggedIn,
-		toggleToolArea,
-		unread,
 		classes
 	} = props;
 
@@ -181,22 +181,7 @@ const TopBar = (props) =>
 				)}
 			>
 				<Toolbar>
-					<PulsingBadge
-						color='secondary'
-						badgeContent={unread}
-						onClick={() => toggleToolArea()}
-					>
-						<IconButton
-							color='inherit'
-							aria-label={intl.formatMessage({
-								id             : 'label.openDrawer',
-								defaultMessage : 'Open drawer'
-							})}
-							className={classes.menuButton}
-						>
-							<Camera/>
-						</IconButton>
-					</PulsingBadge>
+					<Logo/>
 					{ window.config.logo && <img alt='Logo' className={classes.logo} src={window.config.logo} /> }
 					<Typography
 						className={classes.title}

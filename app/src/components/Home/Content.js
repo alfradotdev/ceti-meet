@@ -6,7 +6,7 @@ import * as roomActions from '../../actions/roomActions';
 import PropTypes from 'prop-types';
 import CreateRoom from './CreateRoom';
 import Grid from '@material-ui/core/Grid/Grid';
-import { useIntl, FormattedMessage } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 import DialogContentText from '@material-ui/core/DialogContentText';
 import NuupImage from '../General/NuupImage';
 

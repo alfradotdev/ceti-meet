@@ -1,10 +1,9 @@
 import React from 'react';
-import { makeStyles } from '@material-ui/core/styles';
 import IconButton from '@material-ui/core/IconButton';
-import { FormattedMessage, useIntl } from 'react-intl';
+import { useIntl } from 'react-intl';
 import Tooltip from '@material-ui/core/Tooltip';
-import classnames from "classnames";
-import PanIcon from "@material-ui/icons/PanTool";
+import classnames from 'classnames';
+import PanIcon from '@material-ui/icons/PanTool';
 
 export default function RaisedHand(options)
 {

@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { withStyles } from '@material-ui/core/styles';
 import PropTypes from 'prop-types';
 import TopBar from './TopBar';
 import CookieInfo from './CookieInfo';
 import { connect } from 'react-redux';
 import { withRoomContext } from '../../RoomContext';
-import Room from '../Room';
 
 const styles = (theme) =>
 	({
@@ -49,8 +48,9 @@ const styles = (theme) =>
 		},
 		logo :
 		{
-			display       : 'block',
-			paddingBottom : '1vh'
+			backgroundImage : 'var(--molecule_logo_image)',
+			display         : 'block',
+			paddingBottom   : '1vh'
 		},
 		loginButton :
 		{
@@ -82,8 +82,6 @@ const BaseTemplate = (props) =>
 	} = props;
 
 	return (
-		//<Room/>
-
 		<div className={classes.root}>
 			<TopBar classes={classes.head}
 				icon={false}
