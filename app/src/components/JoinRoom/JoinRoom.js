@@ -1,13 +1,10 @@
-import React, { useState } from 'react';
-import { useIntl, FormattedMessage } from 'react-intl';
+import React from 'react';
 import Content from './JoinDialog';
 
 import BaseTemplate from '../General/BaseTemplate';
 
 export default function Input(options)
 {
-	const intl = useIntl();
-
 	return (
 		<BaseTemplate
 			content={
@@ -18,4 +15,4 @@ export default function Input(options)
 			id={options.roomId}
 		/>
 	);
-};
+}

@@ -1,24 +1,17 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import {
-	lobbyPeersKeySelector,
-	peersLengthSelector,
-	raisedHandsSelector,
-	makePermissionSelector
-} from '../Selectors';
+import { lobbyPeersKeySelector, makePermissionSelector, peersLengthSelector, raisedHandsSelector } from '../Selectors';
 import { permissions } from '../../permissions';
 import * as appPropTypes from '../appPropTypes';
 import { withRoomContext } from '../../RoomContext';
 import { withStyles } from '@material-ui/core/styles';
 import * as roomActions from '../../actions/roomActions';
 import * as toolareaActions from '../../actions/toolareaActions';
-import { useIntl } from 'react-intl';
 import classnames from 'classnames';
 import AppBar from '@material-ui/core/AppBar';
 import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
-import Badge from '@material-ui/core/Badge';
 import Logo from './Logo';
 
 const styles = (theme) =>
@@ -126,41 +119,8 @@ const styles = (theme) =>
 		}
 	});
 
-const PulsingBadge = withStyles((theme) =>
-	({
-		badge :
-		{
-			backgroundColor : theme.palette.secondary.main,
-			'&::after'      :
-			{
-				position     : 'absolute',
-				width        : '100%',
-				height       : '100%',
-				borderRadius : '50%',
-				animation    : '$ripple 1.2s infinite ease-in-out',
-				border       : `3px solid ${theme.palette.secondary.main}`,
-				content      : '""'
-			}
-		},
-		'@keyframes ripple' :
-		{
-			'0%' :
-			{
-				transform : 'scale(.8)',
-				opacity   : 1
-			},
-			'100%' :
-			{
-				transform : 'scale(2.4)',
-				opacity   : 0
-			}
-		}
-	}))(Badge);
-
 const TopBar = (props) =>
 {
-	const intl = useIntl();
-
 	const {
 		room,
 		permanentTopBar,
@@ -176,8 +136,9 @@ const TopBar = (props) =>
 				style={{ 'background-color': '#4A83FF' }}
 				position='fixed'
 				className={classnames(
-					room.toolbarsVisible || permanentTopBar ? classes.show
-						: classes.hide, !(isMobile || drawerOverlayed) && toolAreaOpen ? classes.persistentDrawerOpen : null
+					room.toolbarsVisible || permanentTopBar ?
+						// eslint-disable-next-line max-len
+						classes.show : classes.hide, !(isMobile || drawerOverlayed) && toolAreaOpen ? classes.persistentDrawerOpen : null
 				)}
 			>
 				<Toolbar>
@@ -240,7 +201,7 @@ const makeMapStateToProps = () =>
 	const hasPromotionPermission =
 		makePermissionSelector(permissions.PROMOTE_PEER);
 
-	const mapStateToProps = (state) =>
+	return (state) =>
 		({
 			room            : state.room,
 			isMobile        : state.me.browser.platform === 'mobile',
@@ -258,8 +219,6 @@ const makeMapStateToProps = () =>
 			canLock              : hasLockPermission(state),
 			canPromote           : hasPromotionPermission(state)
 		});
-
-	return mapStateToProps;
 };
 
 const mapDispatchToProps = (dispatch) =>
