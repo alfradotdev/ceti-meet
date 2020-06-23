@@ -46,7 +46,7 @@ module.exports =
 				client_id     : '',
 				client_secret : '',
 				scope       		: 'openid email profile',
-				// where client.example.com is your multiparty meeting server
+				// where client.example.com is your CETI Meet server
 				redirect_uri  : 'https://client.example.com/auth/callback'
 			}
 

@@ -20,7 +20,7 @@ html
 {
 	height: 100%;
 	width: 100%;
-	font-family: 'Roboto';
+	font-family: 'Roboto', serif;
 	font-weight: 300;
 	margin : 0;
 	box-sizing: border-box;
@@ -38,7 +38,7 @@ body
 	margin: 0;
 }
 
-#ceti-nuup
+#multiparty-meeting
 {
 	height: 100%;
 	width: 100%;

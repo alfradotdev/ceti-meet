@@ -11,7 +11,6 @@ import * as toolareaActions from '../../actions/toolareaActions';
 import classnames from 'classnames';
 import AppBar from '@material-ui/core/AppBar';
 import Toolbar from '@material-ui/core/Toolbar';
-import Typography from '@material-ui/core/Typography';
 import Logo from './Logo';
 
 const styles = (theme) =>
@@ -143,17 +142,6 @@ const TopBar = (props) =>
 			>
 				<Toolbar>
 					<Logo/>
-					{ window.config.logo && <img alt='Logo' className={classes.logo} src={window.config.logo} /> }
-					<Typography
-						className={classes.title}
-						variant='h6'
-						color='inherit'
-						noWrap
-					>
-						{ window.config.title ? window.config.title : 'CETI Meet' }
-					</Typography>
-					<div className={classes.grow} />
-					<div className={classes.divider} />
 				</Toolbar>
 			</AppBar>
 		</React.Fragment>

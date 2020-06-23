@@ -20,9 +20,7 @@ import Toolbar from '@material-ui/core/Toolbar';
 import MenuItem from '@material-ui/core/MenuItem';
 import Menu from '@material-ui/core/Menu';
 import Popover from '@material-ui/core/Popover';
-import Typography from '@material-ui/core/Typography';
 import IconButton from '@material-ui/core/IconButton';
-import MenuIcon from '@material-ui/icons/Menu';
 import Avatar from '@material-ui/core/Avatar';
 import Badge from '@material-ui/core/Badge';
 import Paper from '@material-ui/core/Paper';
@@ -41,6 +39,7 @@ import MoreIcon from '@material-ui/icons/MoreVert';
 import HelpIcon from '@material-ui/icons/Help';
 import InfoIcon from '@material-ui/icons/Info';
 import ConfirmButton from '../General/ConfirmButton';
+import MoreHorizIcon from '@material-ui/icons/MoreHoriz';
 import Logo from '../General/Logo';
 
 const styles = (theme) =>
@@ -239,9 +238,7 @@ const TopBar = (props) =>
 		setHelpOpen,
 		setAboutOpen,
 		setLockDialogOpen,
-		toggleToolArea,
 		openUsersTab,
-		unread,
 		canProduceExtraVideo,
 		canLock,
 		canPromote,
@@ -297,33 +294,6 @@ const TopBar = (props) =>
 			>
 				<Toolbar>
 					<Logo/>
-					<PulsingBadge
-						style={{ 'display': 'none' }}
-						color='secondary'
-						badgeContent={unread}
-						onClick={() => toggleToolArea()}
-					>
-						<IconButton
-							color='inherit'
-							aria-label={intl.formatMessage({
-								id             : 'label.openDrawer',
-								defaultMessage : 'Open drawer'
-							})}
-							className={classes.menuButton}
-						>
-							<MenuIcon />
-						</IconButton>
-					</PulsingBadge>
-					{ window.config.logo && <img alt='Logo' className={classes.logo} src={window.config.logo} /> }
-					<Typography
-						style={{ 'padding-left': '45px' }}
-						className={classes.title}
-						variant='h6'
-						color='inherit'
-						noWrap
-					>
-						{ window.config.title ? window.config.title : 'CETI Meet' }
-					</Typography>
 					<div className={classes.grow} />
 					<div className={classes.sectionDesktop}>
 						<Tooltip
@@ -342,7 +312,7 @@ const TopBar = (props) =>
 								onClick={(event) => handleMenuOpen(event, 'moreActions')}
 								color='inherit'
 							>
-								<ExtensionIcon />
+								<MoreHorizIcon />
 							</IconButton>
 						</Tooltip>
 						{ fullscreenEnabled &&

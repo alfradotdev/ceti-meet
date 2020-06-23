@@ -51,7 +51,7 @@ var config =
 	// Enable or disable simulcast for webcam video
 	simulcast                     : true,
 	// Enable or disable simulcast for screen sharing video
-	simulcastSharing              : false,
+	simulcastSharing              : true,
 	// Simulcast encoding layers and levels
 	simulcastEncodings            :
 	[
@@ -115,7 +115,7 @@ var config =
 	// control bar, not in the ME container.
 	buttonControlBar     : true,
 	permanentTopBar  		  : false,
-	hiddenControls    			: true,
+	hiddenControls    			: false,
 	// If false, will push videos away to make room for side
 	// drawer. If true, will overlay side drawer over videos
 	drawerOverlayed      : false,

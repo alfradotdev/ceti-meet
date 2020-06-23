@@ -6,15 +6,15 @@ import * as settingsActions from '../../actions/settingsActions';
 import PropTypes from 'prop-types';
 import { useIntl, FormattedMessage } from 'react-intl';
 import DialogContentText from '@material-ui/core/DialogContentText';
-import Button from '@material-ui/core/Button';
 import MuiDialogContent from '@material-ui/core/DialogContent';
-import MuiDialogActions from '@material-ui/core/DialogActions';
 import Grid from '@material-ui/core/Grid/Grid';
 import NuupImage from '../General/NuupImage';
 import NuupTitle from '../General/NuupTitle';
 import TextField from '@material-ui/core/TextField';
 import InputRoom from '../Home/Input';
-import Loading from '../General/Loading';
+import BottomNavigation from '@material-ui/core/BottomNavigation';
+import BottomNavigationAction from '@material-ui/core/BottomNavigationAction';
+import { Mic, CameraAlt, Home } from '@material-ui/icons';
 
 const styles = (theme) =>
 	({
@@ -67,6 +67,9 @@ const styles = (theme) =>
 		red :
 		{
 			color : 'rgba(153, 0, 0, 1)'
+		},
+		icons : {
+			width : '100%'
 		}
 	});
 
@@ -77,28 +80,38 @@ const DialogContent = withStyles((theme) => ({
 	}
 }))(MuiDialogContent);
 
-const DialogActions = withStyles((theme) => ({
-	root :
-	{
-		margin  : 0,
-		padding : theme.spacing(1)
-	}
-}))(MuiDialogActions);
-
 const JoinDialog = ({
 	roomClient,
 	room,
 	displayName,
 	classes,
-	roomId
+	roomId,
+	displayNameInProgress,
+	changeDisplayName
 }) =>
 {
 	const intl = useIntl();
+	const [ value, setValue ] = React.useState(-1);
 
-	setTimeout(() =>
+	const handleKeyDown = (event) =>
 	{
-		roomClient.join({ roomId, joinVideo: false });
-	}, 500);
+		const { key } = event;
+
+		switch (key)
+		{
+			case 'Enter':
+			case 'Escape':
+			{
+				if (displayName === '')
+					changeDisplayName('Guest');
+				if (room.inLobby)
+					roomClient.changeDisplayName(displayName);
+				break;
+			}
+			default:
+				break;
+		}
+	};
 
 	return (
 		<Grid container direction='row' spacing={4} justify='flex-start' alignItems='flex-start'>
@@ -119,8 +132,6 @@ const JoinDialog = ({
 							}
 						/>
 					</small>
-					<Loading/>
-
 				</DialogContentText>
 				<DialogContent>
 					<Grid container>
@@ -134,7 +145,21 @@ const JoinDialog = ({
 								value={displayName}
 								variant='outlined'
 								margin='normal'
-								disabled
+								disabled={displayNameInProgress}
+								onChange={(event) =>
+								{
+									const { value } = event.target;
+
+									changeDisplayName(value);
+								}}
+								onKeyDown={handleKeyDown}
+								onBlur={() =>
+								{
+									if (displayName === '')
+										changeDisplayName('Guest');
+									if (room.inLobby)
+										roomClient.changeDisplayName(displayName);
+								}}
 								fullWidth
 							/>
 						</Grid>
@@ -144,10 +169,6 @@ const JoinDialog = ({
 								roomId={roomId}
 								disabled
 								value={roomId}
-								onClick={() =>
-								{
-									roomClient.join({ roomId, joinVideo: false });
-								}}
 								button={false}
 							/>
 						</Grid>
@@ -195,22 +216,31 @@ const JoinDialog = ({
 						}
 					</DialogContent> : ''
 				}
-				<DialogActions>
-					<Button
-						onClick={() =>
+				<BottomNavigation
+					value={value}
+					onChange={(event, newValue) =>
+					{
+						if (newValue === 0)
 						{
 							window.location.href = '/';
-						}}
-						variant='contained'
-						color='secondary'
-						fullWidth
-					>
-						<FormattedMessage
-							id='room.returnToHome'
-							defaultMessage='Return to the Home'
-						/>
-					</Button>
-				</DialogActions>
+						}
+						else if (newValue === 1)
+						{
+							roomClient.join({ roomId, joinVideo: false });
+						}
+						else
+						{
+							roomClient.join({ roomId, joinVideo: true });
+						}
+						setValue(newValue);
+					}}
+					showLabels
+					className={classes.icons}
+				>
+					<BottomNavigationAction label='Goint to Home' icon={<Home />} />
+					<BottomNavigationAction label='Join with Mic' icon={<Mic />} />
+					<BottomNavigationAction label='Join with Camera' icon={<CameraAlt />} />
+				</BottomNavigation>
 			</Grid>
 			<Grid container item md={7} style={{ 'padding-top': '60px' }}>
 				<NuupImage/>
@@ -230,7 +260,7 @@ JoinDialog.propTypes =
 	loggedIn              : PropTypes.bool.isRequired,
 	myPicture             : PropTypes.string,
 	changeDisplayName     : PropTypes.func.isRequired,
-	classes               : PropTypes.object.isRequired
+	classes               : PropTypes.object.isRequired,
 };
 
 const mapStateToProps = (state) =>

@@ -22,7 +22,7 @@ const styles = (theme) =>
 			position    	: 'fixed',
 			paddingLeft		: '50px',
 			paddingRight	: '50px',
-			height       : 'calc(100vh - 64px)',
+			height       : 'calc(100% - 64px)',
 			minHeight    : '100%',
 			width        : '100vw',
 			top        		: '60px',
