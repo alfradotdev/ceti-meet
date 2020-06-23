@@ -32,7 +32,7 @@ If you want to install it on the Debian & Ubuntu based operating systems.
 ceti-meet will run on nodejs v10.x and later versions. (v12.x has a know issue for now, please until it will be fixed use the 10.x version)
 To install see here [here](https://github.com/nodesource/distributions/blob/master/README.md#debinstall).
 
-* Download .deb package from [here](https://github.com/havfo/ceti-meet/actions?query=workflow%3ADeployer+branch%3Amaster+is%3Asuccess) (job artifact)
+* Download .deb package from [here](https://github.com/ceti-systems/meet/actions?query=workflow%3ADeployer+branch%3Amaster+is%3Asuccess) (job artifact)
 
 * Unzip the file
 

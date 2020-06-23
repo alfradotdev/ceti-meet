@@ -1,6 +1,6 @@
 import debug from 'debug';
 
-const APP_NAME = 'ceti-nuup';
+const APP_NAME = 'ceti-meet';
 
 export default class Logger
 {

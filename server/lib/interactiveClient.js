@@ -2,7 +2,7 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const SOCKET_PATH_UNIX = '/tmp/ceti-meet-server.sock';
+const SOCKET_PATH_UNIX = '/tmp/cei-meet-server.sock';
 const SOCKET_PATH_WIN = path.join('\\\\?\\pipe', process.cwd(), 'ceti-meet-server');
 const SOCKET_PATH = os.platform() === 'win32'? SOCKET_PATH_WIN : SOCKET_PATH_UNIX;
 
