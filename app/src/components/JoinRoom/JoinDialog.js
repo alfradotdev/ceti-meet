@@ -85,11 +85,33 @@ const JoinDialog = ({
 	room,
 	displayName,
 	classes,
-	roomId
+	roomId,
+	displayNameInProgress,
+	changeDisplayName
 }) =>
 {
 	const intl = useIntl();
 	const [ value, setValue ] = React.useState(-1);
+
+	const handleKeyDown = (event) =>
+	{
+		const { key } = event;
+
+		switch (key)
+		{
+			case 'Enter':
+			case 'Escape':
+			{
+				if (displayName === '')
+					changeDisplayName('Guest');
+				if (room.inLobby)
+					roomClient.changeDisplayName(displayName);
+				break;
+			}
+			default:
+				break;
+		}
+	};
 
 	return (
 		<Grid container direction='row' spacing={4} justify='flex-start' alignItems='flex-start'>
@@ -123,6 +145,21 @@ const JoinDialog = ({
 								value={displayName}
 								variant='outlined'
 								margin='normal'
+								disabled={displayNameInProgress}
+								onChange={(event) =>
+								{
+									const { value } = event.target;
+
+									changeDisplayName(value);
+								}}
+								onKeyDown={handleKeyDown}
+								onBlur={() =>
+								{
+									if (displayName === '')
+										changeDisplayName('Guest');
+									if (room.inLobby)
+										roomClient.changeDisplayName(displayName);
+								}}
 								fullWidth
 							/>
 						</Grid>
@@ -223,7 +260,7 @@ JoinDialog.propTypes =
 	loggedIn              : PropTypes.bool.isRequired,
 	myPicture             : PropTypes.string,
 	changeDisplayName     : PropTypes.func.isRequired,
-	classes               : PropTypes.object.isRequired
+	classes               : PropTypes.object.isRequired,
 };
 
 const mapStateToProps = (state) =>

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-process.title = 'ceti-meet-server';
+process.title = 'multiparty-meeting-server';
 
 const config = require('./config/config');
 const fs = require('fs');

@@ -77,7 +77,7 @@ module.exports =
 	redisOptions : {},
 	// session cookie secret
 	cookieSecret : 'T0P-S3cR3t_cook!e',
-	cookieName   : 'ceti-meet.sid',
+	cookieName   : 'multiparty-meeting.sid',
 	// if you use encrypted private key the set the passphrase
 	tls          :
 	{
