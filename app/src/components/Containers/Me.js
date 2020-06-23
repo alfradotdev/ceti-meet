@@ -22,6 +22,9 @@ import VideoIcon from '@material-ui/icons/Videocam';
 import VideoOffIcon from '@material-ui/icons/VideocamOff';
 import ScreenIcon from '@material-ui/icons/ScreenShare';
 import ScreenOffIcon from '@material-ui/icons/StopScreenShare';
+import WebCam from '../Room/WebCam';
+import ShareScreen from '../Room/ShareScreen';
+import RaisedHand from '../Room/RaisedHand';
 
 const styles = (theme) =>
     ({
