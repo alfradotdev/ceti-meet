@@ -8,7 +8,7 @@
 %define _date           %(date +'%%Y%%m%%dT%%H%%M%%S')
 %define _release        1
 
-Name:                   multiparty-meeting
+Name:                   ceti-meet
 Version:                3.2.1
 License:                MIT
 Summary:                CETI web-meetings using mediasoup and WebRTC

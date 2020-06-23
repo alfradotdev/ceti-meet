@@ -203,7 +203,7 @@ function run()
 					/>
 				</RawIntlProvider>
 			</MuiThemeProvider>,
-			document.getElementById('multiparty-meeting')
+			document.getElementById('ceti-meet')
 		);
 
 		return;
@@ -251,7 +251,7 @@ function run()
 				</RawIntlProvider>
 			</MuiThemeProvider>
 		</Provider>,
-		document.getElementById('multiparty-meeting')
+		document.getElementById('ceti-meet')
 	);
 }
 

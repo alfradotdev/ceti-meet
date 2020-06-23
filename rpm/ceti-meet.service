@@ -1,0 +1,19 @@
+[Unit]
+Description=ceti-meet is a audio / video meeting service running in the browser and powered by webRTC
+After=network.target
+
+[Service]
+EnvironmentFile=-/etc/sysconfig/ceti-meet
+ExecStart=/opt/ceti-meet/server/server.js
+Restart=always
+User=mm
+Group=mm
+WorkingDirectory=/opt/ceti-meet/server
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+ProtectSystem=full
+ProtectHome=true
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
