@@ -15,6 +15,7 @@ import InputRoom from '../Home/Input';
 import BottomNavigation from '@material-ui/core/BottomNavigation';
 import BottomNavigationAction from '@material-ui/core/BottomNavigationAction';
 import { Mic, CameraAlt, Home } from '@material-ui/icons';
+import Loading from '../General/Loading';
 
 const styles = (theme) =>
 	({
@@ -123,15 +124,7 @@ const JoinDialog = ({
 						defaultMessage={
 							'The room is ready'
 						}
-					/> |
-					<small style={{ 'color': 'green' }}>
-						<FormattedMessage
-							id='room.joining'
-							defaultMessage={
-								' Joining...'
-							}
-						/>
-					</small>
+					/>
 				</DialogContentText>
 				<DialogContent>
 					<Grid container>
@@ -148,9 +141,9 @@ const JoinDialog = ({
 								disabled={displayNameInProgress}
 								onChange={(event) =>
 								{
-									const { value } = event.target;
+									const { _value } = event.target;
 
-									changeDisplayName(value);
+									changeDisplayName(_value);
 								}}
 								onKeyDown={handleKeyDown}
 								onBlur={() =>
@@ -210,7 +203,7 @@ const JoinDialog = ({
 							>
 								<FormattedMessage
 									id='room.locketWait'
-									defaultMessage='The room is Private - hang on until somebody lets you in ...'
+									defaultMessage='The room is Private, awaiting approval ...'
 								/>
 							</DialogContentText>
 						}
@@ -220,26 +213,35 @@ const JoinDialog = ({
 					value={value}
 					onChange={(event, newValue) =>
 					{
+						setValue(newValue);
 						if (newValue === 0)
 						{
 							window.location.href = '/';
 						}
 						else if (newValue === 1)
 						{
-							roomClient.join({ roomId, joinVideo: false });
+							setTimeout(() =>
+							{
+								roomClient.join({ roomId, joinVideo: false });
+							}, 1000);
 						}
-						else
+						else if (newValue === 2)
 						{
-							roomClient.join({ roomId, joinVideo: true });
+							setTimeout(() =>
+							{
+								roomClient.join({ roomId, joinVideo: true });
+							}, 1000);
 						}
-						setValue(newValue);
 					}}
 					showLabels
 					className={classes.icons}
 				>
-					<BottomNavigationAction label='Goint to Home' icon={<Home />} />
-					<BottomNavigationAction label='Join with Mic' icon={<Mic />} />
-					<BottomNavigationAction label='Join with Camera' icon={<CameraAlt />} />
+					<BottomNavigationAction label='Go to Home' icon={<Home />} />
+					<BottomNavigationAction disabled={value>0} label='Join with Mic' icon={<Mic />} />
+					<BottomNavigationAction disabled={value>0} label='Join with Camera' icon={<CameraAlt />} />
+					{value > 0 &&
+					<BottomNavigationAction icon={<Loading/>}/>
+					}
 				</BottomNavigation>
 			</Grid>
 			<Grid container item md={7} style={{ 'padding-top': '60px' }}>
@@ -260,7 +262,7 @@ JoinDialog.propTypes =
 	loggedIn              : PropTypes.bool.isRequired,
 	myPicture             : PropTypes.string,
 	changeDisplayName     : PropTypes.func.isRequired,
-	classes               : PropTypes.object.isRequired,
+	classes               : PropTypes.object.isRequired
 };
 
 const mapStateToProps = (state) =>
