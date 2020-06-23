@@ -5,8 +5,8 @@ node_modules/
 /app/public/images/logo.*
 #/server/config/
 #!/server/config/config.example.js
-/server/public/
-/server/certs/
+#/server/public/
+#/server/certs/
 !/server/certs/mediasoup-demo.localhost.*
 .vscode
 .idea
