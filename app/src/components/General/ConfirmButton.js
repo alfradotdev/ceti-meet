@@ -6,6 +6,7 @@ import SpeedDialAction from '@material-ui/lab/SpeedDialAction';
 import { CallEnd } from '@material-ui/icons';
 import LockIcon from '@material-ui/icons/Lock';
 import LockOpenIcon from '@material-ui/icons/LockOpen';
+import { useIntl } from 'react-intl';
 
 const useStyles = makeStyles((theme) => ({
 	root : {
@@ -29,19 +30,18 @@ const useStyles = makeStyles((theme) => ({
 const actions = [
 	{
 		id   : 'leave',
-		icon : <CallEnd style={{ 'color': 'red' }}/>,
-		name : 'Lave Meet'
+		icon : <CallEnd style={{ 'color': 'red' }}/>
 	},
 	{
 		id         : 'locked',
 		icon       : <LockIcon />,
-		iconLocked : <LockOpenIcon />,
-		name       : 'Lock room'
+		iconLocked : <LockOpenIcon />
 	}
 ];
 
 export default function ConfirmButton(options)
 {
+	const intl = useIntl();
 	const classes = useStyles();
 	const [ open, setOpen ] = React.useState(false);
 	const [ hidden ] = React.useState(false);
@@ -56,10 +56,25 @@ export default function ConfirmButton(options)
 		setOpen(true);
 	};
 
+	const toolTips = {
+		'leave' : intl.formatMessage({
+			id             : 'tooltip.leaveMeet',
+			defaultMessage : 'Leave Meet'
+		}),
+		'unLocked' : intl.formatMessage({
+			id             : 'tooltip.lockRoom',
+			defaultMessage : 'Lock Room'
+		}),
+		'locked' : intl.formatMessage({
+			id             : 'tooltip.unLockRoom',
+			defaultMessage : 'Unlock Room'
+		})
+	};
+
 	return (
 		<SpeedDial
 			style={{ top: '-15px', left: '-5px' }}
-			ariaLabel='Leave Room'
+			ariaLabel='Manage Meet'
 			className={classes.speedDial}
 			hidden={hidden}
 			icon={<SpeedDialIcon icon={<CallEnd/>} />}
@@ -73,11 +88,10 @@ export default function ConfirmButton(options)
 				<SpeedDialAction
 					key={action.name}
 					icon={action.id === 'locked' ? (options.lockedRoom ? action.icon : action.iconLocked) : action.icon}
-					tooltipTitle={action.name}
+					tooltipTitle={action.id === 'locked' ? toolTips[options.roomStatus] : toolTips[action.id]}
 					onClick={
 						options.onClick[action.id]
 					}
-					//disabled={action.id === 'locked' && options.lockedRoom}
 				/>
 			))}
 		</SpeedDial>

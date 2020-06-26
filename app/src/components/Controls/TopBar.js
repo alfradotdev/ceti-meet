@@ -247,16 +247,10 @@ const TopBar = (props) =>
 	const isMenuOpen = Boolean(anchorEl);
 	const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
 
-	const lockTooltip = room.locked ?
-		intl.formatMessage({
-			id             : 'tooltip.unLockRoom',
-			defaultMessage : 'Unlock room'
-		})
-		:
-		intl.formatMessage({
-			id             : 'tooltip.lockRoom',
-			defaultMessage : 'Lock room'
-		});
+	const shareTooltip = intl.formatMessage({
+		id             : 'tooltip.shareMeet',
+		defaultMessage : 'Share meet'
+	});
 
 	const fullscreenTooltip = fullscreen ?
 		intl.formatMessage({
@@ -351,7 +345,7 @@ const TopBar = (props) =>
 								<Build />
 							</IconButton>
 						</Tooltip>
-						<Tooltip title={lockTooltip}>
+						<Tooltip title={shareTooltip}>
 							<span className={classes.disabledButton}>
 								<IconButton
 									aria-label={intl.formatMessage({
@@ -509,7 +503,7 @@ const TopBar = (props) =>
 						aria-label={intl.formatMessage({
 							id             : 'tooltip.leave',
 							defaultMessage : 'Leave'
-						})}moreActions
+						})}
 						className={classes.leaveRoom}
 						color='inherit'
 					>
@@ -522,40 +516,28 @@ const TopBar = (props) =>
 									},
 									'locked' : () =>
 									{
-										if (room.locked)
-										{
-											roomClient.unlockRoom();
-										}
-										else
-										{
-											roomClient.lockRoom();
-										}
+										roomClient.unlockRoom();
 									}
 								}}
 								lockedRoom
+								roomStatus={'locked'}
 							/>
 						}
 						{!room.locked &&
-						<ConfirmButton
-							onClick={{
-								'leave' : () =>
-								{
-									roomClient.close();
-								},
-								'locked' : () =>
-								{
-									if (room.locked)
+							<ConfirmButton
+								onClick={{
+									'leave' : () =>
 									{
-										roomClient.unlockRoom();
-									}
-									else
+										roomClient.close();
+									},
+									'locked' : () =>
 									{
 										roomClient.lockRoom();
 									}
-								}
-							}}
-							lockedRoom={false}
-						/>
+								}}
+								roomStatus={'unLocked'}
+								lockedRoom={false}
+							/>
 						}
 					</IconButton>
 				</Toolbar>

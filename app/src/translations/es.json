@@ -25,6 +25,9 @@
 	"label.messages": "Mensajes",
 	"label.files": "Archivos",
 	"label.sound": "Sonido",
+	"tooltip.shareMeet": "Compartir Reunión",
+	"tooltip.layout": "Disposición",
+	"tooltip.leaveMeet": "Abandonar Reunión",
 
 	"room.cookieConsent": "Esta web utiliza cookies para mejorar la experiencia de usuario",
 	"room.consentUnderstand": "I understand",
