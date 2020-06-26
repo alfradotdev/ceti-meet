@@ -6,48 +6,10 @@ import { withRoomContext } from '../../RoomContext';
 import * as settingsActions from '../../actions/settingsActions';
 import PropTypes from 'prop-types';
 import { useIntl, FormattedMessage } from 'react-intl';
-import classnames from 'classnames';
 import MenuItem from '@material-ui/core/MenuItem';
 import FormHelperText from '@material-ui/core/FormHelperText';
 import FormControl from '@material-ui/core/FormControl';
-import FormControlLabel from '@material-ui/core/FormControlLabel';
 import Select from '@material-ui/core/Select';
-import Slider from '@material-ui/core/Slider';
-import Typography from '@material-ui/core/Typography';
-import Collapse from '@material-ui/core/Collapse';
-import List from '@material-ui/core/List';
-import ListItem from '@material-ui/core/ListItem';
-import ListItemText from '@material-ui/core/ListItemText';
-import ExpandLess from '@material-ui/icons/ExpandLess';
-import ExpandMore from '@material-ui/icons/ExpandMore';
-import Switch from '@material-ui/core/Switch';
-
-const NoiseSlider = withStyles(
-	{
-		root :
-			{
-				color   : '#3880ff',
-				height  : 2,
-				padding : '15px 0'
-			},
-		track : {
-			height : 2
-		},
-		rail : {
-			height  : 2,
-			opacity : 0.2
-		},
-		mark : {
-			backgroundColor : '#bfbfbf',
-			height          : 10,
-			width           : 3,
-			marginTop       : -3
-		},
-		markActive : {
-			opacity         : 1,
-			backgroundColor : 'currentColor'
-		}
-	})(Slider);
 
 const styles = (theme) => ({
 	setting :
@@ -95,9 +57,6 @@ const VideoSettings = ({
 {
 	const intl = useIntl();
 
-	const [ audioSettingsOpen, setAudioSettingsOpen ] = React.useState(false);
-	const [ videoSettingsOpen, setVideoSettingsOpen ] = React.useState(false);
-
 	const resolutions = [ {
 		value : 'low',
 		label : intl.formatMessage({
@@ -140,20 +99,6 @@ const VideoSettings = ({
 		webcams = Object.values(me.webcamDevices);
 	else
 		webcams = [];
-
-	let audioDevices;
-
-	if (me.audioDevices)
-		audioDevices = Object.values(me.audioDevices);
-	else
-		audioDevices = [];
-
-	let audioOutputDevices;
-
-	if (me.audioOutputDevices)
-		audioOutputDevices = Object.values(me.audioOutputDevices);
-	else
-		audioOutputDevices = [];
 
 	return (
 		<React.Fragment>
