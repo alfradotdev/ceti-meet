@@ -34,9 +34,10 @@ const useStyles = makeStyles((theme) => ({
 		}
 	},
 	title : {
-		paddingLeft                  : '65px',
+		paddingLeft                    : '65px',
 		[theme.breakpoints.down('xs')] :
 			{
+				display    	: 'none',
 				paddingLeft : '50px'
 			}
 	}
