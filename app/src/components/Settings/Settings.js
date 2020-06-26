@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import { withStyles } from '@material-ui/core/styles';
 import * as roomActions from '../../actions/roomActions';
 import PropTypes from 'prop-types';
-import { useIntl, FormattedMessage } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
 import Dialog from '@material-ui/core/Dialog';
@@ -61,8 +61,6 @@ const Settings = ({
 	classes
 }) =>
 {
-	const intl = useIntl();
-
 	return (
 		<Dialog
 			className={classes.root}
