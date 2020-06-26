@@ -28,7 +28,7 @@ const styles = (theme) =>
 			},
 		dialogPaper :
 			{
-				right: 	'0px',
+				right                          : '0px',
 				width                          : '30vw',
 				[theme.breakpoints.down('lg')] :
 					{
