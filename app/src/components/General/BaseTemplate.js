@@ -22,8 +22,8 @@ const styles = (theme) =>
 			position    	: 'fixed',
 			paddingLeft		: '50px',
 			paddingRight	: '50px',
-			height       : 'calc(100% - 64px)',
-			minHeight    : '100%',
+			height       : 'calc(100% - 60px)',
+			minHeight    : 'calc(100% - 64px)',
 			width        : '100vw',
 			top        		: '60px',
 			overflowY    : 'auto',
@@ -36,15 +36,6 @@ const styles = (theme) =>
 			top             : '0px',
 			width        			: '100%',
 			height       			: '60px'
-		},
-		container : {
-			position        : 'fixed',
-			width           : '100%',
-			height          : '100%',
-			backgroundColor : 'white',
-			margin          : '0px',
-			padding         : '0px',
-			top         				: '60px'
 		},
 		logo :
 		{

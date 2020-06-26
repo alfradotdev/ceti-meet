@@ -6,50 +6,51 @@ import PropTypes from 'prop-types';
 import { useIntl, FormattedMessage } from 'react-intl';
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
-import MediaSettings from './MediaSettings';
-import AppearenceSettings from './AppearenceSettings';
-import AdvancedSettings from './AdvancedSettings';
 import Dialog from '@material-ui/core/Dialog';
-import DialogTitle from '@material-ui/core/DialogTitle';
 import DialogActions from '@material-ui/core/DialogActions';
 import Button from '@material-ui/core/Button';
-
+import { Videocam, VolumeUp, Laptop } from '@material-ui/icons';
+import VideoSettings from './VideoSettings';
+import SoundSettings from './SoundSettings';
+import AppearenceSettings from './AppearanceSettings';
 const tabs =
-[
-	'media',
-	'appearence',
-	'advanced'
-];
+	[
+		'video',
+		'audio',
+		'appearance'
+	];
 
 const styles = (theme) =>
 	({
 		root :
-		{
-		},
+			{
+
+			},
 		dialogPaper :
-		{
-			width                          : '30vw',
-			[theme.breakpoints.down('lg')] :
 			{
-				width : '40vw'
+				right: 	'0px',
+				width                          : '30vw',
+				[theme.breakpoints.down('lg')] :
+					{
+						width : '40vw'
+					},
+				[theme.breakpoints.down('md')] :
+					{
+						width : '50vw'
+					},
+				[theme.breakpoints.down('sm')] :
+					{
+						width : '70vw'
+					},
+				[theme.breakpoints.down('xs')] :
+					{
+						width : '90vw'
+					}
 			},
-			[theme.breakpoints.down('md')] :
-			{
-				width : '50vw'
-			},
-			[theme.breakpoints.down('sm')] :
-			{
-				width : '70vw'
-			},
-			[theme.breakpoints.down('xs')] :
-			{
-				width : '90vw'
-			}
-		},
 		tabsHeader :
-		{
-			flexGrow : 1
-		}
+			{
+				flexGrow : 1
+			}
 	});
 
 const Settings = ({
@@ -71,12 +72,6 @@ const Settings = ({
 				paper : classes.dialogPaper
 			}}
 		>
-			<DialogTitle id='form-dialog-title'>
-				<FormattedMessage
-					id='settings.settings'
-					defaultMessage='Settings'
-				/>
-			</DialogTitle>
 			<Tabs
 				className={classes.tabsHeader}
 				value={tabs.indexOf(currentSettingsTab)}
@@ -87,28 +82,35 @@ const Settings = ({
 			>
 				<Tab
 					label={
-						intl.formatMessage({
-							id             : 'label.media',
-							defaultMessage : 'Media'
-						})
+						<FormattedMessage
+							id='label.video'
+							defaultMessage='Video'
+						/>
 					}
+					icon={<Videocam />}
 				/>
 				<Tab
-					label={intl.formatMessage({
-						id             : 'label.appearance',
-						defaultMessage : 'Appearence'
-					})}
+					label={
+						<FormattedMessage
+							id='label.sound'
+							defaultMessage='Sound'
+						/>
+					}
+					icon={<VolumeUp />}
 				/>
 				<Tab
-					label={intl.formatMessage({
-						id             : 'label.advanced',
-						defaultMessage : 'Advanced'
-					})}
+					label={
+						<FormattedMessage
+							id='label.appearance'
+							defaultMessage='Appearance'
+						/>
+					}
+					icon={<Laptop />}
 				/>
 			</Tabs>
-			{currentSettingsTab === 'media' && <MediaSettings />}
-			{currentSettingsTab === 'appearence' && <AppearenceSettings />}
-			{currentSettingsTab === 'advanced' && <AdvancedSettings />}
+			{currentSettingsTab === 'video' && <VideoSettings />}
+			{currentSettingsTab === 'audio' && <SoundSettings />}
+			{currentSettingsTab === 'appearance' && <AppearenceSettings />}
 			<DialogActions>
 				<Button onClick={() => handleCloseSettings(false)} color='primary'>
 					<FormattedMessage
@@ -122,13 +124,13 @@ const Settings = ({
 };
 
 Settings.propTypes =
-{
-	currentSettingsTab  : PropTypes.string.isRequired,
-	settingsOpen        : PropTypes.bool.isRequired,
-	handleCloseSettings : PropTypes.func.isRequired,
-	setSettingsTab      : PropTypes.func.isRequired,
-	classes             : PropTypes.object.isRequired
-};
+	{
+		currentSettingsTab  : PropTypes.string.isRequired,
+		settingsOpen        : PropTypes.bool.isRequired,
+		handleCloseSettings : PropTypes.func.isRequired,
+		setSettingsTab      : PropTypes.func.isRequired,
+		classes             : PropTypes.object.isRequired
+	};
 
 const mapStateToProps = (state) =>
 	({

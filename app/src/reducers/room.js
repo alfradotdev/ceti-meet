@@ -21,10 +21,11 @@ const initialState =
 	selectedPeerId                : null,
 	spotlights                    : [],
 	settingsOpen                  : false,
+	shareOpen                  	  : false,
 	extraVideoOpen                : false,
 	helpOpen                      : false,
 	aboutOpen                     : false,
-	currentSettingsTab            : 'media', // media, appearence, advanced
+	currentSettingsTab            : 'video', // video, sound, screen
 	lockDialogOpen                : false,
 	joined                        : false,
 	muteAllInProgress             : false,
@@ -115,11 +116,11 @@ const room = (state = initialState, action) =>
 			return { ...state, settingsOpen };
 		}
 
-		case 'SET_CONFIRM_OPEN':
+		case 'SET_SHARE_OPEN':
 		{
-			const { confirmOpen } = action.payload;
+			const { shareOpen } = action.payload;
 
-			return { ...state, confirmOpen};
+			return { ...state, shareOpen };
 		}
 
 		case 'SET_EXTRA_VIDEO_OPEN':

@@ -113,7 +113,7 @@ const CreateRoom = ({
 			<NuupTitle/>
 			<DialogContent>
 				<Grid container>
-					<Grid container md={12} spacing={1} alignItems='flex-end'>
+					<Grid container md={12} spacing={1} alignItems='flex-end' style={{ 'display': 'none' }}>
 						<DialogContentText gutterBottom>
 							<FormattedMessage
 								id='room.setYourName'

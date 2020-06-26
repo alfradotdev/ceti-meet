@@ -1,0 +1,195 @@
+import React from 'react';
+import { connect } from 'react-redux';
+import { withStyles } from '@material-ui/core/styles';
+import * as roomActions from '../../actions/roomActions';
+import PropTypes from 'prop-types';
+import Dialog from '@material-ui/core/Dialog';
+import DialogTitle from '@material-ui/core/DialogTitle';
+import DialogActions from '@material-ui/core/DialogActions';
+import DialogContent from '@material-ui/core/DialogContent';
+import FormattedMessage from 'react-intl/dist/components/message';
+import { useIntl } from 'react-intl';
+import { CopyToClipboard } from 'react-copy-to-clipboard';
+import FileCopyIcon from '@material-ui/icons/FileCopy';
+import Button from '@material-ui/core/Button';
+import Popover from '@material-ui/core/Popover';
+import Alert from '@material-ui/lab/Alert';
+
+const styles = (theme) =>
+	({
+		dialogPaper :
+		{
+			width                          : '30vw',
+			[theme.breakpoints.down('lg')] :
+			{
+				width : '40vw'
+			},
+			[theme.breakpoints.down('md')] :
+			{
+				width : '50vw'
+			},
+			[theme.breakpoints.down('sm')] :
+			{
+				width : '70vw'
+			},
+			[theme.breakpoints.down('xs')] :
+			{
+				width : '90vw'
+			}
+		},
+		tabsHeader :
+		{
+			flexGrow : 1
+		},
+		copy : {
+			width           : '100%',
+			height       			: '50px',
+			borderRadius    : '0',
+			color           : '#212526',
+			backgroundColor : '#ffffff',
+			borderColor     : '#ffffff',
+			border       			: '0px',
+			boxShadow     		: '0px 0px 0px 0px transparent',
+			'&:focus'       : {
+				borderRadius    : '0',
+				color           : '#212526',
+				backgroundColor : '#ded7d7',
+				borderColor     : '#ded7d7',
+				border       			: '0px',
+				boxShadow     		: '0px 0px 0px 0px transparent'
+
+			}
+		},
+		button : {
+			margin : theme.spacing(1)
+		},
+	});
+
+const ShareMeet = ({
+	shareOpen,
+	handleCloseShare,
+	classes
+}) =>
+{
+	const intl = useIntl();
+	const text = intl.formatMessage({
+		id             : 'room.share_meet_message',
+		defaultMessage : 'To join the video call, click on this link:'
+	});
+	const url = window.location.href;
+
+	const [ anchorEl, setAnchorEl ] = React.useState(null);
+
+	const handleClick = (event) =>
+	{
+		setAnchorEl(event.currentTarget);
+	};
+
+	const handleClose = () =>
+	{
+		setAnchorEl(null);
+	};
+
+	const open = Boolean(anchorEl);
+	const id = open ? 'simple-popover' : undefined;
+
+	return (
+		<Dialog
+			className={classes.root}
+			open={shareOpen}
+			onClose={() => handleCloseShare(false)}
+			classes={{
+				paper : classes.dialogPaper
+			}}
+		>
+			<DialogTitle id='form-dialog-title'>
+				<FormattedMessage
+					id='room.invite_people'
+					defaultMessage='Invite People'
+				/>
+			</DialogTitle>
+			<DialogContent>
+				<FormattedMessage
+					id='room.invite_people_message'
+					defaultMessage='Share this information with the people you want to invite'
+				/>
+				<hr/>
+				{url}
+			</DialogContent>
+			<DialogActions style={{ 'padding': '0px' }}>
+				<CopyToClipboard
+					className={classes.copy}
+					text={text + url}
+				>
+					<div>
+						<Button
+							className={classes.copy}
+							variant='contained'
+							color='default'
+							startIcon={<FileCopyIcon />}
+							onClick={handleClick}
+						>
+							<FormattedMessage
+								style={{ 'padding-left': '10px', 'padding-top': '-10px' }}
+								id='room.data_meet'
+								defaultMessage='Copy meeting access data'
+							/>
+						</Button>
+						<Popover
+							id={id}
+							open={open}
+							anchorEl={anchorEl}
+							onClose={handleClose}
+							anchorOrigin={{
+								vertical   : 'bottom',
+								horizontal : 'center'
+							}}
+							transformOrigin={{
+								vertical   : 'top',
+								horizontal : 'center'
+							}}
+						>
+							<Alert severity='success'>
+								<FormattedMessage
+									id='room.copy_data'
+									defaultMessage='Access data copied to clipboard'
+								/>
+							</Alert>
+						</Popover>
+					</div>
+				</CopyToClipboard>
+			</DialogActions>
+		</Dialog>
+	);
+};
+
+ShareMeet.propTypes =
+{
+	roomClient       : PropTypes.bool.isRequired,
+	shareOpen        : PropTypes.bool.isRequired,
+	handleCloseShare : PropTypes.func.isRequired,
+	classes          : PropTypes.object.isRequired
+};
+
+const mapStateToProps = (state) =>
+	({
+		shareOpen : state.room.shareOpen
+	});
+
+const mapDispatchToProps = {
+	handleCloseShare : roomActions.setShareOpen
+};
+
+export default connect(
+	mapStateToProps,
+	mapDispatchToProps,
+	null,
+	{
+		areStatesEqual : (next, prev) =>
+		{
+			return (
+				prev.room.shareOpen === next.room.shareOpen
+			);
+		}
+	}
+)(withStyles(styles)(ShareMeet));

@@ -20,27 +20,27 @@ import Toolbar from '@material-ui/core/Toolbar';
 import MenuItem from '@material-ui/core/MenuItem';
 import Menu from '@material-ui/core/Menu';
 import Popover from '@material-ui/core/Popover';
-import IconButton from '@material-ui/core/IconButton';
+
 import Avatar from '@material-ui/core/Avatar';
 import Badge from '@material-ui/core/Badge';
 import Paper from '@material-ui/core/Paper';
-import ExtensionIcon from '@material-ui/icons/Extension';
 import AccountCircle from '@material-ui/icons/AccountCircle';
 import FullScreenIcon from '@material-ui/icons/Fullscreen';
 import FullScreenExitIcon from '@material-ui/icons/FullscreenExit';
-import SettingsIcon from '@material-ui/icons/Settings';
 import SecurityIcon from '@material-ui/icons/Security';
 import PeopleIcon from '@material-ui/icons/People';
-import LockIcon from '@material-ui/icons/Lock';
-import LockOpenIcon from '@material-ui/icons/LockOpen';
 import VideoCallIcon from '@material-ui/icons/VideoCall';
 import Tooltip from '@material-ui/core/Tooltip';
 import MoreIcon from '@material-ui/icons/MoreVert';
-import HelpIcon from '@material-ui/icons/Help';
 import InfoIcon from '@material-ui/icons/Info';
-import ConfirmButton from '../General/ConfirmButton';
 import MoreHorizIcon from '@material-ui/icons/MoreHoriz';
 import Logo from '../General/Logo';
+import ShareIcon from '@material-ui/icons/Share';
+import IconButton from '@material-ui/core/IconButton';
+import { Build } from '@material-ui/icons';
+import ConfirmButton from '../General/ConfirmButton';
+import AppsIcon from '@material-ui/icons/Apps';
+import ViewCompactIcon from '@material-ui/icons/ViewCompact';
 
 const styles = (theme) =>
 	({
@@ -233,16 +233,15 @@ const TopBar = (props) =>
 		fullscreen,
 		onFullscreen,
 		setSettingsOpen,
-		setConfirmOpen,
+		setShareOpen,
 		setExtraVideoOpen,
-		setHelpOpen,
 		setAboutOpen,
 		setLockDialogOpen,
 		openUsersTab,
 		canProduceExtraVideo,
-		canLock,
 		canPromote,
-		classes
+		classes,
+		handleChangeMode
 	} = props;
 
 	const isMenuOpen = Boolean(anchorEl);
@@ -336,28 +335,6 @@ const TopBar = (props) =>
 						}
 						<Tooltip
 							title={intl.formatMessage({
-								id             : 'tooltip.participants',
-								defaultMessage : 'Show participants'
-							})}
-						>
-							<IconButton
-								aria-label={intl.formatMessage({
-									id             : 'tooltip.participants',
-									defaultMessage : 'Show participants'
-								})}
-								color='inherit'
-								onClick={() => openUsersTab()}
-							>
-								<Badge
-									color='primary'
-									badgeContent={peersLength + 1}
-								>
-									<PeopleIcon />
-								</Badge>
-							</IconButton>
-						</Tooltip>
-						<Tooltip
-							title={intl.formatMessage({
 								id             : 'tooltip.settings',
 								defaultMessage : 'Show settings'
 							})}
@@ -371,36 +348,24 @@ const TopBar = (props) =>
 								color='inherit'
 								onClick={() => setSettingsOpen(!room.settingsOpen)}
 							>
-								<SettingsIcon />
+								<Build />
 							</IconButton>
 						</Tooltip>
 						<Tooltip title={lockTooltip}>
 							<span className={classes.disabledButton}>
 								<IconButton
 									aria-label={intl.formatMessage({
-										id             : 'tooltip.lockRoom',
-										defaultMessage : 'Lock room'
+										id             : 'tooltip.shareMeet',
+										defaultMessage : 'Share Meet'
 									})}
 									className={classes.actionButton}
 									color='inherit'
-									disabled={!canLock}
 									onClick={() =>
 									{
-										if (room.locked)
-										{
-											roomClient.unlockRoom();
-										}
-										else
-										{
-											roomClient.lockRoom();
-										}
+										setShareOpen(!room.shareOpen);
 									}}
 								>
-									{ room.locked ?
-										<LockIcon />
-										:
-										<LockOpenIcon />
-									}
+									<ShareIcon/>
 								</IconButton>
 							</span>
 						</Tooltip>
@@ -492,32 +457,106 @@ const TopBar = (props) =>
 							<MoreIcon />
 						</IconButton>
 					</div>
+					<Tooltip
+						title={intl.formatMessage({
+							id             : 'tooltip.layout',
+							defaultMessage : 'Layout'
+						})}
+					>
+						<IconButton
+							aria-label={intl.formatMessage({
+								id             : 'tooltip.layout',
+								defaultMessage : 'Layout'
+							})}
+							color='inherit'
+							onClick={() =>
+							{
+								handleChangeMode(room.mode === 'democratic' ? 'filmstrip' : 'democratic');
+							}}
+						>
+							<Badge
+								color='primary'
+							>
+								{room.mode === 'filmstrip' && <ViewCompactIcon />}
+								{room.mode === 'democratic' && <AppsIcon />}
+							</Badge>
+						</IconButton>
+					</Tooltip>
+					<Tooltip
+						title={intl.formatMessage({
+							id             : 'tooltip.participants',
+							defaultMessage : 'Show participants'
+						})}
+					>
+						<IconButton
+							aria-label={intl.formatMessage({
+								id             : 'tooltip.participants',
+								defaultMessage : 'Show participants'
+							})}
+							color='inherit'
+							onClick={() => openUsersTab()}
+						>
+							<Badge
+								color='primary'
+								badgeContent={peersLength + 1}
+							>
+								<PeopleIcon />
+							</Badge>
+						</IconButton>
+					</Tooltip>
 					<div className={classes.divider} />
 					<IconButton
 						aria-label={intl.formatMessage({
 							id             : 'tooltip.leave',
 							defaultMessage : 'Leave'
-						})}
+						})}moreActions
 						className={classes.leaveRoom}
 						color='inherit'
 					>
+						{room.locked &&
+							<ConfirmButton
+								onClick={{
+									'leave' : () =>
+									{
+										roomClient.close();
+									},
+									'locked' : () =>
+									{
+										if (room.locked)
+										{
+											roomClient.unlockRoom();
+										}
+										else
+										{
+											roomClient.lockRoom();
+										}
+									}
+								}}
+								lockedRoom
+							/>
+						}
+						{!room.locked &&
 						<ConfirmButton
 							onClick={{
-								'leave' : () => { roomClient.close(); },
-								'share' : () =>
+								'leave' : () =>
 								{
-									const aux = document.createElement('input');
-
-									aux.setAttribute('value', window.location.href);
-									document.body.appendChild(aux);
-									aux.select();
-									document.execCommand('copy');
-									document.body.removeChild(aux);
-
-									setConfirmOpen(window.location.href);
+									roomClient.close();
+								},
+								'locked' : () =>
+								{
+									if (room.locked)
+									{
+										roomClient.unlockRoom();
+									}
+									else
+									{
+										roomClient.lockRoom();
+									}
 								}
 							}}
+							lockedRoom={false}
 						/>
+						}
 					</IconButton>
 				</Toolbar>
 			</AppBar>
@@ -551,26 +590,6 @@ const TopBar = (props) =>
 								<FormattedMessage
 									id='label.addVideo'
 									defaultMessage='Add video'
-								/>
-							</p>
-						</MenuItem>
-						<MenuItem
-							onClick={() =>
-							{
-								handleMenuClose();
-								setHelpOpen(!room.helpOpen);
-							}}
-						>
-							<HelpIcon
-								aria-label={intl.formatMessage({
-									id             : 'room.help',
-									defaultMessage : 'Help'
-								})}
-							/>
-							<p className={classes.moreAction}>
-								<FormattedMessage
-									id='room.help'
-									defaultMessage='Help'
 								/>
 							</p>
 						</MenuItem>
@@ -637,42 +656,26 @@ const TopBar = (props) =>
 					</MenuItem>
 				}
 				<MenuItem
-					aria-label={lockTooltip}
-					disabled={!canLock}
+					aria-label={intl.formatMessage({
+						id : 'tooltip.shareMeet' +
+							'',
+						defaultMessage : 'Share Meet'
+					})}
+					className={classes.actionButton}
+					color='inherit'
 					onClick={() =>
 					{
-						handleMenuClose();
-
-						if (room.locked)
-						{
-							roomClient.unlockRoom();
-						}
-						else
-						{
-							roomClient.lockRoom();
-						}
+						setShareOpen(!room.shareOpen);
 					}}
+
 				>
-					{ room.locked ?
-						<LockIcon />
-						:
-						<LockOpenIcon />
-					}
-					{ room.locked ?
-						<p className={classes.moreAction}>
-							<FormattedMessage
-								id='tooltip.unLockRoom'
-								defaultMessage='Unlock room'
-							/>
-						</p>
-						:
-						<p className={classes.moreAction}>
-							<FormattedMessage
-								id='tooltip.lockRoom'
-								defaultMessage='Lock room'
-							/>
-						</p>
-					}
+					<ShareIcon/>
+					<p className={classes.moreAction}>
+						<FormattedMessage
+							id='tooltip.shareMeet'
+							defaultMessage='Share Meet'
+						/>
+					</p>
 				</MenuItem>
 				<MenuItem
 					aria-label={intl.formatMessage({
@@ -685,7 +688,7 @@ const TopBar = (props) =>
 						setSettingsOpen(!room.settingsOpen);
 					}}
 				>
-					<SettingsIcon />
+					<Build />
 					<p className={classes.moreAction}>
 						<FormattedMessage
 							id='tooltip.settings'
@@ -749,7 +752,7 @@ const TopBar = (props) =>
 					})}
 					onClick={(event) => handleMenuOpen(event, 'moreActions')}
 				>
-					<ExtensionIcon />
+					<MoreIcon />
 					<p className={classes.moreAction}>
 						<FormattedMessage
 							id='label.moreActions'
@@ -780,7 +783,7 @@ TopBar.propTypes =
 	onFullscreen         : PropTypes.func.isRequired,
 	setToolbarsVisible   : PropTypes.func.isRequired,
 	setSettingsOpen      : PropTypes.func.isRequired,
-	setConfirmOpen       : PropTypes.func.isRequired,
+	setShareOpen         : PropTypes.func.isRequired,
 	setExtraVideoOpen    : PropTypes.func.isRequired,
 	setHelpOpen          : PropTypes.func.isRequired,
 	setAboutOpen         : PropTypes.func.isRequired,
@@ -792,7 +795,8 @@ TopBar.propTypes =
 	canLock              : PropTypes.bool.isRequired,
 	canPromote           : PropTypes.bool.isRequired,
 	classes              : PropTypes.object.isRequired,
-	theme                : PropTypes.object.isRequired
+	theme                : PropTypes.object.isRequired,
+	handleChangeMode     : PropTypes.func.isRequired
 };
 
 const makeMapStateToProps = () =>
@@ -838,9 +842,9 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			dispatch(roomActions.setSettingsOpen(settingsOpen));
 		},
-		setConfirmOpen : (confirmOpen) =>
+		setShareOpen : (shareOpen) =>
 		{
-			dispatch(roomActions.setConfirmOpen(confirmOpen));
+			dispatch(roomActions.setShareOpen(shareOpen));
 		},
 		setExtraVideoOpen : (extraVideoOpen) =>
 		{
@@ -866,6 +870,10 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			dispatch(toolareaActions.openToolArea());
 			dispatch(toolareaActions.setToolTab('users'));
+		},
+		handleChangeMode : (mode) =>
+		{
+			dispatch(roomActions.setDisplayMode(mode));
 		}
 	});
 

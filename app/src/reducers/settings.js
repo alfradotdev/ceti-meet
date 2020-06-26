@@ -20,7 +20,7 @@ const initialState =
 	screenSharingFrameRate  : window.config.defaultScreenSharingFrameRate || 5,
 	lastN                   : 4,
 	permanentTopBar         : true,
-	hiddenControls          : true,
+	hiddenControls          : false,
 	showNotifications       : true,
 	notificationSounds      : true,
 	buttonControlBar        : window.config.buttonControlBar || false,

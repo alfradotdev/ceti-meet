@@ -64,10 +64,10 @@ export const setSettingsOpen = (settingsOpen) =>
 		payload : { settingsOpen }
 	});
 
-export const setConfirmOpen = (confirmOpen) =>
+export const setShareOpen = (shareOpen) =>
 	({
-		type    : 'SET_CONFIRM_OPEN',
-		payload : { confirmOpen }
+		type    : 'SET_SHARE_OPEN',
+		payload : { shareOpen }
 	});
 
 export const setExtraVideoOpen = (extraVideoOpen) =>

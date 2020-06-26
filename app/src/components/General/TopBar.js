@@ -164,6 +164,7 @@ TopBar.propTypes =
 	fullscreenEnabled    : PropTypes.bool,
 	setToolbarsVisible   : PropTypes.func.isRequired,
 	setSettingsOpen      : PropTypes.func.isRequired,
+	setShareOpen       	 : PropTypes.func.isRequired,
 	setExtraVideoOpen    : PropTypes.func.isRequired,
 	setHelpOpen          : PropTypes.func.isRequired,
 	setAboutOpen         : PropTypes.func.isRequired,
@@ -218,6 +219,10 @@ const mapDispatchToProps = (dispatch) =>
 		setSettingsOpen : (settingsOpen) =>
 		{
 			dispatch(roomActions.setSettingsOpen(settingsOpen));
+		},
+		setShareOpen : (shareOpen) =>
+		{
+			dispatch(roomActions.setShareOpen(shareOpen));
 		},
 		setExtraVideoOpen : (extraVideoOpen) =>
 		{

@@ -1,8 +1,6 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import { withStyles } from '@material-ui/core/styles';
 import { withRoomContext } from '../../RoomContext';
-import * as settingsActions from '../../actions/settingsActions';
 import PropTypes from 'prop-types';
 import { useIntl, FormattedMessage } from 'react-intl';
 import DialogContentText from '@material-ui/core/DialogContentText';
@@ -14,8 +12,13 @@ import TextField from '@material-ui/core/TextField';
 import InputRoom from '../Home/Input';
 import BottomNavigation from '@material-ui/core/BottomNavigation';
 import BottomNavigationAction from '@material-ui/core/BottomNavigationAction';
-import { Mic, CameraAlt, Home } from '@material-ui/icons';
+import { Mic, Home, Videocam } from '@material-ui/icons';
 import Loading from '../General/Loading';
+import ShareIcon from '@material-ui/icons/Share';
+import * as roomActions from '../../actions/roomActions';
+import { connect } from 'react-redux';
+import ShareMeet from '../Room/ShareMeet';
+import * as settingsActions from '../../actions/settingsActions';
 
 const styles = (theme) =>
 	({
@@ -88,11 +91,12 @@ const JoinDialog = ({
 	classes,
 	roomId,
 	displayNameInProgress,
-	changeDisplayName
+	changeDisplayName,
+	setShareOpen
 }) =>
 {
 	const intl = useIntl();
-	const [ value, setValue ] = React.useState(-1);
+	const [ valueSelect, setValue ] = React.useState(-1);
 
 	const handleKeyDown = (event) =>
 	{
@@ -141,9 +145,9 @@ const JoinDialog = ({
 								disabled={displayNameInProgress}
 								onChange={(event) =>
 								{
-									const { _value } = event.target;
+									const { value } = event.target;
 
-									changeDisplayName(_value);
+									changeDisplayName(value);
 								}}
 								onKeyDown={handleKeyDown}
 								onBlur={() =>
@@ -162,7 +166,11 @@ const JoinDialog = ({
 								roomId={roomId}
 								disabled
 								value={roomId}
-								button={false}
+								button
+								onClick={() =>
+								{
+									roomClient.join({ roomId, joinVideo: false });
+								}}
 							/>
 						</Grid>
 					</Grid>
@@ -210,7 +218,7 @@ const JoinDialog = ({
 					</DialogContent> : ''
 				}
 				<BottomNavigation
-					value={value}
+					value={valueSelect}
 					onChange={(event, newValue) =>
 					{
 						setValue(newValue);
@@ -218,31 +226,43 @@ const JoinDialog = ({
 						{
 							window.location.href = '/';
 						}
-						else if (newValue === 1)
+						if (newValue === 1)
 						{
 							setTimeout(() =>
 							{
 								roomClient.join({ roomId, joinVideo: false });
-							}, 1000);
+							}, 500);
 						}
-						else if (newValue === 2)
+						if (newValue === 2)
 						{
 							setTimeout(() =>
 							{
 								roomClient.join({ roomId, joinVideo: true });
-							}, 1000);
+							}, 500);
+						}
+
+						if (newValue === 3)
+						{
+							setShareOpen(true);
 						}
 					}}
 					showLabels
 					className={classes.icons}
 				>
 					<BottomNavigationAction label='Go to Home' icon={<Home />} />
-					<BottomNavigationAction disabled={value>0} label='Join with Mic' icon={<Mic />} />
-					<BottomNavigationAction disabled={value>0} label='Join with Camera' icon={<CameraAlt />} />
-					{value > 0 &&
-					<BottomNavigationAction icon={<Loading/>}/>
-					}
+					<BottomNavigationAction style={{ 'display': 'none' }} disabled={valueSelect>0 && valueSelect < 3} label='Join with Mic' icon={<Mic />} />
+					<BottomNavigationAction style={{ 'display': 'none' }} disabled={valueSelect>0 && valueSelect < 3} label='Join with Camera' icon={<Videocam />} />
+					<BottomNavigationAction
+						label='Share'
+						icon={<ShareIcon />}
+					/>
 				</BottomNavigation>
+				{(valueSelect === 1 || valueSelect === 2) &&
+					<Loading/>
+				}
+				{(valueSelect === 3 || valueSelect === -1) &&
+					<ShareMeet/>
+				}
 			</Grid>
 			<Grid container item md={7} style={{ 'padding-top': '60px' }}>
 				<NuupImage/>
@@ -262,7 +282,8 @@ JoinDialog.propTypes =
 	loggedIn              : PropTypes.bool.isRequired,
 	myPicture             : PropTypes.string,
 	changeDisplayName     : PropTypes.func.isRequired,
-	classes               : PropTypes.object.isRequired
+	classes               : PropTypes.object.isRequired,
+	setShareOpen          : PropTypes.any.isRequired
 };
 
 const mapStateToProps = (state) =>
@@ -278,14 +299,16 @@ const mapStateToProps = (state) =>
 };
 
 const mapDispatchToProps = (dispatch) =>
-{
-	return {
+	({
+		setShareOpen : (shareOpen) =>
+		{
+			dispatch(roomActions.setShareOpen(shareOpen));
+		},
 		changeDisplayName : (displayName) =>
 		{
 			dispatch(settingsActions.setDisplayName(displayName));
 		}
-	};
-};
+	});
 
 export default withRoomContext(connect(
 	mapStateToProps,

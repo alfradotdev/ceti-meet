@@ -4,7 +4,8 @@ import SpeedDial from '@material-ui/lab/SpeedDial';
 import SpeedDialIcon from '@material-ui/lab/SpeedDialIcon';
 import SpeedDialAction from '@material-ui/lab/SpeedDialAction';
 import { CallEnd } from '@material-ui/icons';
-import ShareIcon from '@material-ui/icons/Share';
+import LockIcon from '@material-ui/icons/Lock';
+import LockOpenIcon from '@material-ui/icons/LockOpen';
 
 const useStyles = makeStyles((theme) => ({
 	root : {
@@ -26,13 +27,17 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const actions = [
-
-	/* { icon: <FileCopyIcon />, name: 'Copy' },
-	{ icon: <ShareIcon />, name: 'Share' },
-	{ icon: <FavoriteIcon />, name: 'Like' },*/
-
-	{ id: 'leave', icon: <CallEnd style={{ 'color': 'red' }}>Leave Room </CallEnd>, name: 'Lave Meet' },
-	{ id: 'share', icon: <ShareIcon />, name: 'Share Meet' }
+	{
+		id   : 'leave',
+		icon : <CallEnd style={{ 'color': 'red' }}/>,
+		name : 'Lave Meet'
+	},
+	{
+		id         : 'locked',
+		icon       : <LockIcon />,
+		iconLocked : <LockOpenIcon />,
+		name       : 'Lock room'
+	}
 ];
 
 export default function ConfirmButton(options)
@@ -67,11 +72,12 @@ export default function ConfirmButton(options)
 			{actions.map((action) => (
 				<SpeedDialAction
 					key={action.name}
-					icon={action.icon}
+					icon={action.id === 'locked' ? (options.lockedRoom ? action.icon : action.iconLocked) : action.icon}
 					tooltipTitle={action.name}
 					onClick={
 						options.onClick[action.id]
 					}
+					//disabled={action.id === 'locked' && options.lockedRoom}
 				/>
 			))}
 		</SpeedDial>

@@ -4,23 +4,23 @@ import { raisedHandsSelector } from '../Selectors';
 import PropTypes from 'prop-types';
 import { withStyles } from '@material-ui/core/styles';
 import * as toolareaActions from '../../actions/toolareaActions';
-import { useIntl } from 'react-intl';
 import AppBar from '@material-ui/core/AppBar';
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
-import Badge from '@material-ui/core/Badge';
 import Chat from './Chat/Chat';
 import FileSharing from './FileSharing/FileSharing';
 import ParticipantList from './ParticipantList/ParticipantList';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ChevronRightIcon from '@material-ui/icons/ChevronRight';
 import IconButton from '@material-ui/core/IconButton';
+import { AttachFile, Comment, PeopleAlt } from '@material-ui/icons';
+import {FormattedMessage} from "react-intl";
 
 const tabs =
 [
+	'users',
 	'chat',
-	'files',
-	'users'
+	'files'
 ];
 
 const styles = (theme) =>
@@ -46,13 +46,8 @@ const styles = (theme) =>
 
 const MeetingDrawer = (props) =>
 {
-	const intl = useIntl();
-
 	const {
 		currentToolTab,
-		unreadMessages,
-		unreadFiles,
-		raisedHands,
 		closeDrawer,
 		setToolTab,
 		classes,
@@ -66,6 +61,9 @@ const MeetingDrawer = (props) =>
 				color='default'
 				className={classes.appBar}
 			>
+				<IconButton onClick={closeDrawer}>
+					{theme.direction === 'ltr' ? <ChevronLeftIcon /> : <ChevronRightIcon />}
+				</IconButton>
 				<Tabs
 					className={classes.tabsHeader}
 					value={tabs.indexOf(currentToolTab)}
@@ -76,38 +74,32 @@ const MeetingDrawer = (props) =>
 				>
 					<Tab
 						label={
-							<Badge color='secondary' badgeContent={unreadMessages}>
-								{intl.formatMessage({
-									id             : 'label.chat',
-									defaultMessage : 'Chat'
-								})}
-							</Badge>
+							<FormattedMessage
+								id='label.participants'
+								defaultMessage='Participantes'
+							/>
 						}
+						icon={<PeopleAlt />}
 					/>
 					<Tab
 						label={
-							<Badge color='secondary' badgeContent={unreadFiles}>
-								{intl.formatMessage({
-									id             : 'label.filesharing',
-									defaultMessage : 'File sharing'
-								})}
-							</Badge>
+							<FormattedMessage
+								id='label.messages'
+								defaultMessage='Messages'
+							/>
 						}
+						icon={<Comment />}
 					/>
 					<Tab
 						label={
-							<Badge color='secondary' badgeContent={raisedHands}>
-								{intl.formatMessage({
-									id             : 'label.participants',
-									defaultMessage : 'Participants'
-								})}
-							</Badge>
+							<FormattedMessage
+								id='label.files'
+								defaultMessage='Files'
+							/>
 						}
+						icon={<AttachFile />}
 					/>
 				</Tabs>
-				<IconButton onClick={closeDrawer}>
-					{theme.direction === 'ltr' ? <ChevronLeftIcon /> : <ChevronRightIcon />}
-				</IconButton>
 			</AppBar>
 			{currentToolTab === 'chat' && <Chat />}
 			{currentToolTab === 'files' && <FileSharing />}

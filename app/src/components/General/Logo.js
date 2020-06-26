@@ -4,14 +4,20 @@ import Typography from '@material-ui/core/Typography';
 
 const useStyles = makeStyles((theme) => ({
 	root : {
-		position    				: 'fixed',
-		width        			: '50px',
-		height       			: '50px',
-		margin          : 0,
-		left         			: '30px',
-		top             : '6px',
-		padding         : '6px',
-		backgroundImage : 'var(--molecule_logo_image)'
+		position                   				: 'fixed',
+		width                       			: '51px',
+		height                      			: '51px',
+		margin                         : 0,
+		left                        			: '30px',
+		top                            : '6px',
+		padding                        : '6px',
+		backgroundImage                : 'var(--molecule_logo_image)',
+		backgroundRepeat            			: 'no-repeat',
+		[theme.breakpoints.down('xs')] :
+			{
+				height	: '43px',
+				left			: '15px'
+			}
 	},
 	menuButton :
 		{
@@ -23,8 +29,15 @@ const useStyles = makeStyles((theme) => ({
 		display                      : 'none',
 		marginLeft                   : 20,
 		[theme.breakpoints.up('sm')] :
+		{
+			display : 'block'
+		}
+	},
+	title : {
+		paddingLeft                  : '65px',
+		[theme.breakpoints.down('xs')] :
 			{
-				display : 'block'
+				paddingLeft : '50px'
 			}
 	}
 }));
@@ -41,7 +54,6 @@ export default function CircularIndeterminate()
 
 			{ window.config.logo && <img alt='Logo' className={classes.logo} src={window.config.logo} /> }
 			<Typography
-				style={{ 'padding-left': '65px' }}
 				className={classes.title}
 				variant='h6'
 				color='inherit'

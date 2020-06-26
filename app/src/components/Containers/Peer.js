@@ -28,7 +28,7 @@ const styles = (theme) =>
 			border             : 'var(--peer-border)',
 			touchAction        : 'none',
 			backgroundColor    : 'var(--peer-bg-color)',
-			backgroundImage    : 'var(--peer-empty-avatar)',
+			backgroundImage    : `var(--peer-empty-avatar${Math.floor(Math.random() * 9)})`,
 			backgroundPosition : 'bottom',
 			backgroundSize     : 'auto 85%',
 			backgroundRepeat   : 'no-repeat',
