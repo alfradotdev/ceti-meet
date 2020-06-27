@@ -7,7 +7,6 @@ import Dialog from '@material-ui/core/Dialog';
 import DialogTitle from '@material-ui/core/DialogTitle';
 import DialogActions from '@material-ui/core/DialogActions';
 import DialogContent from '@material-ui/core/DialogContent';
-import FormattedMessage from 'react-intl/dist/components/message';
 import { useIntl } from 'react-intl';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import FileCopyIcon from '@material-ui/icons/FileCopy';
@@ -62,7 +61,7 @@ const styles = (theme) =>
 		},
 		button : {
 			margin : theme.spacing(1)
-		},
+		}
 	});
 
 const ShareMeet = ({
@@ -76,6 +75,27 @@ const ShareMeet = ({
 		id             : 'room.share_meet_message',
 		defaultMessage : 'To join the video call, click on this link:'
 	});
+
+	const invitePeople = intl.formatMessage({
+		id             : 'room.invitePeople',
+		defaultMessage : 'Invite People'
+	});
+
+	const invitePeopleMessage = intl.formatMessage({
+		id             : 'room.invitePeopleMessage',
+		defaultMessage : 'Share this information with the people you want to invite'
+	});
+
+	const dataMeet = intl.formatMessage({
+		id         				: 'room.dataMeet',
+		defaultMessage	: 'Copy meeting access data'
+	});
+
+	const copyData = intl.formatMessage({
+		id         				: 'room.copyData',
+		defaultMessage	: 'Access data copied to clipboard'
+	});
+
 	const url = window.location.href;
 
 	const [ anchorEl, setAnchorEl ] = React.useState(null);
@@ -103,16 +123,10 @@ const ShareMeet = ({
 			}}
 		>
 			<DialogTitle id='form-dialog-title'>
-				<FormattedMessage
-					id='room.invite_people'
-					defaultMessage='Invite People'
-				/>
+				{invitePeople}
 			</DialogTitle>
 			<DialogContent>
-				<FormattedMessage
-					id='room.invite_people_message'
-					defaultMessage='Share this information with the people you want to invite'
-				/>
+				{invitePeopleMessage}
 				<hr/>
 				{url}
 			</DialogContent>
@@ -129,11 +143,7 @@ const ShareMeet = ({
 							startIcon={<FileCopyIcon />}
 							onClick={handleClick}
 						>
-							<FormattedMessage
-								style={{ 'padding-left': '10px', 'padding-top': '-10px' }}
-								id='room.data_meet'
-								defaultMessage='Copy meeting access data'
-							/>
+							{dataMeet}
 						</Button>
 						<Popover
 							id={id}
@@ -150,10 +160,7 @@ const ShareMeet = ({
 							}}
 						>
 							<Alert severity='success'>
-								<FormattedMessage
-									id='room.copy_data'
-									defaultMessage='Access data copied to clipboard'
-								/>
+								{copyData}
 							</Alert>
 						</Popover>
 					</div>

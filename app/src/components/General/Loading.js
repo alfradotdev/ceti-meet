@@ -18,7 +18,6 @@ export default function CircularIndeterminate()
 	return (
 		<div className={classes.root}>
 			<LinearProgress />
-			<LinearProgress color='secondary' />
 		</div>
 	);
 }

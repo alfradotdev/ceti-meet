@@ -127,7 +127,7 @@ var config =
 		mobileLastN          : 10,
 		// Highest number of lastN the user can select manually in
 		// userinteface
-		maxLastN             : 5,
+		maxLastN             : 20,
 		// If truthy, users can NOT change number of speakers visible
 		lockLastN            : false,
 		// Add file and uncomment for adding logo to appbar

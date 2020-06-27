@@ -10,6 +10,7 @@ const styles = (theme) =>
 	({
 		root :
 		{
+			backgroundColor  		: '#ffffff',
 			position           : 'fixed',
 			display            : 'flex',
 			width              : '100%',

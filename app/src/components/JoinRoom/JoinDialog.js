@@ -170,6 +170,7 @@ const JoinDialog = ({
 								onClick={() =>
 								{
 									roomClient.join({ roomId, joinVideo: false });
+									setValue(2);
 								}}
 							/>
 						</Grid>
@@ -249,11 +250,24 @@ const JoinDialog = ({
 					showLabels
 					className={classes.icons}
 				>
-					<BottomNavigationAction label='Go to Home' icon={<Home />} />
+					<BottomNavigationAction
+						label={
+							<FormattedMessage
+								id='room.returnToHome'
+								defaultMessage='Return to Home'
+							/>
+						}
+						icon={<Home />}
+					/>
 					<BottomNavigationAction style={{ 'display': 'none' }} disabled={valueSelect>0 && valueSelect < 3} label='Join with Mic' icon={<Mic />} />
 					<BottomNavigationAction style={{ 'display': 'none' }} disabled={valueSelect>0 && valueSelect < 3} label='Join with Camera' icon={<Videocam />} />
 					<BottomNavigationAction
-						label='Share'
+						label={
+							<FormattedMessage
+								id='tooltip.shareMeet'
+								defaultMessage='Share Meet'
+							/>
+						}
 						icon={<ShareIcon />}
 					/>
 				</BottomNavigation>
