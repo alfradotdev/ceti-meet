@@ -9,9 +9,6 @@ import LockOpenIcon from '@material-ui/icons/LockOpen';
 import { useIntl } from 'react-intl';
 
 const useStyles = makeStyles((theme) => ({
-	root : {
-		backgroundColor : 'red'
-	},
 	speedDial : {
 		position                                                   : 'absolute',
 		'&.MuiSpeedDial-directionUp, &.MuiSpeedDial-directionLeft' : {
@@ -77,7 +74,19 @@ export default function ConfirmButton(options)
 			ariaLabel='Manage Meet'
 			className={classes.speedDial}
 			hidden={hidden}
-			icon={<SpeedDialIcon icon={<CallEnd/>} />}
+			icon={
+				<SpeedDialIcon
+					style={{
+						padding         : '15px',
+						width           : '100%',
+						borderRadius    : '50px',
+						height          : '100%',
+						position        : 'absolute',
+						backgroundColor : '#ff0000'
+					}}
+					icon={<CallEnd />}
+				/>
+			}
 			onClose={handleClose}
 			onOpen={handleOpen}
 			open={open}

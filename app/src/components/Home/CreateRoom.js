@@ -154,7 +154,7 @@ const CreateRoom = ({
 						<DialogContentText gutterBottom>
 							<FormattedMessage
 								id='room.chooseRoom'
-								defaultMessage='Choose the name of the room'
+								defaultMessage='Enter the meeting code'
 							/>
 						</DialogContentText>
 						<InputRoom

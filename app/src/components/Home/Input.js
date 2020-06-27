@@ -4,10 +4,10 @@ import Paper from '@material-ui/core/Paper';
 import InputBase from '@material-ui/core/InputBase';
 import Divider from '@material-ui/core/Divider';
 import IconButton from '@material-ui/core/IconButton';
-import DirectionsIcon from '@material-ui/icons/CameraAlt';
 import Button from '@material-ui/core/Button';
 import { FormattedMessage } from 'react-intl';
 import { Link } from 'react-router-dom';
+import MeetingRoomIcon from '@material-ui/icons/MeetingRoom';
 
 const useStyles = makeStyles((theme) => ({
 	root : {
@@ -39,7 +39,7 @@ export default function Input(options)
 	return (
 		<Paper component='form' className={classes.root}>
 			<IconButton color='primary' className={classes.iconButton} aria-label='directions'>
-				<DirectionsIcon />
+				<MeetingRoomIcon />
 			</IconButton>
 			<InputBase
 				value={options.value}
