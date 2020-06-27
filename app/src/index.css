@@ -2,24 +2,15 @@
 	--peer-shadow: 0px 1px 5px 0px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 3px 1px -2px rgba(0, 0, 0, 0.12);
 	--peer-border: 1px solid rgba(255, 255, 255, 0.15);
 
-	--peer-empty-avatar: url('./images/buddy.svg');
-	--peer-empty-avatar0: url('./images/avatars/Avatar0.svg');
-	--peer-empty-avatar1: url('./images/avatars/Avatar1.svg');
-	--peer-empty-avatar2: url('./images/avatars/Avatar2.svg');
-	--peer-empty-avatar3: url('./images/avatars/Avatar3.svg');
-	--peer-empty-avatar4: url('./images/avatars/Avatar4.svg');
-	--peer-empty-avatar5: url('./images/avatars/Avatar5.svg');
-	--peer-empty-avatar6: url('./images/avatars/Avatar6.svg');
-	--peer-empty-avatar7: url('./images/avatars/Avatar7.svg');
-	--peer-empty-avatar8: url('./images/avatars/Avatar8.svg');
+	--peer-empty-avatar: url('https://ceti.systems/ceti-meet/avatar.svg');
 
-	--nuup_image: url('./images/CETI_Meet.svg');
-	--molecule_logo_image: url('./images/Molecula_SVG-01.svg');
-	--peer-bg-color: rgba(96, 136, 152, 0.9);
+	--nuup_image: url('https://ceti.systems/ceti-meet/home-image.svg');
+	--molecule_logo_image: url('https://ceti.systems/ceti-meet/compact-logo.svg');
+	--peer-bg-color: rgba(72, 103, 114, 0.9);
 	--peer-video-bg-color: rgba(198, 152, 152, 0.75);
 
 	--active-speaker-border-color: rgba(255, 255, 255, 1.0);
-	--selected-peer-border-color: rgba(55, 126, 255, 1.0);
+	--selected-peer-border-color: rgba(198, 152, 152, 0.75);
 	border-radius: 5px;
 }
 

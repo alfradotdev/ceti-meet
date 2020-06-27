@@ -46,7 +46,9 @@ const styles = () =>
 			border       : 'var(--peer-border)',
 			'&.selected' :
 			{
-				borderColor : 'var(--selected-peer-border-color)'
+				borderColor     : 'var(--selected-peer-border-color)',
+				opacity         : '1',
+				backgroundColor : 'rgb(21,28,38)'
 			},
 			'&.active' :
 			{

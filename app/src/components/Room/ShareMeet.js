@@ -72,8 +72,8 @@ const ShareMeet = ({
 {
 	const intl = useIntl();
 	const text = intl.formatMessage({
-		id             : 'room.share_meet_message',
-		defaultMessage : 'To join the video call, click on this link:'
+		id             : 'room.shareMeetMessage',
+		defaultMessage : 'To join the conference, click on this link:'
 	});
 
 	const invitePeople = intl.formatMessage({
@@ -133,7 +133,7 @@ const ShareMeet = ({
 			<DialogActions style={{ 'padding': '0px' }}>
 				<CopyToClipboard
 					className={classes.copy}
-					text={text + url}
+					text={`${text }: ${ url}`}
 				>
 					<div>
 						<Button

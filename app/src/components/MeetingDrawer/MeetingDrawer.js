@@ -14,7 +14,7 @@ import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ChevronRightIcon from '@material-ui/icons/ChevronRight';
 import IconButton from '@material-ui/core/IconButton';
 import { AttachFile, Comment, PeopleAlt } from '@material-ui/icons';
-import {FormattedMessage} from "react-intl";
+import { FormattedMessage } from 'react-intl';
 
 const tabs =
 [
@@ -76,7 +76,7 @@ const MeetingDrawer = (props) =>
 						label={
 							<FormattedMessage
 								id='label.participants'
-								defaultMessage='Participantes'
+								defaultMessage='Participants'
 							/>
 						}
 						icon={<PeopleAlt />}
