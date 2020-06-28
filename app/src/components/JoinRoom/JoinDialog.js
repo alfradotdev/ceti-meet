@@ -167,6 +167,12 @@ const JoinDialog = ({
 								disabled
 								value={roomId}
 								button
+								buttonText={
+									<FormattedMessage
+										id='room.join'
+										defaultMessage='Join'
+									/>
+								}
 								onClick={() =>
 								{
 									roomClient.join({ roomId, joinVideo: false });

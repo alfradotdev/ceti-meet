@@ -13,6 +13,7 @@ import FileCopyIcon from '@material-ui/icons/FileCopy';
 import Button from '@material-ui/core/Button';
 import Popover from '@material-ui/core/Popover';
 import Alert from '@material-ui/lab/Alert';
+import DialogContentText from '@material-ui/core/DialogContentText';
 
 const styles = (theme) =>
 	({
@@ -73,7 +74,7 @@ const ShareMeet = ({
 	const intl = useIntl();
 	const text = intl.formatMessage({
 		id             : 'room.shareMeetMessage',
-		defaultMessage : 'To join the conference, click on this link:'
+		defaultMessage : 'To join the conference, click on this link'
 	});
 
 	const invitePeople = intl.formatMessage({
@@ -126,9 +127,11 @@ const ShareMeet = ({
 				{invitePeople}
 			</DialogTitle>
 			<DialogContent>
-				{invitePeopleMessage}
-				<hr/>
-				{url}
+				<DialogContentText>
+					{invitePeopleMessage}
+					<hr/>
+					{url}
+				</DialogContentText>
 			</DialogContent>
 			<DialogActions style={{ 'padding': '0px' }}>
 				<CopyToClipboard

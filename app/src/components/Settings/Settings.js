@@ -53,13 +53,13 @@ const styles = (theme) =>
 			}
 	});
 
-const Settings = ({
-	currentSettingsTab,
-	settingsOpen,
-	handleCloseSettings,
-	setSettingsTab,
-	classes
-}) =>
+const Settings = (
+	{
+		currentSettingsTab,
+		settingsOpen,
+		handleCloseSettings,
+		setSettingsTab,
+		classes }) =>
 {
 	return (
 		<Dialog

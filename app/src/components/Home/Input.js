@@ -5,7 +5,6 @@ import InputBase from '@material-ui/core/InputBase';
 import Divider from '@material-ui/core/Divider';
 import IconButton from '@material-ui/core/IconButton';
 import Button from '@material-ui/core/Button';
-import { FormattedMessage } from 'react-intl';
 import { Link } from 'react-router-dom';
 import MeetingRoomIcon from '@material-ui/icons/MeetingRoom';
 
@@ -64,10 +63,7 @@ export default function Input(options)
 					className={classes.button}
 					onClick={options.onClick}
 				>
-					<FormattedMessage
-						id='label.chooseRoomButton'
-						defaultMessage='Continue'
-					/>
+					{options.buttonText}
 				</Button>
 			}
 		</Paper>

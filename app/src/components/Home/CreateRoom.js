@@ -172,6 +172,12 @@ const CreateRoom = ({
 								defaultMessage : 'Room name'
 							})}
 							button
+							buttonText={
+								<FormattedMessage
+									id='label.chooseRoomButton'
+									defaultMessage='Continue'
+								/>
+							}
 						/>
 					</Grid>
 				</Grid>
