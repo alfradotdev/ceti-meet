@@ -43,7 +43,22 @@ var config =
 		 * 1, 5, 10, 15, 20, 25, 30
 		 *
 		 **/
-
+		// The aspect ratio of the videos as shown on
+		// the screen. This is changeable in client settings.
+		// This value must match one of the defined values in
+		// viewAspectRatios EXACTLY (e.g. 1.333)
+		viewAspectRatio  : 1.777,
+		// These are the selectable aspect ratios in the settings
+		viewAspectRatios : [ {
+			value : 1.333, // 4 / 3
+			label : '4 : 3'
+		}, {
+			value : 1.777, // 16 / 9
+			label : '16 : 9'
+		} ],
+		// The aspect ratio of the video from the camera
+		// this is not changeable in settings, only config
+		videoAspectRatio              : 1.777,
 		defaultResolution             : 'medium',
 		defaultFrameRate              : 15,
 		defaultScreenResolution       : 'veryhigh',
@@ -88,14 +103,14 @@ var config =
 			},
 		defaultAudio :
 			{
-				sampleRate        : 48000,
-				channelCount      : 1,
-				volume            : 1.0,
-				autoGainControl   : true,
-				echoCancellation  : true,
-				noiseSuppression  : true,
-				voiceActivityMute : false,
-				sampleSize        : 16
+				sampleRate           : 48000,
+				channelCount         : 1,
+				volume               : 1.0,
+				autoGainControl      : true,
+				echoCancellation     : true,
+				noiseSuppression     : true,
+				voiceActivatedUnmute : false,
+				sampleSize           : 16
 			},
 
 		/**
@@ -123,7 +138,7 @@ var config =
 		hideTimeout          : 3000,
 		// max number of participant that will be visible in
 		// as speaker
-		lastN                : 20,
+		lastN                : 10,
 		mobileLastN          : 10,
 		// Highest number of lastN the user can select manually in
 		// userinteface
@@ -131,7 +146,7 @@ var config =
 		// If truthy, users can NOT change number of speakers visible
 		lockLastN            : false,
 		// Add file and uncomment for adding logo to appbar
-		// logo       : 'images/logo.svg',
+		logo                 : 'https://ceti.systems/logo.svg',
 		title                : 'CETI Meet',
 		// Service & Support URL
 		// if not set then not displayed on the about modals
@@ -141,7 +156,7 @@ var config =
 		// that is a placeholder for your policies
 		//
 		// but an external url could be also used here
-		privacyUrl           : 'https://ceti.systems',
+		privacyUrl           : 'privacy/privacy.html',
 		theme                :
 			{
 				direction : 'right',

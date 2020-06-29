@@ -4081,43 +4081,5 @@ export default class RoomClient
 	_havePermission(permission)
 	{
 		return true;
-		const {
-			roomPermissions,
-			allowWhenRoleMissing
-		} = store.getState().room;
-
-		if (!roomPermissions)
-			return false;
-
-		const { roles } = store.getState().me;
-
-		const permitted = roles.some((userRoleId) =>
-			roomPermissions[permission].some((permissionRole) =>
-				userRoleId === permissionRole.id
-			)
-		);
-
-		if (permitted)
-			return true;
-
-		if (!allowWhenRoleMissing)
-			return false;
-
-		const peers = Object.values(store.getState().peers);
-
-		// Allow if config is set, and no one is present
-		if (allowWhenRoleMissing.includes(permission) &&
-			peers.filter(
-				(peer) =>
-					peer.roles.some(
-						(roleId) => roomPermissions[permission].some((permissionRole) =>
-							roleId === permissionRole.id
-						)
-					)
-			).length === 0
-		)
-			return true;
-
-		return false;
 	}
 }
