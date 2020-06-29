@@ -89,14 +89,6 @@ const VideoSettings = (
 		})
 	} ];
 
-	const aspectRatios = window.config.aspectRatios || [ {
-		value : 1.333,
-		label : '4 : 3'
-	}, {
-		value : 1.777,
-		label : '16 : 9'
-	} ];
-
 	let webcams;
 
 	if (me.webcamDevices)
