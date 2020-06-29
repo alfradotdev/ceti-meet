@@ -37,7 +37,7 @@ To install see here [here](https://github.com/nodesource/distributions/blob/mast
 * Unzip the file
 
 ```bash
-$ unzip cei-meet.zip
+$ unzip ceti-meet.zip
 ```
 
 * Install the package
