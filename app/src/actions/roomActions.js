@@ -76,6 +76,18 @@ export const setExtraVideoOpen = (extraVideoOpen) =>
 		payload : { extraVideoOpen }
 	});
 
+export const setRolesManagerOpen = (rolesManagerOpen) =>
+	({
+		type    : 'SET_ROLES_MANAGER_OPEN',
+		payload : { rolesManagerOpen }
+	});
+
+export const setRolesManagerPeer = (rolesManagerPeer) =>
+	({
+		type    : 'SET_ROLES_MANAGER_PEER',
+		payload : { rolesManagerPeer }
+	});
+
 export const setHelpOpen = (helpOpen) =>
 	({
 		type    : 'SET_HELP_OPEN',
@@ -124,10 +136,27 @@ export const setDisplayMode = (mode) =>
 		payload : { mode }
 	});
 
+export const addSelectedPeer = (peerId) =>
+	({
+		type    : 'ADD_SELECTED_PEER',
+		payload : { peerId }
+	});
+
 export const setSelectedPeer = (selectedPeerId) =>
 	({
 		type    : 'SET_SELECTED_PEER',
 		payload : { selectedPeerId }
+	});
+
+export const removeSelectedPeer = (peerId) =>
+	({
+		type    : 'REMOVE_SELECTED_PEER',
+		payload : { peerId }
+	});
+
+export const clearSelectedPeers = () =>
+	({
+		type : 'CLEAR_SELECTED_PEERS'
 	});
 
 export const setSpotlights = (spotlights) =>
@@ -198,6 +227,12 @@ export const setRoomPermissions = (roomPermissions) =>
 	({
 		type    : 'SET_ROOM_PERMISSIONS',
 		payload : { roomPermissions }
+	});
+
+export const setUserRoles = (userRoles) =>
+	({
+		type    : 'SET_USER_ROLES',
+		payload : { userRoles }
 	});
 
 export const setAllowWhenRoleMissing = (allowWhenRoleMissing) =>

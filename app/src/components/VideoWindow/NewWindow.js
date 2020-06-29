@@ -9,79 +9,79 @@ import FullScreenExitIcon from '@material-ui/icons/FullscreenExit';
 const styles = (theme) =>
 	({
 		root :
-		{
-			position : 'absolute',
-			top      : 0,
-			left     : 0,
-			height   : '100%',
-			width    : '100%',
-			zIndex   : 20000
-		},
-		controls :
-		{
-			position       : 'absolute',
-			zIndex         : 20020,
-			right          : 0,
-			top            : 0,
-			display        : 'flex',
-			flexDirection  : 'row',
-			justifyContent : 'flex-start',
-			alignItems     : 'center',
-			padding        : theme.spacing(1)
-		},
-		button :
-		{
-			flex               : '0 0 auto',
-			margin             : '0.2vmin',
-			borderRadius       : 2,
-			backgroundColor    : 'rgba(255, 255, 255, 0.7)',
-			cursor             : 'pointer',
-			transitionProperty : 'opacity, background-color',
-			transitionDuration : '0.15s',
-			width              : '5vmin',
-			height             : '5vmin'
-		},
-		icon :
-		{
-			fontSize : '5vmin'
-		},
-		incompatibleVideo :
-		{
-			position       : 'absolute',
-			zIndex         : 20010,
-			top            : 0,
-			bottom         : 0,
-			left           : 0,
-			right          : 0,
-			display        : 'flex',
-			flexDirection  : 'column',
-			justifyContent : 'center',
-			alignItems     : 'center',
-			'& p'          :
 			{
-				padding       : '6px 12px',
-				borderRadius  : 6,
-				userSelect    : 'none',
-				pointerEvents : 'none',
-				fontSize      : 15,
-				color         : 'rgba(255, 255, 255, 0.55)'
+				position : 'absolute',
+				top      : 0,
+				left     : 0,
+				height   : '100%',
+				width    : '100%',
+				zIndex   : 20000
+			},
+		controls :
+			{
+				position       : 'absolute',
+				zIndex         : 20020,
+				right          : 0,
+				top            : 0,
+				display        : 'flex',
+				flexDirection  : 'row',
+				justifyContent : 'flex-start',
+				alignItems     : 'center',
+				padding        : theme.spacing(1)
+			},
+		button :
+			{
+				flex               : '0 0 auto',
+				margin             : '0.2vmin',
+				borderRadius       : 2,
+				backgroundColor    : 'rgba(255, 255, 255, 0.7)',
+				cursor             : 'pointer',
+				transitionProperty : 'opacity, background-color',
+				transitionDuration : '0.15s',
+				width              : '5vmin',
+				height             : '5vmin'
+			},
+		icon :
+			{
+				fontSize : '5vmin'
+			},
+		incompatibleVideo :
+			{
+				position       : 'absolute',
+				zIndex         : 20010,
+				top            : 0,
+				bottom         : 0,
+				left           : 0,
+				right          : 0,
+				display        : 'flex',
+				flexDirection  : 'column',
+				justifyContent : 'center',
+				alignItems     : 'center',
+				'& p'          :
+					{
+						padding       : '6px 12px',
+						borderRadius  : 6,
+						userSelect    : 'none',
+						pointerEvents : 'none',
+						fontSize      : 15,
+						color         : 'rgba(255, 255, 255, 0.55)'
+					}
 			}
-		}
 	});
 
 class NewWindow extends React.PureComponent
 {
 	static defaultProps =
-	{
-		url        : '',
-		name       : 'CETI Meet',
-		title      : 'CETI Meet',
-		features   : { width: '800px', height: '600px' },
-		onBlock    : null,
-		onUnload   : null,
-		center     : 'parent',
-		copyStyles : true
-	};
+		{
+			url        : '',
+			name       : 'edumeet',
+			title      : 'edumeet',
+			features   : { width: '800px', height: '600px' },
+			onBlock    : null,
+			onUnload   : null,
+			center     : 'parent',
+			copyStyles : true
+		};
 
 	handleToggleFullscreen = () =>
 	{
@@ -131,19 +131,19 @@ class NewWindow extends React.PureComponent
 			<div key='newwindow' className={classes.root}>
 				<div className={classes.controls}>
 					{ this.fullscreen.fullscreenEnabled &&
-						<div
-							className={classes.button}
-							onClick={this.handleToggleFullscreen}
-							data-tip='Fullscreen'
-							data-place='right'
-							data-type='dark'
-						>
-							{ this.state.fullscreen ?
-								<FullScreenExitIcon className={classes.icon} />
-								:
-								<FullScreenIcon className={classes.icon} />
-							}
-						</div>
+					<div
+						className={classes.button}
+						onClick={this.handleToggleFullscreen}
+						data-tip='Fullscreen'
+						data-place='right'
+						data-type='dark'
+					>
+						{ this.state.fullscreen ?
+							<FullScreenExitIcon className={classes.icon} />
+							:
+							<FullScreenIcon className={classes.icon} />
+						}
+					</div>
 					}
 				</div>
 				{ this.props.children }
@@ -171,10 +171,14 @@ class NewWindow extends React.PureComponent
 			url,
 			title,
 			name,
+			aspectRatio,
 			features,
 			onBlock,
 			center
 		} = this.props;
+
+		features.width = '800px';
+		features.height = `${800 / aspectRatio}px`;
 
 		if (center === 'parent')
 		{
@@ -267,16 +271,17 @@ class NewWindow extends React.PureComponent
 }
 
 NewWindow.propTypes = {
-	children   : PropTypes.node,
-	url        : PropTypes.string,
-	name       : PropTypes.string,
-	title      : PropTypes.string,
-	features   : PropTypes.object,
-	onUnload   : PropTypes.func,
-	onBlock    : PropTypes.func,
-	center     : PropTypes.oneOf([ 'parent', 'screen' ]),
-	copyStyles : PropTypes.bool,
-	classes    : PropTypes.object.isRequired
+	children    : PropTypes.node,
+	url         : PropTypes.string,
+	name        : PropTypes.string,
+	title       : PropTypes.string,
+	aspectRatio : PropTypes.number,
+	features    : PropTypes.object,
+	onUnload    : PropTypes.func,
+	onBlock     : PropTypes.func,
+	center      : PropTypes.oneOf([ 'parent', 'screen' ]),
+	copyStyles  : PropTypes.bool,
+	classes     : PropTypes.object.isRequired
 };
 
 function copyStyles(source, target)

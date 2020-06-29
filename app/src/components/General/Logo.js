@@ -1,10 +1,10 @@
 import React from 'react';
 import { makeStyles } from '@material-ui/core/styles';
 import Typography from '@material-ui/core/Typography';
+import { Grid } from '@material-ui/core';
 
 const useStyles = makeStyles((theme) => ({
 	root : {
-		position                   				: 'fixed',
 		width                       			: '51px',
 		height                      			: '51px',
 		margin                         : 0,
@@ -25,20 +25,42 @@ const useStyles = makeStyles((theme) => ({
 			padding : 0
 		},
 	logo :
-	{
-		display                      : 'none',
-		marginLeft                   : 20,
-		[theme.breakpoints.up('sm')] :
 		{
-			display : 'block'
-		}
-	},
-	title : {
-		paddingLeft                    : '65px',
+			display                      : 'none',
+			height                 						: '43px',
+			marginLeft                   : 20,
+			[theme.breakpoints.up('sm')] :
+				{
+					display : 'block'
+				}
+		},
+	title :
+		{
+			position                     : 'relative',
+			display                      : 'none',
+			top                       			: '8px',
+			marginLeft                   : 20,
+			[theme.breakpoints.up('sm')] :
+				{
+					display : 'block'
+				}
+		},
+	small : {
+		display                       	: 'none',
+		position                   				: 'fixed',
+		width                       			: '51px',
+		height                      			: '51px',
+		margin                         : 0,
+		left                        			: '30px',
+		top                            : '6px',
+		padding                        : '6px',
+		backgroundImage                : 'var(--molecule_logo_image)',
+		backgroundRepeat            			: 'no-repeat',
 		[theme.breakpoints.down('xs')] :
 			{
-				display    	: 'none',
-				paddingLeft : '50px'
+				height 	: '43px',
+				left 			: '15px',
+				display	: 'block'
 			}
 	}
 }));
@@ -48,20 +70,17 @@ export default function CircularIndeterminate()
 	const classes = useStyles();
 
 	return (
-		<div>
-			<div className={classes.root}
-				color='inherit'
-			/>
-
-			{ window.config.logo && <img alt='Logo' className={classes.logo} src={window.config.logo} /> }
+		<Grid container>
+			<div className={classes.small} color='inherit'/>
+			{ window.config.logo ? <img alt='Logo' className={classes.logo} src={window.config.logo} /> : <div className={classes.root} color='inherit'/>}
 			<Typography
 				className={classes.title}
 				variant='h6'
 				color='inherit'
 				noWrap
 			>
-				{ window.config.title ? window.config.title : 'CETI Meet' }
+				{window.config.title ? window.config.title : 'CETI Meet'}
 			</Typography>
-		</div>
+		</Grid>
 	);
 }

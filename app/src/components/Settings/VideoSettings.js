@@ -43,17 +43,13 @@ const styles = (theme) => ({
 		}
 });
 
-const VideoSettings = ({
-						   setEchoCancellation,
-						   setAutoGainControl,
-						   setNoiseSuppression,
-						   setVoiceActivatedUnmute,
-						   roomClient,
-						   me,
-						   volume,
-						   settings,
-						   classes
-					   }) =>
+const VideoSettings = (
+	{
+		roomClient,
+		me,
+		settings,
+		classes
+	}) =>
 {
 	const intl = useIntl();
 
@@ -91,6 +87,14 @@ const VideoSettings = ({
 			id             : 'label.ultra',
 			defaultMessage : 'Ultra (UHD)'
 		})
+	} ];
+
+	const aspectRatios = window.config.aspectRatios || [ {
+		value : 1.333,
+		label : '4 : 3'
+	}, {
+		value : 1.777,
+		label : '16 : 9'
 	} ];
 
 	let webcams;

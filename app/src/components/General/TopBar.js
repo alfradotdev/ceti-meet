@@ -115,6 +115,9 @@ const styles = (theme) =>
 		moreAction :
 		{
 			margin : theme.spacing(0.5, 0, 0.5, 1.5)
+		},
+		backgroundColor : {
+			backgroundColor : theme.palette.primary.main
 		}
 	});
 
@@ -132,13 +135,14 @@ const TopBar = (props) =>
 	return (
 		<React.Fragment>
 			<AppBar
-				style={{ 'background-color': '#4A83FF' }}
 				position='fixed'
-				className={classnames(
-					room.toolbarsVisible || permanentTopBar ?
-						// eslint-disable-next-line max-len
-						classes.show : classes.hide, !(isMobile || drawerOverlayed) && toolAreaOpen ? classes.persistentDrawerOpen : null
-				)}
+				className={
+					classnames(
+						room.toolbarsVisible || permanentTopBar ? classes.show : classes.hide,
+						!(isMobile || drawerOverlayed) && toolAreaOpen ? classes.persistentDrawerOpen : null,
+						classes.backgroundColor
+					)
+				}
 			>
 				<Toolbar>
 					<Logo/>

@@ -15,6 +15,7 @@ import * as consumerActions from './actions/consumerActions';
 import * as producerActions from './actions/producerActions';
 import * as notificationActions from './actions/notificationActions';
 import * as transportActions from './actions/transportActions';
+import { permissions } from './permissions';
 
 let createTorrent;
 
@@ -31,80 +32,73 @@ let ScreenShare;
 let Spotlights;
 
 let requestTimeout,
-	transportOptions,
 	lastN,
-	mobileLastN;
+	mobileLastN,
+	videoAspectRatio;
 
 if (process.env.NODE_ENV !== 'test')
 {
 	({
-		requestTimeout,
-		transportOptions,
-		lastN,
-		mobileLastN
+		requestTimeout = 20000,
+		lastN = 4,
+		mobileLastN = 1,
+		videoAspectRatio = 1.777 // 16 : 9
 	} = window.config);
 }
 
 const logger = new Logger('RoomClient');
 
-const ROOM_OPTIONS =
-{
-	requestTimeout   : requestTimeout,
-	transportOptions : transportOptions
-};
-
 const VIDEO_CONSTRAINS =
-{
-	'low' :
 	{
-		width       : { ideal: 320 },
-		aspectRatio : 1.334
-	},
-	'medium' :
-	{
-		width       : { ideal: 640 },
-		aspectRatio : 1.334
-	},
-	'high' :
-	{
-		width       : { ideal: 1280 },
-		aspectRatio : 1.334
-	},
-	'veryhigh' :
-	{
-		width       : { ideal: 1920 },
-		aspectRatio : 1.334
-	},
-	'ultra' :
-	{
-		width       : { ideal: 3840 },
-		aspectRatio : 1.334
-	}
-};
+		'low' :
+			{
+				width       : { ideal: 320 },
+				aspectRatio : videoAspectRatio
+			},
+		'medium' :
+			{
+				width       : { ideal: 640 },
+				aspectRatio : videoAspectRatio
+			},
+		'high' :
+			{
+				width       : { ideal: 1280 },
+				aspectRatio : videoAspectRatio
+			},
+		'veryhigh' :
+			{
+				width       : { ideal: 1920 },
+				aspectRatio : videoAspectRatio
+			},
+		'ultra' :
+			{
+				width       : { ideal: 3840 },
+				aspectRatio : videoAspectRatio
+			}
+	};
 
 const PC_PROPRIETARY_CONSTRAINTS =
-{
-	optional : [ { googDscp: true } ]
-};
+	{
+		optional : [ { googDscp: true } ]
+	};
 
 const VIDEO_SIMULCAST_ENCODINGS =
-[
-	{ scaleResolutionDownBy: 4 },
-	{ scaleResolutionDownBy: 2 },
-	{ scaleResolutionDownBy: 1 }
-];
+	[
+		{ scaleResolutionDownBy: 4, maxBitRate: 100000 },
+		{ scaleResolutionDownBy: 1, maxBitRate: 1200000 }
+	];
 
 // Used for VP9 webcam video.
 const VIDEO_KSVC_ENCODINGS =
-[
-	{ scalabilityMode: 'S3T3_KEY' }
-];
+	[
+		{ scalabilityMode: 'S3T3_KEY' }
+	];
 
 // Used for VP9 desktop sharing.
 const VIDEO_SVC_ENCODINGS =
-[
-	{ scalabilityMode: 'S3T3', dtx: true }
-];
+	[
+		{ scalabilityMode: 'S3T3', dtx: true }
+	];
 
 let store;
 
@@ -304,6 +298,8 @@ export default class RoomClient
 
 				switch (key)
 				{
+
+					/*
 					case String.fromCharCode(37):
 					{
 						const newPeerId = this._spotlights.getPrevAsSelected(
@@ -312,6 +308,7 @@ export default class RoomClient
 						if (newPeerId) this.setSelectedPeer(newPeerId);
 						break;
 					}
+
 					case String.fromCharCode(39):
 					{
 						const newPeerId = this._spotlights.getNextAsSelected(
@@ -320,6 +317,8 @@ export default class RoomClient
 						if (newPeerId) this.setSelectedPeer(newPeerId);
 						break;
 					}
+					*/
+
 					case 'A': // Activate advanced mode
 					{
 						store.dispatch(settingsActions.toggleAdvancedMode());
@@ -578,7 +577,7 @@ export default class RoomClient
 				called = true;
 				callback(new SocketTimeoutError('Request timed out'));
 			},
-			ROOM_OPTIONS.requestTimeout
+			requestTimeout
 		);
 
 		return (...args) =>
@@ -1073,10 +1072,13 @@ export default class RoomClient
 
 		this._hark.on('volume_change', (volume) =>
 		{
-			volume = Math.round(volume);
-
-			if (this._micProducer && (volume !== Math.round(this._hark.lastVolume)))
+			// Update only if there is a bigger diff
+			if (this._micProducer && Math.abs(volume - this._hark.lastVolume) > 0.5)
 			{
+				// Decay calculation: keep in mind that volume range is -100 ... 0 (dB)
+				// This makes decay volume fast if difference to last saved value is big
+				// and slow for small changes. This prevents flickering volume indicator
+				// at low levels
 				if (volume < this._hark.lastVolume)
 				{
 					volume =
@@ -1084,8 +1086,8 @@ export default class RoomClient
 						Math.pow(
 							(volume - this._hark.lastVolume) /
 							(100 + this._hark.lastVolume)
-							, 4
-						) * 2;
+							, 2
+						) * 10;
 				}
 
 				this._hark.lastVolume = volume;
@@ -1100,7 +1102,7 @@ export default class RoomClient
 
 			if (
 				(store.getState().settings.voiceActivatedUnmute ||
-				store.getState().me.isAutoMuted) &&
+					store.getState().me.isAutoMuted) &&
 				this._micProducer &&
 				this._micProducer.paused
 			)
@@ -1153,7 +1155,14 @@ export default class RoomClient
 			meActions.setAudioOutputInProgress(false));
 	}
 
-	async updateMic({ start = false, restart = false, newDeviceId = null } = {})
+	// Only Firefox supports applyConstraints to audio tracks
+	// See:
+	// https://bugs.chromium.org/p/chromium/issues/detail?id=796964
+	async updateMic({
+		start = false,
+		restart = false || this._device.flag !== 'firefox',
+		newDeviceId = null
+	} = {})
 	{
 		logger.debug(
 			'updateMic() [start:"%s", restart:"%s", newDeviceId:"%s"]',
@@ -1228,15 +1237,15 @@ export default class RoomClient
 					{
 						track,
 						codecOptions :
-						{
-							opusStereo          : false,
-							opusDtx             : true,
-							opusFec             : true,
-							opusPtime           : '3',
-							opusMaxPlaybackRate	: 48000
-						},
+							{
+								opusStereo          : false,
+								opusDtx             : true,
+								opusFec             : true,
+								opusPtime           : '3',
+								opusMaxPlaybackRate	: 48000
+							},
 						appData :
-						{ source: 'mic' }
+							{ source: 'mic' }
 					});
 
 				store.dispatch(producerActions.addProducer(
@@ -1305,6 +1314,8 @@ export default class RoomClient
 					);
 				}
 			}
+
+			await this._updateAudioDevices();
 		}
 		catch (error)
 		{
@@ -1327,12 +1338,12 @@ export default class RoomClient
 	}
 
 	async updateWebcam({
-		start = false,
-		restart = false,
-		newDeviceId = null,
-		newResolution = null,
-		newFrameRate = null
-	} = {})
+						   start = false,
+						   restart = false,
+						   newDeviceId = null,
+						   newResolution = null,
+						   newFrameRate = null
+					   } = {})
 	{
 		logger.debug(
 			'updateWebcam() [start:"%s", restart:"%s", newDeviceId:"%s", newResolution:"%s", newFrameRate:"%s"]',
@@ -1386,11 +1397,11 @@ export default class RoomClient
 				const stream = await navigator.mediaDevices.getUserMedia(
 					{
 						video :
-						{
-							deviceId : { ideal: deviceId },
-							...VIDEO_CONSTRAINS[resolution],
-							frameRate
-						}
+							{
+								deviceId : { ideal: deviceId },
+								...VIDEO_CONSTRAINS[resolution],
+								frameRate
+							}
 					});
 
 				([ track ] = stream.getVideoTracks());
@@ -1421,13 +1432,13 @@ export default class RoomClient
 							track,
 							encodings,
 							codecOptions :
-							{
-								videoGoogleStartBitrate : 1000
-							},
+								{
+									videoGoogleStartBitrate : 1000
+								},
 							appData :
-							{
-								source : 'webcam'
-							}
+								{
+									source : 'webcam'
+								}
 						});
 				}
 				else
@@ -1435,9 +1446,9 @@ export default class RoomClient
 					this._webcamProducer = await this._sendTransport.produce({
 						track,
 						appData :
-						{
-							source : 'webcam'
-						}
+							{
+								source : 'webcam'
+							}
 					});
 				}
 
@@ -1494,6 +1505,8 @@ export default class RoomClient
 					);
 				}
 			}
+
+			await this._updateWebcams();
 		}
 		catch (error)
 		{
@@ -1524,6 +1537,26 @@ export default class RoomClient
 
 		store.dispatch(
 			roomActions.setSelectedPeer(peerId));
+	}
+
+	addSelectedPeer(peerId)
+	{
+		logger.debug('addSelectedPeer() [peerId:"%s"]', peerId);
+
+		this._spotlights.addPeerToSpotlight(peerId);
+
+		store.dispatch(
+			roomActions.addSelectedPeer(peerId));
+	}
+
+	removeSelectedPeer(peerId)
+	{
+		logger.debug('removeSelectedPeer() [peerId:"%s"]', peerId);
+
+		this._spotlights.removePeerSpotlight(peerId);
+
+		store.dispatch(
+			roomActions.removeSelectedPeer(peerId));
 	}
 
 	async promoteAllLobbyPeers()
@@ -1608,6 +1641,46 @@ export default class RoomClient
 
 		store.dispatch(
 			roomActions.setClearFileSharingInProgress(false));
+	}
+
+	async givePeerRole(peerId, roleId)
+	{
+		logger.debug('givePeerRole() [peerId:"%s", roleId:"%s"]', peerId, roleId);
+
+		store.dispatch(
+			peerActions.setPeerModifyRolesInProgress(peerId, true));
+
+		try
+		{
+			await this.sendRequest('moderator:giveRole', { peerId, roleId });
+		}
+		catch (error)
+		{
+			logger.error('givePeerRole() [error:"%o"]', error);
+		}
+
+		store.dispatch(
+			peerActions.setPeerModifyRolesInProgress(peerId, false));
+	}
+
+	async removePeerRole(peerId, roleId)
+	{
+		logger.debug('removePeerRole() [peerId:"%s", roleId:"%s"]', peerId, roleId);
+
+		store.dispatch(
+			peerActions.setPeerModifyRolesInProgress(peerId, true));
+
+		try
+		{
+			await this.sendRequest('moderator:removeRole', { peerId, roleId });
+		}
+		catch (error)
+		{
+			logger.error('removePeerRole() [error:"%o"]', error);
+		}
+
+		store.dispatch(
+			peerActions.setPeerModifyRolesInProgress(peerId, false));
 	}
 
 	async kickPeer(peerId)
@@ -2642,7 +2715,7 @@ export default class RoomClient
 						if (
 							!store.getState().toolarea.toolAreaOpen ||
 							(store.getState().toolarea.toolAreaOpen &&
-							store.getState().toolarea.currentToolTab !== 'chat')
+								store.getState().toolarea.currentToolTab !== 'chat')
 						) // Make sound
 						{
 							store.dispatch(
@@ -2685,7 +2758,7 @@ export default class RoomClient
 						if (
 							!store.getState().toolarea.toolAreaOpen ||
 							(store.getState().toolarea.toolAreaOpen &&
-							store.getState().toolarea.currentToolTab !== 'files')
+								store.getState().toolarea.currentToolTab !== 'files')
 						) // Make sound
 						{
 							store.dispatch(
@@ -2893,11 +2966,13 @@ export default class RoomClient
 
 					case 'gotRole':
 					{
-						const { peerId, role } = notification.data;
+						const { peerId, roleId } = notification.data;
+
+						const userRoles = store.getState().room.userRoles;
 
 						if (peerId === this._peerId)
 						{
-							store.dispatch(meActions.addRole(role));
+							store.dispatch(meActions.addRole(roleId));
 
 							store.dispatch(requestActions.notify(
 								{
@@ -2905,23 +2980,25 @@ export default class RoomClient
 										id             : 'roles.gotRole',
 										defaultMessage : 'You got the role: {role}'
 									}, {
-										role
+										role : userRoles.get(roleId).label
 									})
 								}));
 						}
 						else
-							store.dispatch(peerActions.addPeerRole(peerId, role));
+							store.dispatch(peerActions.addPeerRole(peerId, roleId));
 
 						break;
 					}
 
 					case 'lostRole':
 					{
-						const { peerId, role } = notification.data;
+						const { peerId, roleId } = notification.data;
+
+						const userRoles = store.getState().room.userRoles;
 
 						if (peerId === this._peerId)
 						{
-							store.dispatch(meActions.removeRole(role));
+							store.dispatch(meActions.removeRole(roleId));
 
 							store.dispatch(requestActions.notify(
 								{
@@ -2929,12 +3006,12 @@ export default class RoomClient
 										id             : 'roles.lostRole',
 										defaultMessage : 'You lost the role: {role}'
 									}, {
-										role
+										role : userRoles.get(roleId).label
 									})
 								}));
 						}
 						else
-							store.dispatch(peerActions.removePeerRole(peerId, role));
+							store.dispatch(peerActions.removePeerRole(peerId, roleId));
 
 						break;
 					}
@@ -3127,6 +3204,7 @@ export default class RoomClient
 				peers,
 				tracker,
 				roomPermissions,
+				userRoles,
 				allowWhenRoleMissing,
 				chatHistory,
 				fileHistory,
@@ -3143,10 +3221,11 @@ export default class RoomClient
 				});
 
 			logger.debug(
-				'_joinRoom() joined [authenticated:"%s", peers:"%o", roles:"%o"]',
+				'_joinRoom() joined [authenticated:"%s", peers:"%o", roles:"%o", userRoles:"%o"]',
 				authenticated,
 				peers,
-				roles
+				roles,
+				userRoles
 			);
 
 			tracker && (this._tracker = tracker);
@@ -3155,16 +3234,22 @@ export default class RoomClient
 
 			store.dispatch(roomActions.setRoomPermissions(roomPermissions));
 
+			const roomUserRoles = new Map();
+
+			Object.entries(userRoles).forEach(([ key, val ]) => roomUserRoles.set(val.id, val));
+
+			store.dispatch(roomActions.setUserRoles(roomUserRoles));
+
 			if (allowWhenRoleMissing)
 				store.dispatch(roomActions.setAllowWhenRoleMissing(allowWhenRoleMissing));
 
 			const myRoles = store.getState().me.roles;
 
-			for (const role of roles)
+			for (const roleId of roles)
 			{
-				if (!myRoles.includes(role))
+				if (!myRoles.some((myRoleId) => roleId === myRoleId))
 				{
-					store.dispatch(meActions.addRole(role));
+					store.dispatch(meActions.addRole(roleId));
 
 					store.dispatch(requestActions.notify(
 						{
@@ -3172,7 +3257,7 @@ export default class RoomClient
 								id             : 'roles.gotRole',
 								defaultMessage : 'You got the role: {role}'
 							}, {
-								role
+								role : roomUserRoles.get(roleId).label
 							})
 						}));
 				}
@@ -3227,7 +3312,10 @@ export default class RoomClient
 			// Don't produce if explicitly requested to not to do it.
 			if (this._produce)
 			{
-				if (this._mediasoupDevice.canProduce('audio'))
+				if (
+					this._mediasoupDevice.canProduce('audio') &&
+					this._havePermission(permissions.SHARE_AUDIO)
+				)
 					if (!this._muted)
 					{
 						await this.updateMic({ start: true });
@@ -3241,7 +3329,10 @@ export default class RoomClient
 							this.muteMic();
 					}
 
-				if (joinVideo)
+				if (
+					joinVideo &&
+					this._havePermission(permissions.SHARE_VIDEO)
+				)
 					this.updateWebcam({ start: true });
 			}
 
@@ -3445,10 +3536,10 @@ export default class RoomClient
 			const stream = await navigator.mediaDevices.getUserMedia(
 				{
 					video :
-					{
-						deviceId : { ideal: videoDeviceId },
-						...VIDEO_CONSTRAINS[resolution]
-					}
+						{
+							deviceId : { ideal: videoDeviceId },
+							...VIDEO_CONSTRAINS[resolution]
+						}
 				});
 
 			([ track ] = stream.getVideoTracks());
@@ -3477,13 +3568,13 @@ export default class RoomClient
 						track,
 						encodings,
 						codecOptions :
-						{
-							videoGoogleStartBitrate : 1000
-						},
+							{
+								videoGoogleStartBitrate : 1000
+							},
 						appData :
-						{
-							source : 'extravideo'
-						}
+							{
+								source : 'extravideo'
+							}
 					});
 			}
 			else
@@ -3491,9 +3582,9 @@ export default class RoomClient
 				producer = await this._sendTransport.produce({
 					track,
 					appData :
-					{
-						source : 'extravideo'
-					}
+						{
+							source : 'extravideo'
+						}
 				});
 			}
 
@@ -3589,10 +3680,10 @@ export default class RoomClient
 	}
 
 	async updateScreenSharing({
-		start = false,
-		newResolution = null,
-		newFrameRate = null
-	} = {})
+								  start = false,
+								  newResolution = null,
+								  newFrameRate = null
+							  } = {})
 	{
 		logger.debug('updateScreenSharing() [start:"%s"]', start);
 
@@ -3660,13 +3751,13 @@ export default class RoomClient
 							track,
 							encodings,
 							codecOptions :
-							{
-								videoGoogleStartBitrate : 1000
-							},
+								{
+									videoGoogleStartBitrate : 1000
+								},
 							appData :
-							{
-								source : 'screen'
-							}
+								{
+									source : 'screen'
+								}
 						});
 				}
 				else
@@ -3674,9 +3765,9 @@ export default class RoomClient
 					this._screenSharingProducer = await this._sendTransport.produce({
 						track,
 						appData :
-						{
-							source : 'screen'
-						}
+							{
+								source : 'screen'
+							}
 					});
 				}
 
@@ -3987,4 +4078,46 @@ export default class RoomClient
 		}
 	}
 
+	_havePermission(permission)
+	{
+		return true;
+		const {
+			roomPermissions,
+			allowWhenRoleMissing
+		} = store.getState().room;
+
+		if (!roomPermissions)
+			return false;
+
+		const { roles } = store.getState().me;
+
+		const permitted = roles.some((userRoleId) =>
+			roomPermissions[permission].some((permissionRole) =>
+				userRoleId === permissionRole.id
+			)
+		);
+
+		if (permitted)
+			return true;
+
+		if (!allowWhenRoleMissing)
+			return false;
+
+		const peers = Object.values(store.getState().peers);
+
+		// Allow if config is set, and no one is present
+		if (allowWhenRoleMissing.includes(permission) &&
+			peers.filter(
+				(peer) =>
+					peer.roles.some(
+						(roleId) => roomPermissions[permission].some((permissionRole) =>
+							roleId === permissionRole.id
+						)
+					)
+			).length === 0
+		)
+			return true;
+
+		return false;
+	}
 }

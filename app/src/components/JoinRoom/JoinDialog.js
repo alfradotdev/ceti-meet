@@ -12,7 +12,7 @@ import TextField from '@material-ui/core/TextField';
 import InputRoom from '../Home/Input';
 import BottomNavigation from '@material-ui/core/BottomNavigation';
 import BottomNavigationAction from '@material-ui/core/BottomNavigationAction';
-import { Mic, Home, Videocam } from '@material-ui/icons';
+import { Home } from '@material-ui/icons';
 import Loading from '../General/Loading';
 import ShareIcon from '@material-ui/icons/Share';
 import * as roomActions from '../../actions/roomActions';
@@ -42,11 +42,6 @@ const styles = (theme) =>
 			{
 				width : '90vw'
 			}
-		},
-		logo :
-		{
-			display       : 'block',
-			paddingBottom : '1vh'
 		},
 		loginButton :
 		{
@@ -235,22 +230,14 @@ const JoinDialog = ({
 						}
 						if (newValue === 1)
 						{
-							setTimeout(() =>
-							{
-								roomClient.join({ roomId, joinVideo: false });
-							}, 500);
+							setShareOpen(true);
 						}
 						if (newValue === 2)
 						{
 							setTimeout(() =>
 							{
-								roomClient.join({ roomId, joinVideo: true });
+								roomClient.join({ roomId, joinVideo: false });
 							}, 500);
-						}
-
-						if (newValue === 3)
-						{
-							setShareOpen(true);
 						}
 					}}
 					showLabels
@@ -265,8 +252,6 @@ const JoinDialog = ({
 						}
 						icon={<Home />}
 					/>
-					<BottomNavigationAction style={{ 'display': 'none' }} disabled={valueSelect>0 && valueSelect < 3} label='Join with Mic' icon={<Mic />} />
-					<BottomNavigationAction style={{ 'display': 'none' }} disabled={valueSelect>0 && valueSelect < 3} label='Join with Camera' icon={<Videocam />} />
 					<BottomNavigationAction
 						label={
 							<FormattedMessage
@@ -276,12 +261,21 @@ const JoinDialog = ({
 						}
 						icon={<ShareIcon />}
 					/>
+					<BottomNavigationAction
+						style={{ display: 'none' }}
+						label={
+							<FormattedMessage
+								id='tooltip.joinMeet'
+								defaultMessage='Join Meet'
+							/>
+						}
+					/>
 				</BottomNavigation>
-				{(valueSelect === 1 || valueSelect === 2) &&
-					<Loading/>
-				}
-				{(valueSelect === 3 || valueSelect === -1) &&
+				{(valueSelect === 1 || valueSelect === -1) &&
 					<ShareMeet/>
+				}
+				{(valueSelect === 2) &&
+					<Loading/>
 				}
 			</Grid>
 			<Grid container item md={7} style={{ 'padding-top': '60px' }}>

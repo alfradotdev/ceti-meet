@@ -6,7 +6,6 @@ import * as settingsActions from '../../actions/settingsActions';
 import PropTypes from 'prop-types';
 import { useIntl, FormattedMessage } from 'react-intl';
 import DialogContentText from '@material-ui/core/DialogContentText';
-import TextField from '@material-ui/core/TextField';
 import MuiDialogContent from '@material-ui/core/DialogContent';
 
 import InputRoom from './Input';
@@ -73,35 +72,9 @@ const DialogContent = withStyles((theme) => ({
 	}
 }))(MuiDialogContent);
 
-const CreateRoom = ({
-	roomClient,
-	room,
-	displayName,
-	displayNameInProgress,
-	changeDisplayName
-}) =>
+const CreateRoom = () =>
 {
 	const intl = useIntl();
-
-	const handleKeyDown = (event) =>
-	{
-		const { key } = event;
-
-		switch (key)
-		{
-			case 'Enter':
-			case 'Escape':
-			{
-				if (displayName === '')
-					changeDisplayName('Guest');
-				if (room.inLobby)
-					roomClient.changeDisplayName(displayName);
-				break;
-			}
-			default:
-				break;
-		}
-	};
 
 	const [ roomId, setRoomId ] =
 		useState(randomString({ length: 8 }).toLowerCase());
@@ -113,43 +86,6 @@ const CreateRoom = ({
 			<NuupTitle/>
 			<DialogContent>
 				<Grid container>
-					<Grid container md={12} spacing={1} alignItems='flex-end' style={{ 'display': 'none' }}>
-						<DialogContentText gutterBottom>
-							<FormattedMessage
-								id='room.setYourName'
-								defaultMessage={
-									'Set your name for participation'
-								}
-							/>
-						</DialogContentText>
-						<TextField
-							id='displayname'
-							label={intl.formatMessage({
-								id             : 'label.yourName',
-								defaultMessage : 'Your name'
-							})}
-							value={displayName}
-							variant='outlined'
-							margin='normal'
-							disabled={displayNameInProgress}
-							onChange={(event) =>
-							{
-								const { value } = event.target;
-
-								changeDisplayName(value);
-							}}
-							onKeyDown={handleKeyDown}
-							onBlur={() =>
-							{
-								if (displayName === '')
-									changeDisplayName('Guest');
-								if (room.inLobby)
-									roomClient.changeDisplayName(displayName);
-							}}
-							fullWidth
-						/>
-					</Grid>
-
 					<Grid container md={12} spacing={1} alignItems='flex-end' style={{ 'padding-top': '30px' }}>
 						<DialogContentText gutterBottom>
 							<FormattedMessage
@@ -188,37 +124,27 @@ const CreateRoom = ({
 
 CreateRoom.propTypes =
 {
-	roomClient            : PropTypes.any.isRequired,
-	room                  : PropTypes.object.isRequired,
-	displayName           : PropTypes.string.isRequired,
-	displayNameInProgress : PropTypes.bool.isRequired,
-	loginEnabled          : PropTypes.bool.isRequired,
-	loggedIn              : PropTypes.bool.isRequired,
-	myPicture             : PropTypes.string,
-	changeDisplayName     : PropTypes.func.isRequired,
-	classes               : PropTypes.object.isRequired
+	roomClient   : PropTypes.any.isRequired,
+	room         : PropTypes.object.isRequired,
+	loginEnabled : PropTypes.bool.isRequired,
+	loggedIn     : PropTypes.bool.isRequired,
+	myPicture    : PropTypes.string,
+	classes      : PropTypes.object.isRequired
 };
 
 const mapStateToProps = (state) =>
 {
 	return {
-		room                  : state.room,
-		displayName           : state.settings.displayName,
-		displayNameInProgress : state.me.displayNameInProgress,
-		loginEnabled          : state.me.loginEnabled,
-		loggedIn              : state.me.loggedIn,
-		myPicture             : state.me.picture
+		room         : state.room,
+		loginEnabled : state.me.loginEnabled,
+		loggedIn     : state.me.loggedIn,
+		myPicture    : state.me.picture
 	};
 };
 
 const mapDispatchToProps = (dispatch) =>
 {
-	return {
-		changeDisplayName : (displayName) =>
-		{
-			dispatch(settingsActions.setDisplayName(displayName));
-		}
-	};
+	return {};
 };
 
 export default withRoomContext(connect(
@@ -232,8 +158,6 @@ export default withRoomContext(connect(
 				prev.room.inLobby === next.room.inLobby &&
 				prev.room.signInRequired === next.room.signInRequired &&
 				prev.room.overRoomLimit === next.room.overRoomLimit &&
-				prev.settings.displayName === next.settings.displayName &&
-				prev.me.displayNameInProgress === next.me.displayNameInProgress &&
 				prev.me.loginEnabled === next.me.loginEnabled &&
 				prev.me.loggedIn === next.me.loggedIn &&
 				prev.me.picture === next.me.picture

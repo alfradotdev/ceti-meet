@@ -31,7 +31,6 @@ const styles = (theme) =>
 				boxShadow          : 'var(--peer-shadow)',
 				border             : 'var(--peer-border)',
 				backgroundColor    : 'var(--peer-bg-color)',
-				opacity           	: '0.8',
 				backgroundImage    : 'var(--peer-empty-avatar)',
 				backgroundPosition : 'bottom',
 				backgroundSize     : 'auto 85%',

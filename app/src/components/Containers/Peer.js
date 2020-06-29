@@ -28,7 +28,6 @@ const styles = (theme) =>
 			border             : 'var(--peer-border)',
 			touchAction        : 'none',
 			backgroundColor    : 'var(--peer-bg-color)',
-			opacity        				: '0.8',
 			backgroundImage    : 'var(--peer-empty-avatar)',
 			backgroundPosition : 'bottom',
 			backgroundSize     : 'auto 85%',

@@ -32,6 +32,7 @@ const styles = (theme) =>
 const AppearanceSettings = ({
 	isMobile,
 	settings,
+	onToggleAdvancedMode,
 	onTogglePermanentTopBar,
 	onToggleHiddenControls,
 	onToggleButtonControlBar,
@@ -44,6 +45,15 @@ const AppearanceSettings = ({
 	return (
 		<React.Fragment>
 			<form className={classes.setting} autoComplete='off'>
+				<FormControlLabel
+					className={classnames(classes.setting, classes.switchLabel)}
+					control={<Switch checked={settings.advancedMode} onChange={onToggleAdvancedMode} value='advancedMode' />}
+					labelPlacement='start'
+					label={intl.formatMessage({
+						id             : 'settings.advancedMode',
+						defaultMessage : 'Advanced mode'
+					})}
+				/>
 				<FormControlLabel
 					className={classnames(classes.setting, classes.switchLabel)}
 					control={
@@ -75,7 +85,7 @@ const AppearanceSettings = ({
 				{ !isMobile &&
 					<FormControlLabel
 						className={classnames(classes.setting, classes.switchLabel)}
-						style={{'display': 'none'}}
+						style={{ 'display': 'none' }}
 						control={<Switch checked={settings.drawerOverlayed} onChange={onToggleDrawerOverlayed} value='drawerOverlayed' />}
 						labelPlacement='start'
 						label={intl.formatMessage({
@@ -100,7 +110,8 @@ AppearanceSettings.propTypes =
 	onToggleShowNotifications : PropTypes.func.isRequired,
 	onToggleDrawerOverlayed   : PropTypes.func.isRequired,
 	handleChangeMode          : PropTypes.func.isRequired,
-	classes                   : PropTypes.object.isRequired
+	classes                   : PropTypes.object.isRequired,
+	onToggleAdvancedMode      : PropTypes.func.isRequired
 };
 
 const mapStateToProps = (state) =>
@@ -116,7 +127,8 @@ const mapDispatchToProps = {
 	onToggleShowNotifications : settingsActions.toggleShowNotifications,
 	onToggleButtonControlBar  : settingsActions.toggleButtonControlBar,
 	onToggleDrawerOverlayed   : settingsActions.toggleDrawerOverlayed,
-	handleChangeMode          : roomActions.setDisplayMode
+	handleChangeMode          : roomActions.setDisplayMode,
+	onToggleAdvancedMode      : settingsActions.toggleAdvancedMode
 };
 
 export default connect(

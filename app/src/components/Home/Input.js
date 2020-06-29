@@ -59,7 +59,7 @@ export default function Input(options)
 					component={Link}
 					to={options.roomId}
 					variant='contained'
-					color='secondary'
+					color='primary'
 					className={classes.button}
 					onClick={options.onClick}
 				>

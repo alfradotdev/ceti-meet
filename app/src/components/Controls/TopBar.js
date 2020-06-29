@@ -37,10 +37,11 @@ import MoreHorizIcon from '@material-ui/icons/MoreHoriz';
 import Logo from '../General/Logo';
 import ShareIcon from '@material-ui/icons/Share';
 import IconButton from '@material-ui/core/IconButton';
-import { Build } from '@material-ui/icons';
+import { Build, Crop169, Crop32 } from '@material-ui/icons';
 import ConfirmButton from '../General/ConfirmButton';
 import AppsIcon from '@material-ui/icons/Apps';
 import ViewCompactIcon from '@material-ui/icons/ViewCompact';
+import * as settingsActions from '../../actions/settingsActions';
 
 const styles = (theme) =>
 	({
@@ -241,7 +242,9 @@ const TopBar = (props) =>
 		canProduceExtraVideo,
 		canPromote,
 		classes,
-		handleChangeMode
+		handleChangeMode,
+		handleChangeAspectRatio,
+		settings
 	} = props;
 
 	const isMenuOpen = Boolean(anchorEl);
@@ -308,7 +311,23 @@ const TopBar = (props) =>
 								<MoreHorizIcon />
 							</IconButton>
 						</Tooltip>
-						{ fullscreenEnabled &&
+						<Tooltip title={fullscreenTooltip}>
+							<IconButton
+								aria-label={intl.formatMessage({
+									id             : 'tooltip.settings',
+									defaultMessage : 'Settings'
+								})}
+								className={classes.actionButton}
+								color='inherit'
+								onClick={() =>
+								{
+									setSettingsOpen(!room.settingsOpen);
+								}}
+							>
+								<Build />
+							</IconButton>
+						</Tooltip>
+						{fullscreenEnabled &&
 							<Tooltip title={fullscreenTooltip}>
 								<IconButton
 									aria-label={intl.formatMessage({
@@ -327,42 +346,6 @@ const TopBar = (props) =>
 								</IconButton>
 							</Tooltip>
 						}
-						<Tooltip
-							title={intl.formatMessage({
-								id             : 'tooltip.settings',
-								defaultMessage : 'Show settings'
-							})}
-						>
-							<IconButton
-								aria-label={intl.formatMessage({
-									id             : 'tooltip.settings',
-									defaultMessage : 'Show settings'
-								})}
-								className={classes.actionButton}
-								color='inherit'
-								onClick={() => setSettingsOpen(!room.settingsOpen)}
-							>
-								<Build />
-							</IconButton>
-						</Tooltip>
-						<Tooltip title={shareTooltip}>
-							<span className={classes.disabledButton}>
-								<IconButton
-									aria-label={intl.formatMessage({
-										id             : 'tooltip.shareMeet',
-										defaultMessage : 'Share Meet'
-									})}
-									className={classes.actionButton}
-									color='inherit'
-									onClick={() =>
-									{
-										setShareOpen(!room.shareOpen);
-									}}
-								>
-									<ShareIcon/>
-								</IconButton>
-							</span>
-						</Tooltip>
 						{ lobbyPeers.length > 0 &&
 							<Tooltip
 								title={intl.formatMessage({
@@ -471,10 +454,48 @@ const TopBar = (props) =>
 							<Badge
 								color='primary'
 							>
-								{room.mode === 'filmstrip' && <ViewCompactIcon />}
-								{room.mode === 'democratic' && <AppsIcon />}
+								{room.mode === 'filmstrip' ? <ViewCompactIcon /> : <AppsIcon />}
 							</Badge>
 						</IconButton>
+					</Tooltip>
+					<Tooltip
+						title={intl.formatMessage({
+							id             : 'tooltip.aspectRatio',
+							defaultMessage : 'Aspect Ratio'
+						})}
+					>
+						<IconButton
+							aria-label={intl.formatMessage({
+								id             : 'tooltip.aspectRatio',
+								defaultMessage : 'Aspect Ratio'
+							})}
+							className={classes.actionButton}
+							color='inherit'
+							onClick={() =>
+							{
+								handleChangeAspectRatio(settings.aspectRatio === 1.777 ? 1.333 : 1.777);
+							}}
+						>
+							{settings.aspectRatio === 1.777 ? <Crop169 /> : <Crop32 />}
+						</IconButton>
+					</Tooltip>
+					<Tooltip title={shareTooltip}>
+						<span className={classes.disabledButton}>
+							<IconButton
+								aria-label={intl.formatMessage({
+									id             : 'tooltip.shareMeet',
+									defaultMessage : 'Share Meet'
+								})}
+								className={classes.actionButton}
+								color='inherit'
+								onClick={() =>
+								{
+									setShareOpen(!room.shareOpen);
+								}}
+							>
+								<ShareIcon/>
+							</IconButton>
+						</span>
 					</Tooltip>
 					<Tooltip
 						title={intl.formatMessage({
@@ -639,30 +660,8 @@ const TopBar = (props) =>
 				}
 				<MenuItem
 					aria-label={intl.formatMessage({
-						id : 'tooltip.shareMeet' +
-							'',
-						defaultMessage : 'Share Meet'
-					})}
-					className={classes.actionButton}
-					color='inherit'
-					onClick={() =>
-					{
-						setShareOpen(!room.shareOpen);
-					}}
-
-				>
-					<ShareIcon/>
-					<p className={classes.moreAction}>
-						<FormattedMessage
-							id='tooltip.shareMeet'
-							defaultMessage='Share Meet'
-						/>
-					</p>
-				</MenuItem>
-				<MenuItem
-					aria-label={intl.formatMessage({
 						id             : 'tooltip.settings',
-						defaultMessage : 'Show settings'
+						defaultMessage : 'Settings'
 					})}
 					onClick={() =>
 					{
@@ -674,31 +673,7 @@ const TopBar = (props) =>
 					<p className={classes.moreAction}>
 						<FormattedMessage
 							id='tooltip.settings'
-							defaultMessage='Show settings'
-						/>
-					</p>
-				</MenuItem>
-				<MenuItem
-					aria-label={intl.formatMessage({
-						id             : 'tooltip.participants',
-						defaultMessage : 'Show participants'
-					})}
-					onClick={() =>
-					{
-						handleMenuClose();
-						openUsersTab();
-					}}
-				>
-					<Badge
-						color='primary'
-						badgeContent={peersLength + 1}
-					>
-						<PeopleIcon />
-					</Badge>
-					<p className={classes.moreAction}>
-						<FormattedMessage
-							id='tooltip.participants'
-							defaultMessage='Show participants'
+							defaultMessage='Settings'
 						/>
 					</p>
 				</MenuItem>
@@ -729,6 +704,25 @@ const TopBar = (props) =>
 				}
 				<MenuItem
 					aria-label={intl.formatMessage({
+						id             : 'tooltip.aspectRatio',
+						defaultMessage : 'Aspect Ratio'
+					})}
+					onClick={() =>
+					{
+						handleMenuClose();
+						handleChangeAspectRatio(settings.aspectRatio === 1.777 ? 1.333 : 1.777);
+					}}
+				>
+					{settings.aspectRatio === 1.777 ? <Crop169 /> : <Crop32 />}
+					<p className={classes.moreAction}>
+						<FormattedMessage
+							id='tooltip.aspectRatio'
+							defaultMessage='Aspect Ratio'
+						/>
+					</p>
+				</MenuItem>
+				<MenuItem
+					aria-label={intl.formatMessage({
 						id             : 'label.moreActions',
 						defaultMessage : 'Add video'
 					})}
@@ -749,36 +743,38 @@ const TopBar = (props) =>
 
 TopBar.propTypes =
 {
-	roomClient           : PropTypes.object.isRequired,
-	room                 : appPropTypes.Room.isRequired,
-	isMobile             : PropTypes.bool.isRequired,
-	peersLength          : PropTypes.number,
-	lobbyPeers           : PropTypes.array,
-	permanentTopBar      : PropTypes.bool.isRequired,
-	drawerOverlayed      : PropTypes.bool.isRequired,
-	toolAreaOpen         : PropTypes.bool.isRequired,
-	myPicture            : PropTypes.string,
-	loggedIn             : PropTypes.bool.isRequired,
-	loginEnabled         : PropTypes.bool.isRequired,
-	fullscreenEnabled    : PropTypes.bool,
-	fullscreen           : PropTypes.bool,
-	onFullscreen         : PropTypes.func.isRequired,
-	setToolbarsVisible   : PropTypes.func.isRequired,
-	setSettingsOpen      : PropTypes.func.isRequired,
-	setShareOpen         : PropTypes.func.isRequired,
-	setExtraVideoOpen    : PropTypes.func.isRequired,
-	setHelpOpen          : PropTypes.func.isRequired,
-	setAboutOpen         : PropTypes.func.isRequired,
-	setLockDialogOpen    : PropTypes.func.isRequired,
-	toggleToolArea       : PropTypes.func.isRequired,
-	openUsersTab         : PropTypes.func.isRequired,
-	unread               : PropTypes.number.isRequired,
-	canProduceExtraVideo : PropTypes.bool.isRequired,
-	canLock              : PropTypes.bool.isRequired,
-	canPromote           : PropTypes.bool.isRequired,
-	classes              : PropTypes.object.isRequired,
-	theme                : PropTypes.object.isRequired,
-	handleChangeMode     : PropTypes.func.isRequired
+	roomClient              : PropTypes.object.isRequired,
+	room                    : appPropTypes.Room.isRequired,
+	isMobile                : PropTypes.bool.isRequired,
+	peersLength             : PropTypes.number,
+	lobbyPeers              : PropTypes.array,
+	permanentTopBar         : PropTypes.bool.isRequired,
+	drawerOverlayed         : PropTypes.bool.isRequired,
+	toolAreaOpen            : PropTypes.bool.isRequired,
+	myPicture               : PropTypes.string,
+	loggedIn                : PropTypes.bool.isRequired,
+	loginEnabled            : PropTypes.bool.isRequired,
+	fullscreenEnabled       : PropTypes.bool,
+	fullscreen              : PropTypes.bool,
+	onFullscreen            : PropTypes.func.isRequired,
+	setToolbarsVisible      : PropTypes.func.isRequired,
+	setSettingsOpen         : PropTypes.func.isRequired,
+	setShareOpen            : PropTypes.func.isRequired,
+	setExtraVideoOpen       : PropTypes.func.isRequired,
+	setHelpOpen             : PropTypes.func.isRequired,
+	setAboutOpen            : PropTypes.func.isRequired,
+	setLockDialogOpen       : PropTypes.func.isRequired,
+	toggleToolArea          : PropTypes.func.isRequired,
+	openUsersTab            : PropTypes.func.isRequired,
+	unread                  : PropTypes.number.isRequired,
+	canProduceExtraVideo    : PropTypes.bool.isRequired,
+	canLock                 : PropTypes.bool.isRequired,
+	canPromote              : PropTypes.bool.isRequired,
+	classes                 : PropTypes.object.isRequired,
+	theme                   : PropTypes.object.isRequired,
+	handleChangeMode        : PropTypes.func.isRequired,
+	handleChangeAspectRatio : PropTypes.func.isRequired,
+	settings                : PropTypes.object.isRequired
 };
 
 const makeMapStateToProps = () =>
@@ -808,7 +804,8 @@ const makeMapStateToProps = () =>
 				state.toolarea.unreadFiles + raisedHandsSelector(state),
 			canProduceExtraVideo : hasExtraVideoPermission(state),
 			canLock              : hasLockPermission(state),
-			canPromote           : hasPromotionPermission(state)
+			canPromote           : hasPromotionPermission(state),
+			settings             : state.settings
 		});
 
 	return mapStateToProps;
@@ -856,6 +853,10 @@ const mapDispatchToProps = (dispatch) =>
 		handleChangeMode : (mode) =>
 		{
 			dispatch(roomActions.setDisplayMode(mode));
+		},
+		handleChangeAspectRatio : (ratio) =>
+		{
+			dispatch(settingsActions.setAspectRatio(ratio));
 		}
 	});
 
