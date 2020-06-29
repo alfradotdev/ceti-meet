@@ -20,13 +20,13 @@ const styles = (theme) =>
 			backgroundRepeat   : 'no-repeat'
 		},
 		content : {
-			position                      	: 'fixed',
-			paddingLeft                  		: '50px',
-			paddingRight                  	: '50px',
+			position                       : 'fixed',
+			paddingLeft                    : '50px',
+			paddingRight                   : '50px',
 			height                         : 'calc(100% - 60px)',
-			minHeight                      : 'calc(100% - 64px)',
+			minHeight                      : 'calc(100% - 60px)',
 			width                          : '100vw',
-			top                          		: '60px',
+			top                           	: '60px',
 			overflowY                      : 'auto',
 			fontSize                       : '1rem',
 			animation                      : '.5s ease-in fadeIn 0s forwards',

@@ -66,9 +66,8 @@ const styles = () =>
 			transition : 'padding .5s'
 		},
 		selectedTest : {
-			backgroundColor : '#ff5900',
-			'border-top'    : '4px outset #FF6B6B',
-			'border-radius' : '3px 3px 3px 3px'
+			'border-top'    : '5px outset orange',
+			'border-radius' : '5px 5px 5px 5px'
 		}
 	});
 

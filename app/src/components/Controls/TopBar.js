@@ -704,25 +704,6 @@ const TopBar = (props) =>
 				}
 				<MenuItem
 					aria-label={intl.formatMessage({
-						id             : 'tooltip.aspectRatio',
-						defaultMessage : 'Aspect Ratio'
-					})}
-					onClick={() =>
-					{
-						handleMenuClose();
-						handleChangeAspectRatio(settings.aspectRatio === 1.777 ? 1.333 : 1.777);
-					}}
-				>
-					{settings.aspectRatio === 1.777 ? <Crop169 /> : <Crop32 />}
-					<p className={classes.moreAction}>
-						<FormattedMessage
-							id='tooltip.aspectRatio'
-							defaultMessage='Aspect Ratio'
-						/>
-					</p>
-				</MenuItem>
-				<MenuItem
-					aria-label={intl.formatMessage({
 						id             : 'label.moreActions',
 						defaultMessage : 'Add video'
 					})}
