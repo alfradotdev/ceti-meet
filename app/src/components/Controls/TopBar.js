@@ -255,6 +255,11 @@ const TopBar = (props) =>
 		defaultMessage : 'Share meet'
 	});
 
+	const settingsTooltip = intl.formatMessage({
+		id             : 'tooltip.settings',
+		defaultMessage : 'Settings'
+	});
+
 	const fullscreenTooltip = fullscreen ?
 		intl.formatMessage({
 			id             : 'tooltip.leaveFullscreen',
@@ -311,7 +316,7 @@ const TopBar = (props) =>
 								<MoreHorizIcon />
 							</IconButton>
 						</Tooltip>
-						<Tooltip title={fullscreenTooltip}>
+						<Tooltip title={settingsTooltip}>
 							<IconButton
 								aria-label={intl.formatMessage({
 									id             : 'tooltip.settings',
