@@ -12,6 +12,7 @@ import SmsIcon from '@material-ui/icons/Sms';
 import Fab from '@material-ui/core/Fab';
 import * as appPropTypes from '../appPropTypes';
 import { raisedHandsSelector } from '../Selectors';
+import FlipCameraIosIcon from '@material-ui/icons/FlipCameraIos';
 
 const styles = (theme) =>
 	({
@@ -101,7 +102,9 @@ const Footer = (props) =>
 								newDeviceId : webcams[currentCam].deviceId
 							});
 						}}
-					/>
+					>
+						<FlipCameraIosIcon/>
+					</Fab>
 				</Tooltip>
 				}
 

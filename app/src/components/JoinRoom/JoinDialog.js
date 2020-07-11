@@ -93,13 +93,25 @@ const JoinDialog = ({
 	const intl = useIntl();
 	const [ valueSelect, setValue ] = React.useState(-1);
 
-	const handleKeyDown = (event) =>
+	const handleKeyDown = (e) =>
 	{
-		const { key } = event;
+		const { key } = e;
 
 		switch (key)
 		{
 			case 'Enter':
+			{
+				try
+				{
+					e.preventDefault ? e.preventDefault() : (e.returnValue = false);
+
+					roomClient.join({ roomId, joinVideo: false });
+					setValue(2);
+
+				}
+				catch (err) {}
+				break;
+			}
 			case 'Escape':
 			{
 				if (displayName === '')

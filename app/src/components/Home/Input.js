@@ -43,6 +43,30 @@ export default function Input(options)
 		defaultMessage : 'Room Name'
 	});
 
+	const handleKeyDown = (e) =>
+	{
+		const { key } = e;
+
+		switch (key)
+		{
+			case 'Escape':
+			case 'Enter':
+			{
+				try
+				{
+					e.preventDefault ? e.preventDefault() : (e.returnValue = false);
+
+					window.location.href = `/${ options.value }`;
+
+				}
+				catch (err) {}
+				break;
+			}
+			default:
+				break;
+		}
+	};
+
 	return (
 		<Paper component='form' className={classes.root}>
 			<IconButton color='primary' className={classes.iconButton} aria-label='directions'>
@@ -54,27 +78,7 @@ export default function Input(options)
 				label={options.label}
 				onChange={options.onChange}
 				onBlur={options.onBlur}
-				onKeyDown={(e) =>
-				{
-					const { key } = e;
-
-					switch (key)
-					{
-						case 'Enter': {
-							try
-							{
-								e.preventDefault ? e.preventDefault() : (e.returnValue = false);
-
-								window.location.href = `/${ options.value }`;
-
-							}
-							catch (err) {}
-						}
-						case 'Escape':
-						default:
-							break;
-					}
-				}}
+				onKeyDown={handleKeyDown}
 				variant='outlined'
 				margin='normal'
 				placeholder={roomName}
