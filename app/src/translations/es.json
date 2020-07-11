@@ -100,7 +100,7 @@
 
 	"room.shortcutKeys": null,
 	"room.browsePeersSpotlight": null,
-	"room.stopAllScreenSharing": null,
+	"room.stopAllScreenSharing": "Detener todas las pantallas compartidas",
 
 	"me.mutedPTT": "Micrófono silenciado, presione BARRA-ESPACIADORA para activar",
 
@@ -118,10 +118,10 @@
 	"tooltip.settings": "Configuración",
 	"tooltip.participants": "Mostrar participantes",
 	"tooltip.kickParticipant": null,
-	"tooltip.muteParticipant": null,
-	"tooltip.muteParticipantVideo": null,
-	"tooltip.raisedHand": null,
-	"tooltip.muteScreenSharing": null,
+	"tooltip.muteParticipant": "Silenciar Participante",
+	"tooltip.muteParticipantVideo": "Detener video de Participante",
+	"tooltip.raisedHand": "Levantar la Mano",
+	"tooltip.muteScreenSharing": "Detener pantalla compartida",
 	"tooltip.muteParticipantAudioModerator": null,
 	"tooltip.muteParticipantVideoModerator": null,
 	"tooltip.muteScreenSharingModerator": null,
