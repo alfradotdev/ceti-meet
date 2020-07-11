@@ -70,6 +70,7 @@ export default function Input(options)
 							}
 							catch (err) {}
 						}
+						case 'Escape':
 						default:
 							break;
 					}
