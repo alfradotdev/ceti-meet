@@ -67,12 +67,13 @@ module.exports =
 	backupTurnServers : [
 		{
 			urls : [
-				'turn:turn.example.com:443?transport=tcp'
+				'turn:numb.viagenie.ca'
 			],
-			username   : 'example',
-			credential : 'example'
+			username   : 'joepa37@gmail.com',
+			credential : 'TURN2020'
 		}
 	],
+
 	fileTracker  : 'wss://tracker.lab.vvc.niif.hu:443',
 	redisOptions : {},
 	// session cookie secret

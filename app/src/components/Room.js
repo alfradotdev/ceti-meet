@@ -30,6 +30,8 @@ import ExtraVideo from './Controls/ExtraVideo';
 import ButtonControlBar from './Controls/ButtonControlBar';
 import Help from './Controls/Help';
 import About from './Controls/About';
+import Footer from './General/Footer';
+import Ceti from './General/Ceti';
 
 const TIMEOUT = window.config.hideTimeout || 5000;
 
@@ -39,7 +41,7 @@ const styles = (theme) =>
 		{
 			display              : 'flex',
 			width                : '100%',
-			height               : '100%',
+			height               : 'calc(100% - 28px)',
 			backgroundColor      : 'var(--background-color)',
 			backgroundImage      : `url(${window.config ? window.config.background : null})`,
 			backgroundAttachment : 'fixed',
@@ -49,6 +51,7 @@ const styles = (theme) =>
 		},
 		drawer :
 		{
+			zIndex                        	: '2147483649',
 			width                          : '20vw',
 			flexShrink                     : 0,
 			[theme.breakpoints.down('lg')] :
@@ -70,6 +73,7 @@ const styles = (theme) =>
 		},
 		drawerPaper :
 		{
+			zIndex                        	: '100',
 			width                          : '20vw',
 			[theme.breakpoints.down('lg')] :
 			{
@@ -224,7 +228,7 @@ class Room extends React.PureComponent
 				{ (browser.platform === 'mobile' || drawerOverlayed) ?
 					<nav>
 						<Hidden implementation='css'>
-							<SwipeableDrawer
+							<Drawer
 								container={container}
 								variant='temporary'
 								anchor={theme.direction === 'rtl' ? 'right' : 'right'}
@@ -239,7 +243,7 @@ class Room extends React.PureComponent
 								}}
 							>
 								<MeetingDrawer closeDrawer={toggleToolArea} />
-							</SwipeableDrawer>
+							</Drawer>
 						</Hidden>
 					</nav>
 					:
@@ -247,7 +251,7 @@ class Room extends React.PureComponent
 						<Hidden implementation='css'>
 							<Drawer
 								variant='persistent'
-								anchor={theme.direction === 'rtl' ? 'right' : 'right'}
+								anchor={theme.direction === 'rtl' ? 'right' : 'left'}
 								open={toolAreaOpen}
 								onClose={() => toggleToolArea()}
 								classes={{
@@ -291,7 +295,8 @@ class Room extends React.PureComponent
 				{ room.aboutOpen &&
 					<About />
 				}
-
+				<Footer/>
+				<Ceti/>
 			</div>
 		);
 	}

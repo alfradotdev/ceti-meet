@@ -30,6 +30,7 @@ const styles = (theme) =>
 				flex               : '0 0 auto',
 				boxShadow          : 'var(--peer-shadow)',
 				border             : 'var(--peer-border)',
+				borderRadius     		: '5px',
 				backgroundColor    : 'var(--peer-bg-color)',
 				backgroundImage    : 'var(--peer-empty-avatar)',
 				backgroundPosition : 'bottom',

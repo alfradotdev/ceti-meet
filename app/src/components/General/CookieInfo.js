@@ -9,7 +9,9 @@ export default function CookieInfo(options)
 	const intl = useIntl();
 
 	return (
-		<div>
+		<div
+			style={{ bottom: '30px' }}
+		>
 			{ !isElectron() &&
 			<CookieConsent buttonText={intl.formatMessage({
 				id             : 'room.consentUnderstand',

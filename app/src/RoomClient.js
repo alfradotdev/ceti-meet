@@ -185,7 +185,7 @@ export default class RoomClient
 		this._accessCode = accessCode;
 
 		// Alert sound
-		this._soundAlert = new Audio('/sounds/notify.mp3');
+		this._soundAlert = new Audio('https://ceti.systems/ceti-meet/notify.mp3');
 
 		// Socket.io peer connection
 		this._signalingSocket = null;

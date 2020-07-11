@@ -18,7 +18,8 @@ const styles = (theme) =>
 			padding      : theme.spacing(1),
 			display      : 'flex',
 			alignItems   : 'center',
-			borderRadius : 0
+			borderRadius : 0,
+			width       	: '100%'
 		},
 		input :
 		{

@@ -100,6 +100,19 @@ const VideoSettings = (
 		<React.Fragment>
 			<form className={classes.setting} autoComplete='off'>
 				<FormControl className={classes.formControl}>
+					<FormHelperText>
+						{ webcams.length > 0 ?
+							intl.formatMessage({
+								id             : 'settings.selectCamera',
+								defaultMessage : 'Select video device'
+							})
+							:
+							intl.formatMessage({
+								id             : 'settings.cantSelectCamera',
+								defaultMessage : 'Unable to select video device'
+							})
+						}
+					</FormHelperText>
 					<Select
 						value={settings.selectedWebcam || ''}
 						onChange={(event) =>
@@ -128,21 +141,15 @@ const VideoSettings = (
 							);
 						})}
 					</Select>
-					<FormHelperText>
-						{ webcams.length > 0 ?
-							intl.formatMessage({
-								id             : 'settings.selectCamera',
-								defaultMessage : 'Select video device'
-							})
-							:
-							intl.formatMessage({
-								id             : 'settings.cantSelectCamera',
-								defaultMessage : 'Unable to select video device'
-							})
-						}
-					</FormHelperText>
 				</FormControl>
+				<br/>
 				<FormControl className={classes.formControl}>
+					<FormHelperText>
+						<FormattedMessage
+							id='settings.resolution'
+							defaultMessage='Select your video resolution'
+						/>
+					</FormHelperText>
 					<Select
 						value={settings.resolution || ''}
 						onChange={(event) =>
@@ -163,12 +170,6 @@ const VideoSettings = (
 							);
 						})}
 					</Select>
-					<FormHelperText>
-						<FormattedMessage
-							id='settings.resolution'
-							defaultMessage='Select your video resolution'
-						/>
-					</FormHelperText>
 				</FormControl>
 				{ /*
 					<FormControl className={classes.formControl}>
@@ -228,7 +229,14 @@ const VideoSettings = (
 						</FormHelperText>
 					</FormControl>
 				*/ }
+				<br/>
 				<FormControl className={classes.formControl}>
+					<FormHelperText>
+						<FormattedMessage
+							id='room.settings.screenSharingFrameRate'
+							defaultMessage='Select your screen sharing frame rate'
+						/>
+					</FormHelperText>
 					<Select
 						value={settings.screenSharingFrameRate || ''}
 						onChange={(event) =>
@@ -249,14 +257,15 @@ const VideoSettings = (
 							);
 						})}
 					</Select>
+				</FormControl>
+				<br/>
+				<FormControl className={classes.formControl}>
 					<FormHelperText>
 						<FormattedMessage
-							id='settings.screenSharingFrameRate'
-							defaultMessage='Select your screen sharing frame rate'
+							id='settings.lastn'
+							defaultMessage='Number of visible videos'
 						/>
 					</FormHelperText>
-				</FormControl>
-				<FormControl className={classes.formControl}>
 					<Select
 						value={settings.lastN || ''}
 						onChange={(event) =>
@@ -280,12 +289,6 @@ const VideoSettings = (
 							);
 						})}
 					</Select>
-					<FormHelperText>
-						<FormattedMessage
-							id='settings.lastn'
-							defaultMessage='Number of visible videos'
-						/>
-					</FormHelperText>
 				</FormControl>
 			</form>
 		</React.Fragment>

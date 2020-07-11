@@ -25,7 +25,7 @@ const styles = (theme) =>
 		{
 			position                     : 'fixed',
 			display                      : 'flex',
-			zIndex                       : 30,
+			zIndex                       : '99',
 			[theme.breakpoints.up('md')] :
 			{
 				top            : '50%',
@@ -38,7 +38,7 @@ const styles = (theme) =>
 			[theme.breakpoints.down('sm')] :
 			{
 				flexDirection : 'row',
-				bottom        : theme.spacing(1),
+				bottom        : '30px',
 				left          : '50%',
 				transform     : 'translate(-50%, -0%)'
 			}

@@ -5,6 +5,7 @@ import TopBar from './TopBar';
 import CookieInfo from './CookieInfo';
 import { connect } from 'react-redux';
 import { withRoomContext } from '../../RoomContext';
+import Ceti from './Ceti';
 
 const styles = (theme) =>
 	({
@@ -23,8 +24,8 @@ const styles = (theme) =>
 			position                       : 'fixed',
 			paddingLeft                    : '50px',
 			paddingRight                   : '50px',
-			height                         : 'calc(100% - 60px)',
-			minHeight                      : 'calc(100% - 60px)',
+			height                         : 'calc(100% - 90px)',
+			minHeight                      : 'calc(100% - 90px)',
 			width                          : '100vw',
 			top                           	: '60px',
 			overflowY                      : 'auto',
@@ -87,6 +88,7 @@ const BaseTemplate = (props) =>
 				{content}
 			</div>
 			<CookieInfo/>
+			<Ceti/>
 		</div>
 	);
 };

@@ -28,6 +28,7 @@ const styles = (theme) =>
 
 		video :
 		{
+			borderRadius    			: '5px',
 			flex               : '100 100 auto',
 			height             : '100%',
 			width              : '100%',

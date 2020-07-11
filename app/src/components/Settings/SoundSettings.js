@@ -91,6 +91,7 @@ const SoundSettings = ({
 }) =>
 {
 	const intl = useIntl();
+
 	let audioDevices;
 
 	if (me.audioDevices)
@@ -109,6 +110,19 @@ const SoundSettings = ({
 		<React.Fragment>
 			<form className={classes.setting} autoComplete='off'>
 				<FormControl className={classes.formControl}>
+					<FormHelperText>
+						{ audioDevices.length > 0 ?
+							intl.formatMessage({
+								id             : 'settings.selectAudio',
+								defaultMessage : 'Select audio input device'
+							})
+							:
+							intl.formatMessage({
+								id             : 'settings.cantSelectAudio',
+								defaultMessage : 'Unable to select audio input device'
+							})
+						}
+					</FormHelperText>
 					<Select
 						value={settings.selectedAudioDevice || ''}
 						onChange={(event) =>
@@ -132,23 +146,24 @@ const SoundSettings = ({
 							);
 						})}
 					</Select>
-					<FormHelperText>
-						{ audioDevices.length > 0 ?
-							intl.formatMessage({
-								id             : 'settings.selectAudio',
-								defaultMessage : 'Select audio input device'
-							})
-							:
-							intl.formatMessage({
-								id             : 'settings.cantSelectAudio',
-								defaultMessage : 'Unable to select audio input device'
-							})
-						}
-					</FormHelperText>
 				</FormControl>
+				<br/>
 				{ 'audioOutputSupportedBrowsers' in window.config &&
 				window.config.audioOutputSupportedBrowsers.includes(me.browser.name) &&
 				<FormControl className={classes.formControl}>
+					<FormHelperText>
+						{ audioOutputDevices.length > 0 ?
+							intl.formatMessage({
+								id             : 'settings.selectAudioOutput',
+								defaultMessage : 'Select audio output device'
+							})
+							:
+							intl.formatMessage({
+								id             : 'settings.cantSelectAudioOutput',
+								defaultMessage : 'Unable to select audio output device'
+							})
+						}
+					</FormHelperText>
 					<Select
 						value={settings.selectedAudioOutputDevice || ''}
 						onChange={(event) =>
@@ -177,21 +192,9 @@ const SoundSettings = ({
 							);
 						})}
 					</Select>
-					<FormHelperText>
-						{ audioOutputDevices.length > 0 ?
-							intl.formatMessage({
-								id             : 'settings.selectAudioOutput',
-								defaultMessage : 'Select audio output device'
-							})
-							:
-							intl.formatMessage({
-								id             : 'settings.cantSelectAudioOutput',
-								defaultMessage : 'Unable to select audio output device'
-							})
-						}
-					</FormHelperText>
 				</FormControl>
 				}
+				<br/>
 				<FormControlLabel
 					className={classnames(classes.setting, classes.switchLabel)}
 					control={

@@ -6,7 +6,7 @@
 
 	--nuup_image: url('https://ceti.systems/ceti-meet/home-image.svg');
 	--molecule_logo_image: url('https://ceti.systems/ceti-meet/compact-logo.svg');
-	--peer-bg-color: rgba(72, 103, 114, 0.9);
+	--peer-bg-color: rgba(67, 107, 117, 0.9);
 	--peer-video-bg-color: rgba(198, 152, 152, 0.75);
 
 	--active-speaker-border-color: rgba(255, 255, 255, 1.0);
@@ -44,4 +44,41 @@ body
 {
 	height: 100%;
 	width: 100%;
+}
+
+.erxes-embed-iframe {
+	margin-top: 100px !important;
+	margin-bottom: 100px !important;
+	height: 500px !important;
+}
+
+#erxes-messenger-container {
+	left: 0;
+}
+
+.erxes-messenger-hidden>iframe {
+	width: 0 !important;
+	height: 0 !important;
+}
+
+#erxes-messenger-iframe {
+	left: 24px;
+}
+
+#erxes-messenger-container:after {
+	left: -300px;
+	transform: scaleX(-1);
+}
+
+#erxes-messenger-container.erxes-messenger-shown:after {
+	left: -20px;
+}
+
+@media only screen and (max-width: 500px) {
+	#erxes-messenger-iframe {
+		left: -5px !important;
+		bottom: 30px !important;
+		top: 0 !important;
+		height: calc(100% - 30px) !important;
+	}
 }

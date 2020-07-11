@@ -54,6 +54,26 @@
 			window.erxesSettings = {
 				messenger: {
 					brand_id: "SSbwpM",
+					css: `
+						.erxes-messenger {
+							left: 8px;
+							transform-origin: 0% 100%;
+						}
+
+						.erxes-launcher {
+							left: 8px;
+							right: auto;
+							display: none;
+							width: 0 !important;
+							height: 0 !important;
+						}
+
+						.erxes-launcher.close {
+							display: block !important;
+							width: 50px !important;
+							height: 50px !important;
+						}
+					`
 				},
 			};
 
@@ -64,6 +84,7 @@
 				var entry = document.getElementsByTagName('script')[0];
 				entry.parentNode.insertBefore(script, entry);
 			})();
+
 		</script>
 		<!-- Global site tag (gtag.js) - Google Analytics -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-169627272-2"></script>

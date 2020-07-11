@@ -1,58 +1,164 @@
 import React from 'react';
-import Fab from '@material-ui/core/Fab';
+import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+import { withRoomContext } from '../../RoomContext';
+import { withStyles } from '@material-ui/core/styles';
+import * as toolareaActions from '../../actions/toolareaActions';
+import { useIntl } from 'react-intl';
 import classnames from 'classnames';
-import PanIcon from '@material-ui/icons/PanTool';
+import Badge from '@material-ui/core/Badge';
 import Tooltip from '@material-ui/core/Tooltip';
+import SmsIcon from '@material-ui/icons/Sms';
+import Fab from '@material-ui/core/Fab';
+import * as appPropTypes from '../appPropTypes';
+import { raisedHandsSelector } from '../Selectors';
 
-const style = {
-	backgroundColor : 'transparent',
-	borderTop       : 'none',
-	position        : 'fixed',
-	left            : '0',
-	bottom          : '0',
-	height          : 'auto',
-	width           : '100%',
-	padding      			: '5px',
-	margin       			: '0',
-	textAlign   				: 'left'
-};
+const styles = (theme) =>
+	({
+		footer : {
+			borderTop : 'none',
+			position  : 'fixed',
+			bottom    : '35px',
+			height    : 'auto',
+			width     : '100%',
+			padding   : '5px',
+			margin    : '0',
+			zIndex    : '98'
+		},
+		cameraIcon : {
+			float : 'left'
+		},
+		chatIcon : {
+			float : 'right'
+		},
+		shape : {
+			backgroundColor : theme.palette.primary.main,
+			width           : 40,
+			height          : 40
+		},
+		shapeCircle : {
+			borderRadius : '50%'
+		}
+	});
 
-const phantom = {
-	display : 'block',
-	height  : '40px',
-	width   : '100%'
-};
-
-function Footer({ children })
+const Footer = (props) =>
 {
-	return (
-		<div>
-			<div style={style}>
-				{ children }
-				<Tooltip title={'TTTT'} placement={'TTTTT' ? 'top' : 'right'}>
-					<Fab
+	const intl = useIntl();
 
-						/* title={intl.formatMessage({
-							id             : 'tooltip.raisedHand',
-							defaultMessage : 'Raise hand'
+	const {
+		toggleToolArea,
+		classes,
+		unread,
+		roomClient,
+		me,
+		settings
+	} = props;
+
+	const chatTooltip = intl.formatMessage({
+		id             : 'tooltip.messages',
+		defaultMessage : 'Messages'
+	});
+
+	let webcams;
+
+	if (me.webcamDevices)
+		webcams = Object.values(me.webcamDevices);
+	else
+		webcams = [];
+
+	const defaultProps = {
+		color    : 'secondary',
+		children : <SmsIcon />
+	};
+
+	return (
+		<React.Fragment>
+			<div
+				position='fixed'
+				className={classnames(classes.footer)}
+			>
+				{webcams.length > 1 &&
+				<Tooltip title={chatTooltip}>
+					<Fab
+						aria-label={intl.formatMessage({
+							id             : 'room.switchCamera',
+							defaultMessage : 'Switch Camera'
 						})}
-						className={
-							classnames(me.raisedHand ? classes.blue : null, classes.buttons)
-						}*/
-						color='default'
-						size={'large'}
+						className={classes.cameraIcon}
+						color='defautl'
+						size='large'
 						onClick={() =>
 						{
-							// openUsersTab();
-							// roomClient.setRaisedHand(!me.raisedHand);
+							let currentCam = 0;
+
+							if (webcams[currentCam].deviceId === settings.selectedWebcam)
+							{
+								currentCam = (currentCam + 1) > webcams.length ? 0 : currentCam + 1;
+							}
+
+							roomClient.updateWebcam({
+								restart     : true,
+								newDeviceId : webcams[currentCam].deviceId
+							});
 						}}
+					/>
+				</Tooltip>
+				}
+
+				<Tooltip title={chatTooltip}>
+					<Fab
+						aria-label={intl.formatMessage({
+							id             : 'tooltip.messages',
+							defaultMessage : 'Messages'
+						})}
+						className={classes.chatIcon}
+						color='primary'
+						size='large'
+						onClick={() => toggleToolArea()}
 					>
-						<PanIcon />
+						<Badge badgeContent={unread} max={20} {...defaultProps} />
 					</Fab>
 				</Tooltip>
 			</div>
-		</div>
+		</React.Fragment>
 	);
-}
+};
 
-export default Footer;
+Footer.propTypes =
+	{
+		settings       : PropTypes.object.isRequired,
+		roomClient     : PropTypes.any.isRequired,
+		toggleToolArea : PropTypes.func.isRequired,
+		classes        : PropTypes.object.isRequired,
+		theme          : PropTypes.object.isRequired,
+		me             : appPropTypes.Me.isRequired,
+		unread         : PropTypes.number.isRequired
+	};
+
+const makeMapStateToProps = () =>
+{
+	const mapStateToProps = (state) =>
+		({
+			settings     : state.settings,
+			me           : state.me,
+			toolAreaOpen : state.toolarea.toolAreaOpen,
+			unread       : state.toolarea.unreadMessages +
+				state.toolarea.unreadFiles + raisedHandsSelector(state)
+		});
+
+	return mapStateToProps;
+};
+
+const mapDispatchToProps = (dispatch) =>
+	({
+		toggleToolArea : () =>
+		{
+			dispatch(toolareaActions.toggleToolArea());
+			dispatch(toolareaActions.setToolTab('chat'));
+		}
+	});
+
+export default withRoomContext(connect(
+	makeMapStateToProps,
+	mapDispatchToProps
+)(withStyles(styles, { withTheme: true })(Footer)));

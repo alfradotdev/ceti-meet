@@ -30,7 +30,7 @@ const styles = (theme) =>
 			display         : 'flex',
 			flexDirection   : 'column',
 			width           : '100%',
-			height          : '100%',
+			height          : 'calc(100% - 28px)',
 			backgroundColor : theme.palette.background.paper
 		},
 		appBar :

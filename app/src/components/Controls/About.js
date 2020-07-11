@@ -13,7 +13,6 @@ import DialogContent from '@material-ui/core/DialogContent';
 import DialogContentText from '@material-ui/core/DialogContentText';
 import Link from '@material-ui/core/Link';
 import Button from '@material-ui/core/Button';
-import Divider from '@material-ui/core/Divider';
 
 const styles = (theme) =>
 	({
@@ -76,19 +75,19 @@ const About = ({
 			<DialogContent dividers>
 				<DialogContentText paragraph>
 					<FormattedMessage
-						id='room.room.about-description-1'
+						id='room.about-description-1'
 						defaultMessage='CETI as a socially responsible company; in this time of global emergency where technology can contribute to a great extent to the fulfillment of distancing measures, through video-conferences.'
 					/>
 				</DialogContentText>
 				<DialogContentText paragraph>
 					<FormattedMessage
-						id='room.room.about-description-2'
+						id='room.about-description-2'
 						defaultMessage='CETI Meet allows you to conduct video conferences without time limits or users, and totally free. It is a perfect solution for telepresence in work environments, virtual classes for educational institutes or conferences with your relatives.'
 					/>
 				</DialogContentText>
 				<DialogContentText paragraph>
 					<FormattedMessage
-						id='room.room.about-description-3'
+						id='room.about-description-3'
 						defaultMessage='CETI Meet application is in beta version, use it under your responsibility. If you have suggestions and / or comments do not hesitate to send them by entering our website.'
 					/>
 				</DialogContentText>
@@ -104,7 +103,7 @@ const About = ({
 					/>
 					:{` ${process.env.REACT_APP_VERSION}`}
 				</DialogContentText>
-				<Divider variant='middle' light className={classes.divider}/>
+				{/* <Divider variant='middle' light className={classes.divider}/>
 				{
 					window.config.supportUrl
 					&&
@@ -117,7 +116,7 @@ const About = ({
 				}
 				<Link href={window.config.privacyUrl ? window.config.privacyUrl : 'privacy/privacy.html'} target='_blank' rel='noreferrer' color='secondary' className={classes.link}>
 					Data protection and Privacy Policy
-				</Link>
+				</Link>*/}
 
 			</DialogContent>
 			<DialogActions>

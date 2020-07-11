@@ -7,6 +7,7 @@ import IconButton from '@material-ui/core/IconButton';
 import Button from '@material-ui/core/Button';
 import { Link } from 'react-router-dom';
 import MeetingRoomIcon from '@material-ui/icons/MeetingRoom';
+import { useIntl } from 'react-intl';
 
 const useStyles = makeStyles((theme) => ({
 	root : {
@@ -35,21 +36,48 @@ export default function Input(options)
 {
 	const classes = useStyles();
 
+	const intl = useIntl();
+
+	const roomName = intl.formatMessage({
+		id             : 'label.roomName',
+		defaultMessage : 'Room Name'
+	});
+
 	return (
 		<Paper component='form' className={classes.root}>
 			<IconButton color='primary' className={classes.iconButton} aria-label='directions'>
 				<MeetingRoomIcon />
 			</IconButton>
 			<InputBase
+				link={options.Link}
 				value={options.value}
 				label={options.label}
 				onChange={options.onChange}
 				onBlur={options.onBlur}
-				onKeyDown={options.onKeyDown}
+				onKeyDown={(e) =>
+				{
+					const { key } = e;
+
+					switch (key)
+					{
+						case 'Enter': {
+							try
+							{
+								e.preventDefault ? e.preventDefault() : (e.returnValue = false);
+
+								window.location.href = `/${ options.value }`;
+
+							}
+							catch (err) {}
+						}
+						default:
+							break;
+					}
+				}}
 				variant='outlined'
 				margin='normal'
-				placeholder='Room Name'
-				inputProps={{ 'aria-label': 'Room Name' }}
+				placeholder={roomName}
+				inputProps={{ 'aria-label': roomName }}
 				fullWidth
 				disabled={options.disabled}
 			/>

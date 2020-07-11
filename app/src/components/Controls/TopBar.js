@@ -28,7 +28,6 @@ import AccountCircle from '@material-ui/icons/AccountCircle';
 import FullScreenIcon from '@material-ui/icons/Fullscreen';
 import FullScreenExitIcon from '@material-ui/icons/FullscreenExit';
 import SecurityIcon from '@material-ui/icons/Security';
-import PeopleIcon from '@material-ui/icons/People';
 import VideoCallIcon from '@material-ui/icons/VideoCall';
 import Tooltip from '@material-ui/core/Tooltip';
 import MoreIcon from '@material-ui/icons/MoreVert';
@@ -42,6 +41,7 @@ import ConfirmButton from '../General/ConfirmButton';
 import AppsIcon from '@material-ui/icons/Apps';
 import ViewCompactIcon from '@material-ui/icons/ViewCompact';
 import * as settingsActions from '../../actions/settingsActions';
+import PeopleAltIcon from '@material-ui/icons/PeopleAlt';
 
 const styles = (theme) =>
 	({
@@ -224,9 +224,6 @@ const TopBar = (props) =>
 		peersLength,
 		lobbyPeers,
 		permanentTopBar,
-		drawerOverlayed,
-		toolAreaOpen,
-		isMobile,
 		myPicture,
 		loggedIn,
 		loginEnabled,
@@ -288,9 +285,7 @@ const TopBar = (props) =>
 				position='fixed'
 				className={classnames(
 					room.toolbarsVisible || permanentTopBar ?
-						classes.show : classes.hide,
-					!(isMobile || drawerOverlayed) && toolAreaOpen ?
-						classes.persistentDrawerOpen : null
+						classes.show : classes.hide
 				)}
 			>
 				<Toolbar>
@@ -505,22 +500,22 @@ const TopBar = (props) =>
 					<Tooltip
 						title={intl.formatMessage({
 							id             : 'tooltip.participants',
-							defaultMessage : 'Show participants'
+							defaultMessage : 'Participants'
 						})}
 					>
 						<IconButton
 							aria-label={intl.formatMessage({
 								id             : 'tooltip.participants',
-								defaultMessage : 'Show participants'
+								defaultMessage : 'Participants'
 							})}
 							color='inherit'
 							onClick={() => openUsersTab()}
 						>
 							<Badge
 								color='primary'
-								badgeContent={peersLength + 1}
+								badgeContent={peersLength}
 							>
-								<PeopleIcon />
+								<PeopleAltIcon />
 							</Badge>
 						</IconButton>
 					</Tooltip>
@@ -590,13 +585,13 @@ const TopBar = (props) =>
 						>
 							<VideoCallIcon
 								aria-label={intl.formatMessage({
-									id             : 'label.addVideo',
+									id             : 'room.label.addVideo',
 									defaultMessage : 'Add video'
 								})}
 							/>
 							<p className={classes.moreAction}>
 								<FormattedMessage
-									id='label.addVideo'
+									id='room.label.addVideo'
 									defaultMessage='Add video'
 								/>
 							</p>
@@ -710,7 +705,7 @@ const TopBar = (props) =>
 				<MenuItem
 					aria-label={intl.formatMessage({
 						id             : 'label.moreActions',
-						defaultMessage : 'Add video'
+						defaultMessage : 'More actions'
 					})}
 					onClick={(event) => handleMenuOpen(event, 'moreActions')}
 				>

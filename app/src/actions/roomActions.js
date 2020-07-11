@@ -106,6 +106,12 @@ export const setSettingsTab = (tab) =>
 		payload : { tab }
 	});
 
+export const setDrawingTab = (tab) =>
+	({
+		type    : 'SET_DRAWING_TAB',
+		payload : { tab }
+	});
+
 export const setLockDialogOpen = (lockDialogOpen) =>
 	({
 		type    : 'SET_LOCK_DIALOG_OPEN',
