@@ -124,8 +124,8 @@ var config =
 		 * full mesh audio strongly decrease room capacity!
 		 */
 		autoMuteThreshold    : 4,
-		background           : 'https://ceti.systems/chat-background.svg',
-		defaultLayout        : 'filmstrip', // democratic, filmstrip
+		background           : 'https://ceti.systems/ceti-meet/chat-background.svg',
+		defaultLayout        : 'democratic', // democratic, filmstrip
 		// If true, will show media control buttons in separate
 		// control bar, not in the ME container.
 		buttonControlBar     : true,
@@ -146,11 +146,13 @@ var config =
 		// If truthy, users can NOT change number of speakers visible
 		lockLastN            : false,
 		// Add file and uncomment for adding logo to appbar
-		logo                 : 'https://ceti.systems/logo.svg',
+		logo                 : 'https://ceti.systems/ceti-meet/logo.svg',
+		// logo       : 'images/logo.svg',
+		// logo                 : 'https://ceti.systems/logo.svg',
 		title                : 'CETI Meet',
 		// Service & Support URL
 		// if not set then not displayed on the about modals
-		supportUrl           : 'https://ceti.systems',
+		supportUrl           : 'support/support.html',
 		// Privacy and dataprotection URL or path
 		// by default privacy/privacy.html
 		// that is a placeholder for your policies
@@ -159,6 +161,9 @@ var config =
 		privacyUrl           : 'privacy/privacy.html',
 		theme                :
 			{
+				icon : {
+					opacity : '1'
+				},
 				direction : 'right',
 				palette   :
 					{

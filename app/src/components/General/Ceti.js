@@ -78,7 +78,7 @@ const Ceti = (props) =>
 					</Link>
 
 					<Link
-						style={{ marginLeft: '5px' }}
+						style={{ marginLeft: '8px' }}
 						className={classnames(classes.copyright)}
 						href='https://ceti.systems/' color='inherit' target='_blank'
 					>

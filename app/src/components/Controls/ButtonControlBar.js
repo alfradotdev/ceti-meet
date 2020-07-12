@@ -25,7 +25,7 @@ const styles = (theme) =>
 		{
 			position                     : 'fixed',
 			display                      : 'flex',
-			zIndex                       : '99',
+			zIndex                       : '30',
 			[theme.breakpoints.up('md')] :
 			{
 				top            : '50%',
@@ -47,6 +47,7 @@ const styles = (theme) =>
 		{
 			margin : theme.spacing(1)
 		},
+		icon : theme.icon,
 		show :
 		{
 			opacity    : 1,
@@ -234,7 +235,7 @@ const ButtonControlBar = (props) =>
 						id             : 'device.muteAudio',
 						defaultMessage : 'Mute audio'
 					})}
-					className={classes.fab}
+					className={classnames(classes.icon, classes.fab)}
 					disabled={!me.canSendMic || me.audioInProgress}
 					color={micState === 'on' ? 'default' : 'secondary'}
 					size={smallScreen ? 'large' : 'medium'}
@@ -261,7 +262,7 @@ const ButtonControlBar = (props) =>
 						id             : 'device.startVideo',
 						defaultMessage : 'Start video'
 					})}
-					className={classes.fab}
+					className={classnames(classes.icon, classes.fab)}
 					disabled={!me.canSendWebcam || me.webcamInProgress}
 					color={webcamState === 'on' ? 'default' : 'secondary'}
 					size={smallScreen ? 'large' : 'medium'}
@@ -286,7 +287,7 @@ const ButtonControlBar = (props) =>
 							id             : 'device.startScreenSharing',
 							defaultMessage : 'Start screen sharing'
 						})}
-						className={classes.fab}
+						className={classnames(classes.icon, classes.fab)}
 						disabled={!me.canShareScreen || me.screenShareInProgress}
 						color={screenState === 'on' ? 'primary' : 'default'}
 						size={smallScreen ? 'large' : 'medium'}
@@ -316,7 +317,7 @@ const ButtonControlBar = (props) =>
 						defaultMessage : 'Raise hand'
 					})}
 					className={
-						classnames(me.raisedHand ? classes.blue : null, classes.buttons)
+						classnames(classes.icon, classes.fab, me.raisedHand ? classes.blue : null, classes.buttons)
 					}
 					color='default'
 					size={smallScreen ? 'large' : 'medium'}

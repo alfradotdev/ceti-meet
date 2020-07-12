@@ -161,6 +161,9 @@ var config =
 		privacyUrl           : 'privacy/privacy.html',
 		theme                :
 			{
+				icon : {
+					opacity : '1'
+				},
 				direction : 'right',
 				palette   :
 					{

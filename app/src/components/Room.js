@@ -269,6 +269,8 @@ class Room extends React.PureComponent
 
 				<View advancedMode={advancedMode} />
 
+				<Footer/>
+
 				{ buttonControlBar &&
 					<ButtonControlBar />
 				}
@@ -294,7 +296,6 @@ class Room extends React.PureComponent
 				{ room.aboutOpen &&
 					<About />
 				}
-				<Footer/>
 				<Ceti/>
 			</div>
 		);

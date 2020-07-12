@@ -102,7 +102,7 @@
 	"room.browsePeersSpotlight": null,
 	"room.stopAllScreenSharing": "Detener todas las pantallas compartidas",
 
-	"me.mutedPTT": "Micrófono silenciado, presione BARRA-ESPACIADORA para activar",
+	"me.mutedPTT": "Micrófono silenciado, mantenga presionada BARRA-ESPACIADORA para hablar",
 
 	"roles.gotRole": null,
 	"roles.lostRole": null,

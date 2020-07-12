@@ -47,7 +47,7 @@ const styles = () =>
 			'&.selected' :
 			{
 				border       			: 'none',
-				backgroundColor : '#000000',
+				backgroundColor : '#263f53',
 				opacity         : '1'
 			},
 			'&.active' :

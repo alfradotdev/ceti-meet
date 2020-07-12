@@ -6,10 +6,10 @@
 
 	--nuup_image: url('https://ceti.systems/ceti-meet/home-image.svg');
 	--molecule_logo_image: url('https://ceti.systems/ceti-meet/compact-logo.svg');
-	--peer-bg-color: rgba(67, 107, 117, 0.9);
+	--peer-bg-color: rgba(4, 28, 34, 0.7);
 	--peer-video-bg-color: rgba(198, 152, 152, 0.75);
 
-	--active-speaker-border-color: rgba(255, 255, 255, 1.0);
+	--active-speaker-border-color: rgb(255, 255, 255);
 	--selected-peer-border-color: rgba(198, 152, 152, 0.75);
 	border-radius: 5px;
 }
