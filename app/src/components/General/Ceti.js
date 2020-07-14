@@ -20,7 +20,7 @@ const styles = (theme) =>
 			padding         : '5px',
 			margin          : '0',
 			color          	: 'white',
-			zIndex         	: '2147483649 !important'
+			zIndex         	: '1500 !important'
 		},
 		linksContainer : {
 			'& > * + *' : {

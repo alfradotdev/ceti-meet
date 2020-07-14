@@ -108,36 +108,29 @@ const Footer = (props) =>
 				<div
 					className={classnames(classes.panelLeft)}
 				>
-					{webcams.length > 1 &&
-						<Tooltip title={chatTooltip}>
-							<Fab
-								aria-label={intl.formatMessage({
-									id             : 'room.switchCamera',
-									defaultMessage : 'Switch Camera'
-								})}
-								className={classnames(classes.icon, classes.cameraIcon)}
-								color='default'
-								size='large'
-								disabled={webcamState !== 'on'}
-								onClick={() =>
-								{
-									let currentCam = 0;
+					<Tooltip title={chatTooltip}>
+						<Fab
+							aria-label={intl.formatMessage({
+								id             : 'room.switchCamera',
+								defaultMessage : 'Switch Camera'
+							})}
+							className={classnames(classes.icon, classes.cameraIcon)}
+							color='default'
+							size='large'
+							disabled={webcams.length <= 1 || webcamState !== 'on'}
+							onClick={() =>
+							{
+								if (webcams.length === 0) return;
 
-									if (webcams[currentCam].deviceId === settings.selectedWebcam)
-									{
-										currentCam = (currentCam + 1) > webcams.length ? 0 : currentCam + 1;
-									}
-
-									roomClient.updateWebcam({
-										restart     : true,
-										newDeviceId : webcams[currentCam].deviceId
-									});
-								}}
-							>
-								<FlipCameraIosIcon/>
-							</Fab>
-						</Tooltip>
-					}
+								roomClient.updateWebcam({
+									restart     : true,
+									newDeviceId : webcams[webcams[0].deviceId === settings.selectedWebcam ? 1 : 0].deviceId
+								});
+							}}
+						>
+							<FlipCameraIosIcon/>
+						</Fab>
+					</Tooltip>
 				</div>
 				<div
 					className={classnames(classes.panelRight)}

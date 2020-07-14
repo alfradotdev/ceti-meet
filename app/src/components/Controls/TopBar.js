@@ -703,17 +703,43 @@ const TopBar = (props) =>
 					</MenuItem>
 				}
 				<MenuItem
-					aria-label={intl.formatMessage({
-						id             : 'label.moreActions',
-						defaultMessage : 'More actions'
-					})}
-					onClick={(event) => handleMenuOpen(event, 'moreActions')}
+					disabled={!canProduceExtraVideo}
+					onClick={() =>
+					{
+						handleMenuClose();
+						setExtraVideoOpen(!room.extraVideoOpen);
+					}}
 				>
-					<MoreIcon />
+					<VideoCallIcon
+						aria-label={intl.formatMessage({
+							id             : 'room.label.addVideo',
+							defaultMessage : 'Add video'
+						})}
+					/>
 					<p className={classes.moreAction}>
 						<FormattedMessage
-							id='label.moreActions'
-							defaultMessage='More actions'
+							id='room.label.addVideo'
+							defaultMessage='Add video'
+						/>
+					</p>
+				</MenuItem>
+				<MenuItem
+					onClick={() =>
+					{
+						handleMenuClose();
+						setAboutOpen(!room.aboutOpen);
+					}}
+				>
+					<InfoIcon
+						aria-label={intl.formatMessage({
+							id             : 'room.about',
+							defaultMessage : 'About'
+						})}
+					/>
+					<p className={classes.moreAction}>
+						<FormattedMessage
+							id='room.about'
+							defaultMessage='About'
 						/>
 					</p>
 				</MenuItem>

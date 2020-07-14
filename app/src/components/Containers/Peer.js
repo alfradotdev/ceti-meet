@@ -59,7 +59,11 @@ const styles = (theme) =>
 		},
 		fab :
 		{
-			margin : theme.spacing(1)
+			maxWidth  : '50px !important',
+			minWidth  : '50px !important',
+			maxHeight : '50px !important',
+			minHeight : '50px !important',
+			margin    : theme.spacing(1)
 		},
 		smallContainer :
 		{

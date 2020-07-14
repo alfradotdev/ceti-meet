@@ -41,6 +41,10 @@ const styles = (theme) =>
 			{
 				transform : 'scaleX(-1)'
 			},
+			'&.isMirror' :
+			{
+				transform : 'scaleX(1) !important'
+			},
 			'&.hidden' :
 			{
 				opacity            : 0,
@@ -208,7 +212,8 @@ class VideoView extends React.PureComponent
 			onChangeDisplayName,
 			children,
 			classes,
-			netInfo
+			netInfo,
+			mirrorVideo
 		} = this.props;
 
 		const {
@@ -395,14 +400,16 @@ class VideoView extends React.PureComponent
 				<video
 					ref='videoElement'
 					className={classnames(classes.video, {
-						hidden  : !videoVisible,
-						'isMe'  : isMe && !isScreen,
-						contain : videoContain
+						hidden     : !videoVisible,
+						'isMe'     : isMe && !isScreen,
+						'isMirror' : isMe && mirrorVideo,
+						contain    : videoContain
 					})}
 					autoPlay
 					playsInline
 					muted
 					controls={false}
+					mirrorVideo={isMe && mirrorVideo}
 				/>
 
 				<audio
@@ -559,7 +566,8 @@ VideoView.propTypes =
 	onChangeDisplayName            : PropTypes.func,
 	children                       : PropTypes.object,
 	classes                        : PropTypes.object.isRequired,
-	netInfo               						   : PropTypes.object
+	netInfo                     			: PropTypes.object,
+	mirrorVideo                  		: PropTypes.bool
 };
 
 export default withStyles(styles)(VideoView);

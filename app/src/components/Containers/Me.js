@@ -116,7 +116,7 @@ const styles = (theme) =>
 				justifyContent : 'center',
 				alignItems     : 'flex-end',
 				padding        : theme.spacing(1),
-				zIndex         : 21,
+				zIndex         : 31,
 				touchAction    : 'none',
 				pointerEvents  : 'none',
 				'&.hide'       :
@@ -348,6 +348,29 @@ const Me = (props) =>
 
 		return () => clearInterval(poll);
 	}, [ roomClient, advancedMode ]);
+
+	let webcams;
+
+	if (me.webcamDevices)
+		webcams = Object.values(me.webcamDevices);
+	else
+		webcams = [];
+
+	let mirror = false;
+
+	let currentCam = null;
+
+	webcams.map((webcam) =>
+	{
+		if (webcam.deviceId === settings.selectedWebcam)
+		{
+			currentCam = webcam;
+		}
+	});
+
+	const types = currentCam != null ? currentCam.label.split(' ') : [];
+
+	mirror = types.includes('back');
 
 	return (
 		<React.Fragment>
@@ -671,6 +694,7 @@ const Me = (props) =>
 						{
 							roomClient.changeDisplayName(displayName);
 						}}
+						mirrorVideo={mirror}
 					>
 						{ micState === 'muted' ? null : <Volume id={me.id} /> }
 					</VideoView>
@@ -805,6 +829,7 @@ const Me = (props) =>
 								{
 									roomClient.changeDisplayName(displayName);
 								}}
+								mirrorVideo={mirror}
 							/>
 						</div>
 					</div>
@@ -856,6 +881,7 @@ const Me = (props) =>
 						videoTrack={screenProducer && screenProducer.track}
 						videoVisible={screenVisible}
 						videoCodec={screenProducer && screenProducer.codec}
+						mirrorVideo={mirror}
 					/>
 				</div>
 			</div>
