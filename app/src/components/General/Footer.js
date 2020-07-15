@@ -187,7 +187,12 @@ const mapDispatchToProps = (dispatch) =>
 		toggleToolArea : () =>
 		{
 			dispatch(toolareaActions.toggleToolArea());
-			dispatch(toolareaActions.setToolTab('chat'));
+			dispatch(toolareaActions.setToolTab('users'));
+
+			setTimeout(() =>
+			{
+				dispatch(toolareaActions.setToolTab('chat'));
+			}, 0);
 		}
 	});
 

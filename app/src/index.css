@@ -77,8 +77,12 @@ body
 @media only screen and (max-width: 500px) {
 	#erxes-messenger-iframe {
 		left: -5px !important;
-		bottom: 30px !important;
-		top: 0 !important;
-		height: calc(100% - 30px) !important;
+		/*bottom: 30px !important;
+		top: 0 !important;*/
+		/*height: calc(100% - 30px) !important;*/
 	}
+}
+
+.cookieConsent{
+	bottom: 27px !important;
 }

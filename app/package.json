@@ -1,9 +1,9 @@
 {
 	"name": "ceti-meet",
-	"version": "3.3.0",
+	"version": "2.5.0",
 	"private": true,
 	"description": "ceti meet service",
-	"author": "Håvar Aambø Fosstveit <h@fosstveit.net>",
+	"author": "CETI Systems <ifo@ceti.systems>",
 	"license": "MIT",
 	"homepage": "./",
 	"main": "src/electron-starter.js",

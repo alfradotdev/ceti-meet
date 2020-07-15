@@ -180,7 +180,7 @@
 	"settings.showAdvancedVideo": null,
 	"settings.showAdvancedAudio": null,
 	"settings.echoCancellation": "Cancelación de Eco",
-	"settings.autoGainControl": "Control de recepción autumática",
+	"settings.autoGainControl": "Control de recepción automática",
 	"settings.noiseSuppression": "Eliminar ruido",
 	"settings.drawerOverlayed": "Marco lateral sobre contenido",
 	"settings.voiceActivatedUnmute": "Activar selenciar sonido",

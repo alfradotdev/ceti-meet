@@ -4,7 +4,7 @@ import CookieConsent from 'react-cookie-consent';
 import isElectron from 'is-electron';
 import { useIntl, FormattedMessage } from 'react-intl';
 
-export default function CookieInfo(options)
+export default function CookieInfo()
 {
 	const intl = useIntl();
 

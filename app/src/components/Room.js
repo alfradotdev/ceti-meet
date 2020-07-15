@@ -3,13 +3,10 @@ import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import * as appPropTypes from './appPropTypes';
 import { withStyles } from '@material-ui/core/styles';
-import isElectron from 'is-electron';
 import * as roomActions from '../actions/roomActions';
 import * as toolareaActions from '../actions/toolareaActions';
 import { idle } from '../utils';
 import FullScreen from './FullScreen';
-import { FormattedMessage } from 'react-intl';
-import CookieConsent from 'react-cookie-consent';
 import CssBaseline from '@material-ui/core/CssBaseline';
 import Drawer from '@material-ui/core/Drawer';
 import Hidden from '@material-ui/core/Hidden';
@@ -31,6 +28,7 @@ import Help from './Controls/Help';
 import About from './Controls/About';
 import Footer from './General/Footer';
 import Ceti from './General/Ceti';
+import CookieInfo from './General/CookieInfo';
 
 const TIMEOUT = window.config.hideTimeout || 5000;
 
@@ -190,21 +188,7 @@ class Room extends React.PureComponent
 
 		return (
 			<div className={classes.root}>
-				{ !isElectron() &&
-					<CookieConsent
-						buttonText={
-							<FormattedMessage
-								id='room.consentUnderstand'
-								defaultMessage='I understand'
-							/>
-						}
-					>
-						<FormattedMessage
-							id='room.cookieConsent'
-							defaultMessage='This website uses cookies to enhance the user experience'
-						/>
-					</CookieConsent>
-				}
+				<CookieInfo/>
 
 				<FullScreenView advancedMode={advancedMode} />
 
