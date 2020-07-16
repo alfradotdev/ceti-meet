@@ -309,9 +309,9 @@ const Me = (props) =>
 	}
 
 	const spacingStyle =
-		{
-			'margin' : spacing
-		};
+	{
+		'margin' : spacing
+	};
 
 	let audioScore = null;
 
