@@ -360,13 +360,13 @@ const Me = (props) =>
 
 	let currentCam = null;
 
-	webcams.map((webcam) =>
+	for (let i = 0; i < webcams.length; i++)
 	{
-		if (webcam.deviceId === settings.selectedWebcam)
+		if (webcams[i].deviceId === settings.selectedWebcam)
 		{
-			currentCam = webcam;
+			currentCam = webcams[i];
 		}
-	});
+	}
 
 	const types = currentCam != null ? currentCam.label.split(' ') : [];
 
