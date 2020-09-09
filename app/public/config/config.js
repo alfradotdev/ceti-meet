@@ -2,7 +2,7 @@
 var config =
 	{
 		loginEnabled    : false,
-		developmentPort : 3443,
+		developmentPort : 4443,
 		productionPort  : 443,
 
 		/**
@@ -56,8 +56,7 @@ var config =
 			value : 1.777, // 16 / 9
 			label : '16 : 9'
 		} ],
-		// The aspect ratio of the video from the camera
-		// this is not changeable in settings, only config
+
 		videoAspectRatio              : 1.777,
 		defaultResolution             : 'medium',
 		defaultFrameRate              : 15,
@@ -125,7 +124,7 @@ var config =
 		 */
 		autoMuteThreshold    : 4,
 		background           : 'https://ceti.systems/ceti-meet/chat-background.svg',
-		defaultLayout        : 'democratic', // democratic, filmstrip
+		defaultLayout        : 'filmstrip', // democratic, filmstrip
 		// If true, will show media control buttons in separate
 		// control bar, not in the ME container.
 		buttonControlBar     : true,
@@ -138,17 +137,16 @@ var config =
 		hideTimeout          : 3000,
 		// max number of participant that will be visible in
 		// as speaker
-		lastN                : 10,
-		mobileLastN          : 10,
+		lastN                : 16,
+		mobileLastN          : 8,
 		// Highest number of lastN the user can select manually in
 		// userinteface
-		maxLastN             : 20,
+		maxLastN             : 30,
 		// If truthy, users can NOT change number of speakers visible
 		lockLastN            : false,
 		// Add file and uncomment for adding logo to appbar
 		logo                 : 'https://ceti.systems/ceti-meet/logo.svg',
-		// logo       : 'images/logo.svg',
-		// logo                 : 'https://ceti.systems/logo.svg',
+		//logo                 : 'images/logo.svg',
 		title                : 'CETI Meet',
 		// Service & Support URL
 		// if not set then not displayed on the about modals
@@ -162,7 +160,7 @@ var config =
 		theme                :
 			{
 				icon : {
-					opacity : '1'
+					opacity : '0.8'
 				},
 				direction : 'right',
 				palette   :

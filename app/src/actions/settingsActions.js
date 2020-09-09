@@ -52,6 +52,12 @@ export const setDisplayName = (displayName) =>
 		payload : { displayName }
 	});
 
+export const setMeetDescription = (meetDescription) =>
+	({
+		type    : 'SET_MEET_DESCRIPTION',
+		payload : { meetDescription }
+	});
+
 export const toggleAdvancedMode = () =>
 	({
 		type : 'TOGGLE_ADVANCED_MODE'

@@ -9,43 +9,29 @@ import classnames from 'classnames';
 import Badge from '@material-ui/core/Badge';
 import Tooltip from '@material-ui/core/Tooltip';
 import SmsIcon from '@material-ui/icons/Sms';
-import Fab from '@material-ui/core/Fab';
 import * as appPropTypes from '../appPropTypes';
 import { raisedHandsSelector, meProducersSelector } from '../Selectors';
-import FlipCameraIosIcon from '@material-ui/icons/FlipCameraIos';
+import PanIcon from '@material-ui/icons/PanTool';
+import ButtonControl from '../Containers/ButtonControl';
 
 const styles = (theme) =>
 	({
 		footer : {
-			borderTop : 'none',
-			position  : 'fixed',
-			bottom    : '33px',
-			height    : 'auto',
-
-			/* width     : '100%',*/
-			padding : '5px',
-			margin  : '0',
-			zIndex  : '30'
-		},
-		icon       : theme.icon,
-		cameraIcon : {
-			float : 'left'
-		},
-		chatIcon : {
-			float : 'right'
-
+			position       : 'fixed',
+			display        : 'flex',
+			zIndex         : '21',
+			bottom         : theme.spacing(1),
+			flexDirection  : 'column',
+			justifyContent : 'center',
+			alignItems     : 'center'
 		},
 		panelLeft : {
-			float    : 'left',
-			position : 'fixed',
-			left     : '6px',
-			bottom   : '38px'
+			position : 'absolute',
+			left     : theme.spacing(1)
 		},
 		panelRight : {
-			float    : 'right',
-			position : 'fixed',
-			right    : '6px',
-			bottom   : '38px'
+			position : 'absolute',
+			right    : theme.spacing(1)
 		},
 		shape : {
 			backgroundColor : theme.palette.primary.main,
@@ -67,8 +53,7 @@ const Footer = (props) =>
 		unread,
 		roomClient,
 		me,
-		settings,
-		webcamProducer
+		baseclasses
 	} = props;
 
 	const chatTooltip = intl.formatMessage({
@@ -76,80 +61,58 @@ const Footer = (props) =>
 		defaultMessage : 'Messages'
 	});
 
-	let webcams;
-
-	if (me.webcamDevices)
-		webcams = Object.values(me.webcamDevices);
-	else
-		webcams = [];
-
 	const defaultProps = {
 		color    : 'secondary',
 		children : <SmsIcon />
 	};
 
-	let webcamState;
-
-	if (webcamProducer)
-	{
-		webcamState = 'on';
-	}
-	else
-	{
-		webcamState = 'off';
-	}
+	const raisedHandTip = intl.formatMessage({
+		id             : 'tooltip.raisedHand',
+		defaultMessage : 'Raised Hand'
+	});
 
 	return (
 		<React.Fragment>
 			<div
-				position='fixed'
-				className={classnames(classes.footer)}
+				className={classnames(
+					classes.footer,
+					classes.panelLeft,
+					baseclasses.hiddenControls,
+					baseclasses.toolAreaOpen
+				)}
 			>
-				<div
-					className={classnames(classes.panelLeft)}
-				>
-					<Tooltip title={chatTooltip}>
-						<Fab
-							aria-label={intl.formatMessage({
-								id             : 'room.switchCamera',
-								defaultMessage : 'Switch Camera'
-							})}
-							className={classnames(classes.icon, classes.cameraIcon)}
-							color='default'
-							size='large'
-							disabled={webcams.length <= 1 || webcamState !== 'on'}
-							onClick={() =>
-							{
-								if (webcams.length === 0) return;
-
-								roomClient.updateWebcam({
-									restart     : true,
-									newDeviceId : webcams[webcams[0].deviceId === settings.selectedWebcam ? 1 : 0].deviceId
-								});
-							}}
-						>
-							<FlipCameraIosIcon/>
-						</Fab>
-					</Tooltip>
-				</div>
-				<div
-					className={classnames(classes.panelRight)}
-				>
-					<Tooltip title={chatTooltip}>
-						<Fab
-							aria-label={intl.formatMessage({
-								id             : 'tooltip.messages',
-								defaultMessage : 'Messages'
-							})}
-							className={classnames(classes.icon, classes.chatIcon)}
-							color='primary'
-							size='large'
-							onClick={() => toggleToolArea()}
-						>
-							<Badge badgeContent={unread} max={20} {...defaultProps} />
-						</Fab>
-					</Tooltip>
-				</div>
+				<Tooltip title={raisedHandTip}>
+					<ButtonControl
+						areaLabel={raisedHandTip}
+						color={me.raisedHand ? 'primary' : null}
+						onClick={() =>
+						{
+							roomClient.setRaisedHand(!me.raisedHand);
+						}}
+						type={'fab'}
+						content={<PanIcon/>}
+					/>
+				</Tooltip>
+			</div>
+			<div
+				className={classnames(
+					classes.footer,
+					classes.panelRight,
+					baseclasses.hiddenControls,
+					baseclasses.toolAreaOpen
+				)}
+			>
+				<Tooltip title={chatTooltip}>
+					<ButtonControl
+						areaLabel={chatTooltip}
+						onClick={() =>
+						{
+							toggleToolArea();
+						}}
+						type={'fab'}
+						content={<Badge badgeContent={unread} max={20} {...defaultProps} />}
+					/>
+				</Tooltip>
 			</div>
 		</React.Fragment>
 	);
@@ -164,7 +127,8 @@ Footer.propTypes =
 		theme          : PropTypes.object.isRequired,
 		me             : appPropTypes.Me.isRequired,
 		unread         : PropTypes.number.isRequired,
-		webcamProducer : appPropTypes.Producer
+		webcamProducer : appPropTypes.Producer,
+		baseclasses 			: PropTypes.object.isRequired
 	};
 
 const makeMapStateToProps = () =>

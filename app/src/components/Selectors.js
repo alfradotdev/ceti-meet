@@ -163,19 +163,20 @@ export const raisedHandsSelector = createSelector(
 
 export const videoBoxesSelector = createSelector(
 	spotlightsLengthSelector,
-	screenProducersSelector,
-	spotlightScreenConsumerSelector,
+
+	/* screenProducersSelector,
+	spotlightScreenConsumerSelector,*/
 	extraVideoProducersSelector,
 	spotlightExtraVideoConsumerSelector,
 	(
 		spotlightsLength,
-		screenProducers,
-		screenConsumers,
+
+		/* screenProducers,
+		screenConsumers,*/
 		extraVideoProducers,
 		extraVideoConsumers
 	) =>
-		spotlightsLength + 1 + screenProducers.length +
-		screenConsumers.length + extraVideoProducers.length +
+		spotlightsLength + 1 + extraVideoProducers.length +
 		extraVideoConsumers.length
 );
 

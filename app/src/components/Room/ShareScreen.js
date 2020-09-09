@@ -96,6 +96,5 @@ export default function WebCam(options)
 					</div>
 				}
 			</Tooltip>
-
 	);
 }

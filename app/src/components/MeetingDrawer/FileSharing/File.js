@@ -7,6 +7,11 @@ import { FormattedMessage } from 'react-intl';
 import magnet from 'magnet-uri';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
+import Avatar from '@material-ui/core/Avatar';
+import { blueGrey, deepOrange } from '@material-ui/core/colors';
+import CloudDownloadIcon from '@material-ui/icons/CloudDownload';
+import IconButton from '@material-ui/core/IconButton';
+import SaveIcon from '@material-ui/icons/Save';
 
 const styles = (theme) =>
 	({
@@ -16,7 +21,7 @@ const styles = (theme) =>
 			alignItems           : 'center',
 			width                : '100%',
 			padding              : theme.spacing(1),
-			boxShadow            : '0px 1px 5px 0px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 3px 1px -2px rgba(0, 0, 0, 0.12)',
+			border              	: '1.5px solid rgba(0, 0, 0, 0.1)',
 			'&:not(:last-child)' :
 			{
 				marginBottom : theme.spacing(1)
@@ -46,6 +51,14 @@ const styles = (theme) =>
 		button :
 		{
 			marginRight : 'auto'
+		},
+		orange : {
+			color           : theme.palette.getContrastText(deepOrange[500]),
+			backgroundColor : deepOrange[500]
+		},
+		blue : {
+			color           : theme.palette.getContrastText(blueGrey[500]),
+			backgroundColor : blueGrey[500]
 		}
 	});
 
@@ -54,18 +67,26 @@ class File extends React.PureComponent
 	render()
 	{
 		const {
+			self,
 			roomClient,
 			displayName,
 			picture,
 			canShareFiles,
 			magnetUri,
 			file,
-			classes
+			classes,
+			avatarName
 		} = this.props;
+
+		const name = self ? avatarName : displayName;
 
 		return (
 			<div className={classes.root}>
-				<img alt='Avatar' className={classes.avatar} src={picture} />
+				{(typeof picture !== 'undefined' && picture != null) ?
+					<img alt='Peer avatar' className={classes.avatar} src={picture}/>
+					:
+					<Avatar className={self ? classes.blue : classes.orange}>{self ? displayName : window.avatar.initials(name)}</Avatar>
+				}
 
 				<div className={classes.fileContent}>
 					{ file.files &&
@@ -91,19 +112,17 @@ class File extends React.PureComponent
 											roomClient.saveFile(sharedFile);
 										}}
 									>
-										<FormattedMessage
-											id='filesharing.save'
-											defaultMessage='Save'
-										/>
+										<SaveIcon/>
 									</Button>
 								</div>
 							))}
 						</Fragment>
 					}
 					<Typography className={classes.text}>
+						<strong style={{ paddingRight: '5px' }}>{displayName}</strong>
 						<FormattedMessage
 							id='filesharing.sharedFile'
-							defaultMessage='{displayName} shared a file'
+							defaultMessage='shared a file'
 							values={{
 								displayName
 							}}
@@ -116,20 +135,21 @@ class File extends React.PureComponent
 								{ magnet.decode(magnetUri).dn }
 							</Typography>
 							{ canShareFiles ?
-								<Button
-									variant='contained'
-									component='span'
-									className={classes.button}
+								<IconButton
+									aria-label={
+										<FormattedMessage
+											id='filesharing.download'
+											defaultMessage='Download'
+										/>
+									}
+									color='primary'
 									onClick={() =>
 									{
 										roomClient.handleDownload(magnetUri);
 									}}
 								>
-									<FormattedMessage
-										id='filesharing.download'
-										defaultMessage='Download'
-									/>
-								</Button>
+									<CloudDownloadIcon />
+								</IconButton>
 								:
 								<Typography className={classes.text}>
 									<FormattedMessage
@@ -164,9 +184,11 @@ class File extends React.PureComponent
 }
 
 File.propTypes = {
+	self         	: PropTypes.bool.isRequired,
 	roomClient    : PropTypes.object.isRequired,
 	magnetUri     : PropTypes.string.isRequired,
 	displayName   : PropTypes.string.isRequired,
+	avatarName    : PropTypes.string.isRequired,
 	picture       : PropTypes.string,
 	canShareFiles : PropTypes.bool.isRequired,
 	file          : PropTypes.object.isRequired,

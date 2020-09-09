@@ -15,9 +15,11 @@ const initialState =
 	torrentSupport                : false,
 	showSettings                  : false,
 	fullScreenConsumer            : null, // ConsumerID
+	fullScreenProducer            : null, // ProducerID
 	windowConsumer                : null, // ConsumerID
 	toolbarsVisible               : true,
 	mode                          : window.config.defaultLayout || 'democratic',
+	pageSize                      : window.config.lastN,
 	selectedPeerId                : null,
 	spotlights                    : [],
 	settingsOpen                  : false,
@@ -35,7 +37,9 @@ const initialState =
 	clearChatInProgress           : false,
 	clearFileSharingInProgress    : false,
 	roomPermissions               : null,
-	allowWhenRoleMissing          : null
+	allowWhenRoleMissing          : null,
+	permanentHideTopBar           : null,
+	currentPage                  	: 0
 };
 
 const room = (state = initialState, action) =>
@@ -74,6 +78,13 @@ const room = (state = initialState, action) =>
 			const { inLobby } = action.payload;
 
 			return { ...state, inLobby };
+		}
+
+		case 'SET_PERMANENT_HIDE_TOP_BAR':
+		{
+			const { permanentHideTopBar } = action.payload;
+
+			return { ...state, permanentHideTopBar };
 		}
 
 		case 'SET_SIGN_IN_REQUIRED':
@@ -180,6 +191,14 @@ const room = (state = initialState, action) =>
 			return { ...state, fullScreenConsumer: currentConsumer ? null : consumerId };
 		}
 
+		case 'TOGGLE_FULLSCREEN_PRODUCER':
+		{
+			const { producerId } = action.payload;
+			const currentProducer = state.fullScreenProducer;
+
+			return { ...state, fullScreenProducer: currentProducer ? null : producerId };
+		}
+
 		case 'TOGGLE_WINDOW_CONSUMER':
 		{
 			const { consumerId } = action.payload;
@@ -258,6 +277,29 @@ const room = (state = initialState, action) =>
 			const { allowWhenRoleMissing } = action.payload;
 
 			return { ...state, allowWhenRoleMissing };
+		}
+
+		case 'SET_MEETING_THEME':
+		{
+			const { meetingTheme } = action.payload;
+
+			return { ...state, meetingTheme };
+		}
+
+		case 'SET_CURRENT_PAGE':
+		{
+			const { currentPage } = action.payload;
+
+			window['currentPage'] = currentPage;
+
+			return { ...state, currentPage };
+		}
+
+		case 'SET_PAGE_COUNT':
+		{
+			const { pageCount } = action.payload;
+
+			return { ...state, pageCount };
 		}
 
 		default:

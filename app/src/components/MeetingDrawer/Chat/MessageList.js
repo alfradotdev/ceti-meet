@@ -4,7 +4,6 @@ import PropTypes from 'prop-types';
 import { withStyles } from '@material-ui/core/styles';
 import { FormattedTime } from 'react-intl';
 import Message from './Message';
-import EmptyAvatar from '../../../images/avatar-empty.jpeg';
 
 const styles = (theme) =>
 	({
@@ -67,7 +66,7 @@ class MessageList extends React.Component
 					chat.map((message, index) =>
 					{
 						const picture = (message.sender === 'response' ?
-							message.picture : myPicture) || EmptyAvatar;
+							message.picture : myPicture) || null;
 
 						return (
 							<Message

@@ -12,74 +12,16 @@ const styles = () =>
 			top            : 0,
 			bottom         : 0,
 			right          : 2,
-			width          : 10,
 			display        : 'flex',
 			flexDirection  : 'column',
 			justifyContent : 'center',
-			alignItems     : 'center'
+			alignItems     : 'center',
+			zIndex       		: 1
 		},
 		largeBar :
 		{
-			width              : 6,
-			borderRadius       : 6,
-			background         : 'rgba(yellow, 0.65)',
-			transitionProperty : 'height background-color',
-			transitionDuration : '0.25s',
-			'&.level0'         :
-			{
-				height          : 0,
-				backgroundColor : 'rgba(255, 255, 0, 0.65)'
-			},
-			'&.level1' :
-			{
-				height          : '10%',
-				backgroundColor : 'rgba(255, 255, 0, 0.65)'
-			},
-			'&.level2' :
-			{
-				height          : '20%',
-				backgroundColor : 'rgba(255, 255, 0, 0.65)'
-			},
-			'&.level3' :
-			{
-				height          : '30%',
-				backgroundColor : 'rgba(255, 255, 0, 0.65)'
-			},
-			'&.level4' :
-			{
-				height          : '40%',
-				backgroundColor : 'rgba(255, 165, 0, 0.65)'
-			},
-			'&.level5' :
-			{
-				height          : '50%',
-				backgroundColor : 'rgba(255, 165, 0, 0.65)'
-			},
-			'&.level6' :
-			{
-				height          : '60%',
-				backgroundColor : 'rgba(255, 165, 0, 0.65)'
-			},
-			'&.level7' :
-			{
-				height          : '70%',
-				backgroundColor : 'rgba(255, 100, 0, 0.65)'
-			},
-			'&.level8' :
-			{
-				height          : '80%',
-				backgroundColor : 'rgba(255, 60, 0, 0.65)'
-			},
-			'&.level9' :
-			{
-				height          : '90%',
-				backgroundColor : 'rgba(255, 30, 0, 0.65)'
-			},
-			'&.level10' :
-			{
-				height          : '100%',
-				backgroundColor : 'rgba(255, 0, 0, 0.65)'
-			}
+			width        : 6,
+			borderRadius : 3
 		},
 		volumeSmall :
 		{
@@ -127,9 +69,17 @@ const Volume = (props) =>
 		classes
 	} = props;
 
+	const style = {
+		transitionProperty : 'height background-color',
+		transitionDuration : '0.25s',
+		height             : `${volume*10}%`,
+		backgroundColor    : `rgba(255, ${255 - (volume * 25)}, 0, 0.8)`
+	};
+
 	return (
 		<div className={small ? classes.volumeSmall : classes.volumeLarge}>
 			<div
+				style={style}
 				className={classnames(
 					small ? classes.smallBar : classes.largeBar, `level${volume}`
 				)}

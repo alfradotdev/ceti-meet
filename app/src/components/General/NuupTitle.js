@@ -8,8 +8,8 @@ const NuupTitle = () =>
 {
 	return (
 		<Grid container md={12}>
-			<DialogTitle style={{ 'padding-left': '10px', 'padding-button': '-0' }}>
-				<h2>{ window.config.title ? window.config.title : 'CETI Meet' }</h2>
+			<DialogTitle style={{ paddingLeft: '10px', paddingBottom: '-0', paddingTop: 0 }}>
+				<h2>{window.currentMeetDescription ? window.currentMeetDescription : (window.config.title ? window.config.title : 'CETI Meet')}</h2>
 			</DialogTitle>
 		</Grid>
 	);

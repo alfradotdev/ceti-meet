@@ -12,6 +12,30 @@ export const setRoomState = (state) =>
 
 	});
 
+export const setMeetingTheme = (meetingTheme) =>
+	({
+		type    : 'SET_MEETING_THEME',
+		payload : { meetingTheme }
+	});
+
+export const setCurrentPage = (currentPage) =>
+	({
+		type    : 'SET_CURRENT_PAGE',
+		payload : { currentPage }
+	});
+
+export const setPageCount = (pageCount) =>
+	({
+		type    : 'SET_PAGE_COUNT',
+		payload : { pageCount }
+	});
+
+export const setPermanentHideTopBar = (permanentHideTopBar) =>
+	({
+		type    : 'SET_PERMANENT_HIDE_TOP_BAR',
+		payload : { permanentHideTopBar }
+	});
+
 export const setRoomActiveSpeaker = (peerId) =>
 	({
 		type    : 'SET_ROOM_ACTIVE_SPEAKER',
@@ -130,6 +154,12 @@ export const toggleConsumerWindow = (consumerId) =>
 		payload : { consumerId }
 	});
 
+export const toggleProducerWindow = (producerId) =>
+	({
+		type    : 'TOGGLE_WINDOW_PRODUCER',
+		payload : { producerId }
+	});
+
 export const setToolbarsVisible = (toolbarsVisible) =>
 	({
 		type    : 'SET_TOOLBARS_VISIBLE',
@@ -179,6 +209,12 @@ export const clearSpotlights = () =>
 export const toggleJoined = () =>
 	({
 		type : 'TOGGLE_JOINED'
+	});
+
+export const toggleProducerFullscreen = (producerId) =>
+	({
+		type    : 'TOGGLE_FULLSCREEN_PRODUCER',
+		payload : { producerId }
 	});
 
 export const toggleConsumerFullscreen = (consumerId) =>

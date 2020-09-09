@@ -8,7 +8,6 @@ import classnames from 'classnames';
 import * as appPropTypes from '../appPropTypes';
 import { withRoomContext } from '../../RoomContext';
 import { useIntl } from 'react-intl';
-import Fab from '@material-ui/core/Fab';
 import Tooltip from '@material-ui/core/Tooltip';
 import MicIcon from '@material-ui/icons/Mic';
 import MicOffIcon from '@material-ui/icons/MicOff';
@@ -16,8 +15,9 @@ import VideoIcon from '@material-ui/icons/Videocam';
 import VideoOffIcon from '@material-ui/icons/VideocamOff';
 import ScreenIcon from '@material-ui/icons/ScreenShare';
 import ScreenOffIcon from '@material-ui/icons/StopScreenShare';
-
-import PanIcon from '@material-ui/icons/PanTool';
+import ButtonControl from '../Containers/ButtonControl';
+import FlipCameraIosIcon from '@material-ui/icons/FlipCameraIos';
+import Footer from '../General/Footer';
 
 const styles = (theme) =>
 	({
@@ -25,7 +25,7 @@ const styles = (theme) =>
 		{
 			position                     : 'fixed',
 			display                      : 'flex',
-			zIndex                       : '30',
+			zIndex                       : '21',
 			[theme.breakpoints.up('md')] :
 			{
 				top            : '50%',
@@ -38,16 +38,11 @@ const styles = (theme) =>
 			[theme.breakpoints.down('sm')] :
 			{
 				flexDirection : 'row',
-				bottom        : '30px',
+				bottom        : theme.spacing(1),
 				left          : '50%',
 				transform     : 'translate(-50%, -0%)'
 			}
 		},
-		fab :
-		{
-			margin : theme.spacing(1)
-		},
-		icon : theme.icon,
 		show :
 		{
 			opacity    : 1,
@@ -83,15 +78,13 @@ const styles = (theme) =>
 				left : '90vw'
 			}
 		},
-		blue :
-		{
-			margin : theme.spacing(1),
-			color  : 'blue'
+		panelLeft : {
+			position : 'absolute',
+			left     : theme.spacing(1)
 		},
-		buttons :
-		{
-			margin  : theme.spacing(1),
-			padding : theme.spacing(1)
+		panelRight : {
+			position : 'absolute',
+			right    : theme.spacing(1)
 		}
 	});
 
@@ -110,7 +103,9 @@ const ButtonControlBar = (props) =>
 		webcamProducer,
 		screenProducer,
 		classes,
-		theme
+		theme,
+		settings,
+		visible
 	} = props;
 
 	let micState;
@@ -183,10 +178,17 @@ const ButtonControlBar = (props) =>
 
 	let screenTip;
 
-	const raisedHandTip = intl.formatMessage({
-		id             : 'tooltip.raisedHand',
-		defaultMessage : 'Raised Hand'
+	const switchCameraTooltip = intl.formatMessage({
+		id             : 'room.switchCamera',
+		defaultMessage : 'Switch Camera'
 	});
+
+	let webcams;
+
+	if (me.webcamDevices)
+		webcams = Object.values(me.webcamDevices);
+	else
+		webcams = [];
 
 	if (!me.canShareScreen)
 	{
@@ -216,120 +218,110 @@ const ButtonControlBar = (props) =>
 	const smallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
 	return (
-		<div
-			className={
-				classnames(
-					classes.root,
-					hiddenControls ?
-						(toolbarsVisible ? classes.show : classes.hide) :
-						classes.show,
-					toolAreaOpen &&
-						(me.browser.platform !== 'mobile' && !drawerOverlayed) ?
-						classes.move : null
-				)
-			}
-		>
-			<Tooltip title={micTip} placement={smallScreen ? 'top' : 'right'}>
-				<Fab
-					aria-label={intl.formatMessage({
-						id             : 'device.muteAudio',
-						defaultMessage : 'Mute audio'
-					})}
-					className={classnames(classes.icon, classes.fab)}
-					disabled={!me.canSendMic || me.audioInProgress}
-					color={micState === 'on' ? 'default' : 'secondary'}
-					size={smallScreen ? 'large' : 'medium'}
-					onClick={() =>
-					{
-						if (micState === 'off')
-							roomClient.updateMic({ start: true });
-						else if (micState === 'on')
-							roomClient.muteMic();
-						else
-							roomClient.unmuteMic();
-					}}
-				>
-					{ micState === 'on' ?
-						<MicIcon />
-						:
-						<MicOffIcon />
-					}
-				</Fab>
-			</Tooltip>
-			<Tooltip title={webcamTip} placement={smallScreen ? 'top' : 'right'}>
-				<Fab
-					aria-label={intl.formatMessage({
-						id             : 'device.startVideo',
-						defaultMessage : 'Start video'
-					})}
-					className={classnames(classes.icon, classes.fab)}
-					disabled={!me.canSendWebcam || me.webcamInProgress}
-					color={webcamState === 'on' ? 'default' : 'secondary'}
-					size={smallScreen ? 'large' : 'medium'}
-					onClick={() =>
-					{
-						webcamState === 'on' ?
-							roomClient.disableWebcam() :
-							roomClient.updateWebcam({ start: true });
-					}}
-				>
-					{ webcamState === 'on' ?
-						<VideoIcon />
-						:
-						<VideoOffIcon />
-					}
-				</Fab>
-			</Tooltip>
-			{ me.browser.platform !== 'mobile' &&
-				<Tooltip title={screenTip} placement={smallScreen ? 'top' : 'right'}>
-					<Fab
-						aria-label={intl.formatMessage({
-							id             : 'device.startScreenSharing',
-							defaultMessage : 'Start screen sharing'
-						})}
-						className={classnames(classes.icon, classes.fab)}
-						disabled={!me.canShareScreen || me.screenShareInProgress}
-						color={screenState === 'on' ? 'primary' : 'default'}
-						size={smallScreen ? 'large' : 'medium'}
-						onClick={() =>
-						{
-							if (screenState === 'off')
-								roomClient.updateScreenSharing({ start: true });
-							else if (screenState === 'on')
-								roomClient.disableScreenSharing();
-						}}
-					>
-						{ screenState === 'on' || screenState === 'unsupported' ?
-							<ScreenOffIcon/>
-							:null
-						}
-						{ screenState === 'off' ?
-							<ScreenIcon/>
-							:null
-						}
-					</Fab>
-				</Tooltip>
-			}
-			<Tooltip title={raisedHandTip} placement={smallScreen ? 'top' : 'right'}>
-				<Fab
-					title={intl.formatMessage({
-						id             : 'tooltip.raisedHand',
-						defaultMessage : 'Raise hand'
-					})}
+		<React.Fragment>
+			{(visible || window.boxWidth <= 210) &&
+				<div
 					className={
-						classnames(classes.icon, classes.fab, me.raisedHand ? classes.blue : null, classes.buttons)
+						classnames(
+							classes.root,
+							hiddenControls ?
+								(toolbarsVisible ? classes.show : classes.hide) :
+								classes.show,
+							toolAreaOpen &&
+							(me.browser.platform !== 'mobile' && !drawerOverlayed) ?
+								classes.move : null
+						)
 					}
-					color='default'
-					size={smallScreen ? 'large' : 'medium'}
-					onClick={() =>
-					{
-						roomClient.setRaisedHand(!me.raisedHand);
-					}}
 				>
-					<PanIcon />
-				</Fab>
-			</Tooltip>
-		</div>
+					<Tooltip title={micTip} placement={smallScreen ? 'top' : 'right'}>
+						<ButtonControl
+							ariaLabel={micTip}
+							disabled={!me.canSendMic || me.audioInProgress}
+							color={micState === 'on' ? 'default' : 'secondary'}
+							onClick={() =>
+							{
+								if (micState === 'off')
+									roomClient.updateMic({ start: true });
+								else if (micState === 'on')
+									roomClient.muteMic();
+								else
+									roomClient.unmuteMic();
+							}}
+							content={micState === 'on' ? <MicIcon/> : <MicOffIcon/>}
+							type={'fab'}
+						/>
+					</Tooltip>
+					<Tooltip title={webcamTip} placement={smallScreen ? 'top' : 'right'}>
+						<ButtonControl
+							ariaLabel={webcamTip}
+							disabled={!me.canSendWebcam || me.webcamInProgress}
+							color={webcamState === 'on' ? 'default' : 'secondary'}
+							onClick={() =>
+							{
+								webcamState === 'on' ?
+									roomClient.disableWebcam() :
+									roomClient.updateWebcam({ start: true });
+							}}
+							content={webcamState === 'on' ? <VideoIcon/> : <VideoOffIcon/>}
+							type={'fab'}
+						/>
+					</Tooltip>
+					{webcams.length > 1 &&
+					<Tooltip title={switchCameraTooltip}>
+						<ButtonControl
+							areaLabel={switchCameraTooltip}
+							color='default'
+							disabled={webcams.length <= 1 || webcamState !== 'on'}
+							onClick={() =>
+							{
+								if (webcams.length === 0) return;
+
+								roomClient.updateWebcam({
+									restart     : true,
+									newDeviceId : webcams[webcams[0].deviceId === settings.selectedWebcam ? 1 : 0].deviceId
+								});
+							}}
+							type={'fab'}
+							content={<FlipCameraIosIcon/>}
+						/>
+					</Tooltip>
+					}
+					{me.browser.platform !== 'mobile' &&
+					<Tooltip title={screenTip} placement={smallScreen ? 'top' : 'right'}>
+						<ButtonControl
+							ariaLabel={intl.formatMessage({
+								id             : 'device.startScreenSharing',
+								defaultMessage : 'Start screen sharing'
+							})}
+							disabled={!me.canShareScreen || me.screenShareInProgress}
+							color={screenState === 'on' ? 'primary' : 'default'}
+							size={smallScreen ? 'large' : 'medium'}
+							onClick={() =>
+							{
+								if (screenState === 'off')
+									roomClient.updateScreenSharing({ start: true });
+								else if (screenState === 'on')
+									roomClient.disableScreenSharing();
+							}}
+							content={
+								<React.Fragment>
+									{screenState === 'on' || screenState === 'unsupported' ? <ScreenOffIcon/> : null}
+									{screenState === 'off' ? <ScreenIcon/> : null}
+								</React.Fragment>
+							}
+							type={'fab'}
+						/>
+					</Tooltip>
+					}
+				</div>
+			}
+			<Footer
+				baseclasses={{
+					hiddenControls : hiddenControls ? (toolbarsVisible ? classes.show : classes.hide) : classes.show,
+					toolAreaOpen   : toolAreaOpen && (me.browser.platform !== 'mobile' && !drawerOverlayed) ? classes.move : null
+				}}
+			/>
+		</React.Fragment>
 	);
 };
 
@@ -345,11 +337,14 @@ ButtonControlBar.propTypes =
 	webcamProducer  : appPropTypes.Producer,
 	screenProducer  : appPropTypes.Producer,
 	classes         : PropTypes.object.isRequired,
-	theme           : PropTypes.object.isRequired
+	theme           : PropTypes.object.isRequired,
+	settings        : PropTypes.object.isRequired,
+	visible      			: PropTypes.bool.isRequired
 };
 
 const mapStateToProps = (state) =>
 	({
+		settings        : state.settings,
 		toolbarsVisible : state.room.toolbarsVisible,
 		hiddenControls  : state.settings.hiddenControls,
 		drawerOverlayed : state.settings.drawerOverlayed,

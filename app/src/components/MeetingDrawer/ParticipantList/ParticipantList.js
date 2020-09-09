@@ -28,8 +28,8 @@ const styles = (theme) =>
 		{
 			listStyleType   : 'none',
 			padding         : theme.spacing(1),
-			boxShadow       : '0 2px 5px 2px rgba(0, 0, 0, 0.2)',
-			backgroundColor : 'rgba(255, 255, 255, 1)'
+			backgroundColor : 'rgb(255,255,255)',
+			border         	: '1.5px solid rgba(0, 0, 0, 0.1)'
 		},
 		listheader :
 		{

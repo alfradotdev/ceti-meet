@@ -103,21 +103,6 @@ const About = ({
 					/>
 					:{` ${process.env.REACT_APP_VERSION}`}
 				</DialogContentText>
-				{/* <Divider variant='middle' light className={classes.divider}/>
-				{
-					window.config.supportUrl
-					&&
-					<DialogContentText align='center' paragraph>
-						<span>Visit for more info: </span>
-						<Link href={window.config.supportUrl} target='_blank' rel='noreferrer' color='secondary'>
-							{ window.config.supportUrl }
-						</Link>
-					</DialogContentText>
-				}
-				<Link href={window.config.privacyUrl ? window.config.privacyUrl : 'privacy/privacy.html'} target='_blank' rel='noreferrer' color='secondary' className={classes.link}>
-					Data protection and Privacy Policy
-				</Link>*/}
-
 			</DialogContent>
 			<DialogActions>
 				{ window.config.logo && <img alt='Logo' className={classes.logo} src={window.config.logo} /> }

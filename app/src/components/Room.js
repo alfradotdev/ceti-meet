@@ -26,9 +26,8 @@ import ExtraVideo from './Controls/ExtraVideo';
 import ButtonControlBar from './Controls/ButtonControlBar';
 import Help from './Controls/Help';
 import About from './Controls/About';
-import Footer from './General/Footer';
-import Ceti from './General/Ceti';
 import CookieInfo from './General/CookieInfo';
+import FullScreenViewProducer from './VideoContainers/FullScreenViewProducer';
 
 const TIMEOUT = window.config.hideTimeout || 5000;
 
@@ -38,9 +37,7 @@ const styles = (theme) =>
 		{
 			display              : 'flex',
 			width                : '100%',
-			height               : 'calc(100% - 28px)',
-			backgroundColor      : 'var(--background-color)',
-			backgroundImage      : `url(${window.config ? window.config.background : null})`,
+			height               : '100%',
 			backgroundAttachment : 'fixed',
 			backgroundPosition   : 'center',
 			backgroundSize       : 'cover',
@@ -186,11 +183,18 @@ class Room extends React.PureComponent
 
 		const container = window !== undefined ? window.document.body : undefined;
 
+		window['permanentHideTopBar'] = room.permanentHideTopBar;
+
 		return (
-			<div className={classes.root}>
+			<div
+				style={{ backgroundImage: window.meetingTheme(window.getTheme()).backgroundColor }}
+				className={classes.root}
+			>
 				<CookieInfo/>
 
 				<FullScreenView advancedMode={advancedMode} />
+
+				<FullScreenViewProducer advancedMode={advancedMode} />
 
 				<VideoWindow advancedMode={advancedMode} />
 
@@ -207,6 +211,7 @@ class Room extends React.PureComponent
 					fullscreen={this.state.fullscreen}
 					onFullscreen={this.handleToggleFullscreen}
 				/>
+
 
 				{ (browser.platform === 'mobile' || drawerOverlayed) ?
 					<nav>
@@ -253,11 +258,9 @@ class Room extends React.PureComponent
 
 				<View advancedMode={advancedMode} />
 
-				<Footer/>
-
-				{ buttonControlBar &&
-					<ButtonControlBar />
-				}
+				<ButtonControlBar
+					visible={buttonControlBar}
+				/>
 
 				{ room.lockDialogOpen &&
 					<LockDialog />
@@ -280,7 +283,6 @@ class Room extends React.PureComponent
 				{ room.aboutOpen &&
 					<About />
 				}
-				<Ceti/>
 			</div>
 		);
 	}

@@ -24,7 +24,7 @@ import { ReactLazyPreload } from './components/ReactLazyPreload';
 import { detectDevice } from 'mediasoup-client';
 
 // import messagesEnglish from './translations/en';
-import messagesNorwegian from './translations/nb';
+/* import messagesNorwegian from './translations/nb';
 import messagesGerman from './translations/de';
 import messagesHungarian from './translations/hu';
 import messagesPolish from './translations/pl';
@@ -34,14 +34,15 @@ import messagesGreek from './translations/el';
 import messagesRomanian from './translations/ro';
 import messagesPortuguese from './translations/pt';
 import messagesChineseSimplified from './translations/cn';
-import messagesChineseTraditional from './translations/tw';
+import messagesChineseTraditional from './translations/tw';*/
 import messagesSpanish from './translations/es';
-import messagesCroatian from './translations/hr';
+
+/* import messagesCroatian from './translations/hr';
 import messagesCzech from './translations/cs';
 import messagesItalian from './translations/it';
 import messagesUkrainian from './translations/uk';
 import messagesTurkish from './translations/tr';
-import messagesLatvian from './translations/lv';
+import messagesLatvian from './translations/lv';*/
 
 import './index.css';
 
@@ -52,24 +53,7 @@ const cache = createIntlCache();
 const messages =
 {
 	// 'en' : messagesEnglish,
-	'nb'      : messagesNorwegian,
-	'de'      : messagesGerman,
-	'hu'      : messagesHungarian,
-	'pl'      : messagesPolish,
-	'dk'      : messagesDanish,
-	'fr'      : messagesFrench,
-	'el'      : messagesGreek,
-	'ro'      : messagesRomanian,
-	'pt'      : messagesPortuguese,
-	'zh-hans' : messagesChineseSimplified,
-	'zh-hant' : messagesChineseTraditional,
-	'es'      : messagesSpanish,
-	'hr'      : messagesCroatian,
-	'cs'      : messagesCzech,
-	'it'      : messagesItalian,
-	'uk'      : messagesUkrainian,
-	'tr'      : messagesTurkish,
-	'lv'      : messagesLatvian
+	'es' : messagesSpanish
 };
 
 const supportedBrowsers={

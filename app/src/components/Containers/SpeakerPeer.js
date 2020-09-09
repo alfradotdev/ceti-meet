@@ -5,14 +5,15 @@ import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import * as appPropTypes from '../appPropTypes';
 import { withStyles } from '@material-ui/core/styles';
-import { FormattedMessage } from 'react-intl';
 import VideoView from '../VideoContainers/VideoView';
-import Volume from './Volume';
+import TopLayer from '../VideoContainers/TopLayer';
+import SmallVideoView from '../VideoContainers/SmallVideoView';
 
-const styles = (theme) =>
+const styles = () =>
 	({
 		root :
 		{
+			position        			: 'relative',
 			flex               : '0 0 auto',
 			boxShadow          : 'var(--peer-shadow)',
 			border             : 'var(--peer-border)',
@@ -31,39 +32,7 @@ const styles = (theme) =>
 				order : 1
 			}
 		},
-		viewContainer :
-		{
-			position   : 'relative',
-			'&.webcam' :
-			{
-				order : 2
-			},
-			'&.screen' :
-			{
-				order : 1
-			}
-		},
-		videoInfo :
-		{
-			position        : 'absolute',
-			width           : '100%',
-			height          : '100%',
-			backgroundColor : 'rgba(0, 0, 0, 0.3)',
-			display         : 'flex',
-			justifyContent  : 'center',
-			alignItems      : 'center',
-			padding         : theme.spacing(1),
-			zIndex          : 21,
-			'& p'           :
-			{
-				padding       : '6px 12px',
-				borderRadius  : 6,
-				userSelect    : 'none',
-				pointerEvents : 'none',
-				fontSize      : 20,
-				color         : 'rgba(255, 255, 255, 0.55)'
-			}
-		}
+		viewContainer : window.style.viewContainer
 	});
 
 const SpeakerPeer = (props) =>
@@ -93,7 +62,46 @@ const SpeakerPeer = (props) =>
 
 	const spacingStyle =
 	{
-		'margin' : spacing
+		'margin' : spacing,
+		...style
+	};
+
+	const fnVideoView = (fnProvider, fnPeer, fnVideoVisible, showPeerInfo, isScreen=false) =>
+	{
+		return (
+			<VideoView
+				showQuality
+				advancedMode={advancedMode}
+				peer={fnPeer}
+				displayName={fnPeer.displayName}
+				showPeerInfo={showPeerInfo}
+				consumerSpatialLayers={fnProvider ? fnProvider.spatialLayers : null}
+				consumerTemporalLayers={fnProvider ? fnProvider.temporalLayers : null}
+				consumerCurrentSpatialLayer={
+					fnProvider ? fnProvider.currentSpatialLayer : null
+				}
+				consumerCurrentTemporalLayer={
+					fnProvider ? fnProvider.currentTemporalLayer : null
+				}
+				consumerPreferredSpatialLayer={
+					fnProvider ? fnProvider.preferredSpatialLayer : null
+				}
+				consumerPreferredTemporalLayer={
+					fnProvider ? fnProvider.preferredTemporalLayer : null
+				}
+				videoMultiLayer={fnProvider && fnProvider.type !== 'simple'}
+				videoTrack={fnProvider && fnProvider.track}
+				videoVisible={fnVideoVisible}
+				audioTrack={micConsumer && micConsumer.track}
+				audioCodec={micConsumer && micConsumer.codec}
+				videoCodec={fnProvider && fnProvider.codec}
+				audioScore={micConsumer ? micConsumer.score : null}
+				videoScore={fnProvider ? fnProvider.score : null}
+				isScreen={isScreen}
+				micConsumer={micConsumer}
+				boxSize={style.width}
+			/>
+		);
 	};
 
 	return (
@@ -107,87 +115,39 @@ const SpeakerPeer = (props) =>
 				}
 				style={spacingStyle}
 			>
-				<div className={classnames(classes.viewContainer)} style={style}>
-					<VideoView
-						advancedMode={advancedMode}
-						peer={peer}
-						displayName={peer.displayName}
-						showPeerInfo
-						consumerSpatialLayers={webcamConsumer ? webcamConsumer.spatialLayers : null}
-						consumerTemporalLayers={webcamConsumer ? webcamConsumer.temporalLayers : null}
-						consumerCurrentSpatialLayer={
-							webcamConsumer ? webcamConsumer.currentSpatialLayer : null
-						}
-						consumerCurrentTemporalLayer={
-							webcamConsumer ? webcamConsumer.currentTemporalLayer : null
-						}
-						consumerPreferredSpatialLayer={
-							webcamConsumer ? webcamConsumer.preferredSpatialLayer : null
-						}
-						consumerPreferredTemporalLayer={
-							webcamConsumer ? webcamConsumer.preferredTemporalLayer : null
-						}
-						videoMultiLayer={webcamConsumer && webcamConsumer.type !== 'simple'}
-						videoTrack={webcamConsumer && webcamConsumer.track}
-						videoVisible={videoVisible}
-						audioCodec={micConsumer && micConsumer.codec}
-						videoCodec={webcamConsumer && webcamConsumer.codec}
-						audioScore={micConsumer ? micConsumer.score : null}
-						videoScore={webcamConsumer ? webcamConsumer.score : null}
-					>
-						<Volume id={peer.id} />
-					</VideoView>
+				<div className={classnames(classes.viewContainer)}>
+					<TopLayer
+						screenConsumer={screenConsumer}
+						webcamConsumer={webcamConsumer}
+						micConsumer={micConsumer}
+						style={style}
+						peerData={{
+							isMe : false,
+							id   : peer.id,
+							name : peer.displayName
+						}}
+						autoHideControls={false}
+					/>
+					{screenConsumer ?
+						<React.Fragment>
+							{fnVideoView(screenConsumer, peer, screenVisible, false, true)}
+							<SmallVideoView
+								isMe={false}
+								VideoView
+								peer={peer}
+								videoTrack={webcamConsumer && webcamConsumer.track}
+								videoVisible={videoVisible}
+								videoCodec={webcamConsumer && webcamConsumer.codec}
+								mirrorVideo={false}
+							/>
+						</React.Fragment>
+						:
+						<React.Fragment>
+							{fnVideoView(webcamConsumer, peer, videoVisible, true, false)}
+						</React.Fragment>
+					}
 				</div>
 			</div>
-
-			{ screenConsumer &&
-				<div
-					className={classnames(classes.root, 'screen')}
-				>
-					{ !screenVisible &&
-						<div className={classes.videoInfo} style={style}>
-							<p>
-								<FormattedMessage
-									id='room.videoPaused'
-									defaultMessage='This video is paused'
-								/>
-							</p>
-						</div>
-					}
-
-					{ screenVisible &&
-						<div className={classnames(classes.viewContainer)} style={style}>
-							<VideoView
-								advancedMode={advancedMode}
-								videoContain
-								consumerSpatialLayers={
-									screenConsumer ? screenConsumer.spatialLayers : null
-								}
-								consumerTemporalLayers={
-									screenConsumer ? screenConsumer.temporalLayers : null
-								}
-								consumerCurrentSpatialLayer={
-									screenConsumer ? screenConsumer.currentSpatialLayer : null
-								}
-								consumerCurrentTemporalLayer={
-									screenConsumer ? screenConsumer.currentTemporalLayer : null
-								}
-								consumerPreferredSpatialLayer={
-									screenConsumer ? screenConsumer.preferredSpatialLayer : null
-								}
-								consumerPreferredTemporalLayer={
-									screenConsumer ? screenConsumer.preferredTemporalLayer : null
-								}
-								videoMultiLayer={screenConsumer && screenConsumer.type !== 'simple'}
-								videoTrack={screenConsumer && screenConsumer.track}
-								videoVisible={screenVisible}
-								videoCodec={screenConsumer && screenConsumer.codec}
-								videoScore={screenConsumer ? screenConsumer.score : null}
-							/>
-						</div>
-					}
-				</div>
-			}
 		</React.Fragment>
 	);
 };

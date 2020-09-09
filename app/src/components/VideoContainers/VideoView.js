@@ -10,6 +10,9 @@ import SignalCellular0BarIcon from '@material-ui/icons/SignalCellular0Bar';
 import SignalCellular1BarIcon from '@material-ui/icons/SignalCellular1Bar';
 import SignalCellular2BarIcon from '@material-ui/icons/SignalCellular2Bar';
 import SignalCellular3BarIcon from '@material-ui/icons/SignalCellular3Bar';
+import ShareScreenTitle from './ShareScreenTitle';
+import PanIcon from '@material-ui/icons/PanTool';
+import VolumeOffIcon from '@material-ui/icons/VolumeOff';
 
 const logger = new Logger('VideoView');
 
@@ -17,7 +20,7 @@ const styles = (theme) =>
 	({
 		root :
 		{
-			position      : 'relative',
+			position      : 'absolute',
 			flex          : '100 100 auto',
 			height        : '100%',
 			width         : '100%',
@@ -28,7 +31,8 @@ const styles = (theme) =>
 
 		video :
 		{
-			borderRadius    			: '5px',
+			position           : 'absolute',
+			borderRadius    			: 2,
 			flex               : '100 100 auto',
 			height             : '100%',
 			width              : '100%',
@@ -62,14 +66,15 @@ const styles = (theme) =>
 		},
 		info :
 		{
-			width          : '100%',
-			height         : '100%',
-			padding        : theme.spacing(1),
-			position       : 'absolute',
-			zIndex         : 10,
-			display        : 'flex',
-			flexDirection  : 'column',
-			justifyContent : 'space-between'
+			width           : '100%',
+			height          : '100%',
+			padding         : theme.spacing(1),
+			position        : 'absolute',
+			zIndex          : 10,
+			display         : 'flex',
+			flexDirection   : 'column',
+			justifyContent  : 'space-between',
+			backgroundColor : 'rgba(0, 0, 0, 0)'
 		},
 		media :
 		{
@@ -79,22 +84,27 @@ const styles = (theme) =>
 		},
 		box :
 		{
-			padding      : theme.spacing(0.5),
-			borderRadius : 2,
-			userSelect   : 'none',
-			margin       : 0,
-			color        : 'rgba(255, 255, 255, 0.7)',
-			fontSize     : '0.8em',
-
-			'&.left' :
+			display       : 'flex',
+			alignItems    : 'flex-end',
+			flexDirection : 'row',
+			borderRadius  : 2,
+			userSelect    : 'none',
+			margin        : 0,
+			color         : 'rgba(255, 255, 255, 0.7)',
+			'&.left'      :
 				{
-					backgroundColor : 'rgba(0, 0, 0, 0.25)',
+					backgroundColor : 'rgba(0, 0, 0, 0)',
 					display         : 'grid',
-					gap             : '1px 5px',
+
+					/* gap             : '1px 5px',*/
+					fontSize : '0.8em',
+					position	: 'absolute',
+					bottom  	: 0,
+					right   	: 0,
 
 					// eslint-disable-next-line
 					gridTemplateAreas : '\
-				"AcodL		Acod	Acod	Acod	Acod" \
+					"AcodL		Acod	Acod	Acod	Acod" \
 					"VcodL		Vcod	Vcod	Vcod	Vcod" \
 					"ResL		Res		Res		Res		Res" \
 					"RecvL		RecvBps RecvBps RecvSum RecvSum" \
@@ -143,7 +153,7 @@ const styles = (theme) =>
 		},
 		displayNameEdit :
 		{
-			fontSize        : 14,
+			fontSize        : 15,
 			fontWeight      : 400,
 			color           : 'rgba(255, 255, 255, 0.85)',
 			border          : 'none',
@@ -161,7 +171,8 @@ const styles = (theme) =>
 			{
 				backgroundColor : 'rgb(174, 255, 0, 0.25)'
 			}
-		}
+		},
+		status : window.style.controlsCSS({ theme: theme, align: 'flex-start', direction: 'column', justify: 'center' })
 	});
 
 class VideoView extends React.PureComponent
@@ -192,6 +203,7 @@ class VideoView extends React.PureComponent
 	{
 		const {
 			isMe,
+			peer,
 			isScreen,
 			isExtraVideo,
 			showQuality,
@@ -213,7 +225,9 @@ class VideoView extends React.PureComponent
 			children,
 			classes,
 			netInfo,
-			mirrorVideo
+			mirrorVideo,
+			micConsumer,
+			boxSize
 		} = this.props;
 
 		const {
@@ -222,6 +236,10 @@ class VideoView extends React.PureComponent
 		} = this.state;
 
 		let quality = null;
+
+		const titleVisible = isScreen;
+
+		const ScreenShareTitleName = typeof displayName == 'undefined' && isMe ? 'You' : displayName;
 
 		if (showQuality)
 		{
@@ -282,6 +300,16 @@ class VideoView extends React.PureComponent
 			}
 		}
 
+		const micEnabled = (
+			Boolean(micConsumer) &&
+			!micConsumer.locallyPaused &&
+			!micConsumer.remotelyPaused
+		);
+
+		const micLocalePaused = (
+			Boolean(micConsumer) && micConsumer.locallyPaused && !micConsumer.remotelyPaused
+		);
+
 		return (
 			<div className={classes.root}>
 				<div className={classes.info}>
@@ -315,34 +343,34 @@ class VideoView extends React.PureComponent
 							}
 
 							{ isMe && !isScreen && !isExtraVideo &&
-									(netInfo.recv && netInfo.send && netInfo.send.iceSelectedTuple) &&
-									<React.Fragment>
-										<span className={'RecvL'}>Recv: </span>
-										<span className={'RecvBps'}>
-											{(netInfo.recv.sendBitrate/1024/1024).toFixed(2)}Mb/s
-										</span>
-										<span className={'RecvSum'}>
-											{(netInfo.recv.bytesSent/1024/1024).toFixed(2)}MB
-										</span>
+								(netInfo && netInfo.recv && netInfo.send && netInfo.send.iceSelectedTuple) &&
+								<React.Fragment>
+									<span className={'RecvL'}>Recv: </span>
+									<span className={'RecvBps'}>
+										{(netInfo.recv.sendBitrate/1024/1024).toFixed(2)}Mb/s
+									</span>
+									<span className={'RecvSum'}>
+										{(netInfo.recv.bytesSent/1024/1024).toFixed(2)}MB
+									</span>
 
-										<span className={'SendL'}>Send: </span>
-										<span className={'SendBps'}>
-											{(netInfo.send.recvBitrate/1024/1024).toFixed(2)}Mb/s
-										</span>
-										<span className={'SendSum'}>
-											{(netInfo.send.bytesReceived/1024/1024).toFixed(2)}MB
-										</span>
+									<span className={'SendL'}>Send: </span>
+									<span className={'SendBps'}>
+										{(netInfo.send.recvBitrate/1024/1024).toFixed(2)}Mb/s
+									</span>
+									<span className={'SendSum'}>
+										{(netInfo.send.bytesReceived/1024/1024).toFixed(2)}MB
+									</span>
 
-										<span className={'IPlocL'}>IPloc: </span>
-										<span className={'IPloc'}>
-											{netInfo.send.iceSelectedTuple.remoteIp}
-										</span>
+									<span className={'IPlocL'}>IPloc: </span>
+									<span className={'IPloc'}>
+										{netInfo.send.iceSelectedTuple.remoteIp}
+									</span>
 
-										<span className={'IPsrvL'}>IPsrv: </span>
-										<span className={'IPsrv'}>
-											{netInfo.send.iceSelectedTuple.localIp}
-										</span>
-									</React.Fragment>
+									<span className={'IPsrvL'}>IPsrv: </span>
+									<span className={'IPsrv'}>
+										{netInfo.send.iceSelectedTuple.localIp}
+									</span>
+								</React.Fragment>
 							}
 
 							{ videoMultiLayer &&
@@ -357,7 +385,7 @@ class VideoView extends React.PureComponent
 
 						</div>
 						{ showQuality &&
-							<div className={classnames(classes.box, 'right')}>
+							<div className={classnames(classes.box, 'left')}>
 								{
 									quality
 								}
@@ -365,37 +393,68 @@ class VideoView extends React.PureComponent
 						}
 					</div>
 
-					{ showPeerInfo &&
+					{showPeerInfo &&
 						<div className={classes.peer}>
 							<div className={classes.box}>
 								{ isMe ?
 									<React.Fragment>
-										<EditableInput
-											value={displayName}
-											propName='newDisplayName'
-											className={classes.displayNameEdit}
-											classLoading='loading'
-											classInvalid='invalid'
-											shouldBlockWhileLoading
-											editProps={{
-												maxLength   : 30,
-												autoCorrect : 'off',
-												spellCheck  : false
-											}}
-											onChange={
-												({ newDisplayName }) =>
-													onChangeDisplayName(newDisplayName)}
-										/>
+										{!window.style.isMinContainer(boxSize) &&
+											<EditableInput
+												value={displayName}
+												propName='newDisplayName'
+												className={classes.displayNameEdit}
+												classLoading='loading'
+												classInvalid='invalid'
+												shouldBlockWhileLoading
+												editProps={{
+													maxLength   : 30,
+													autoCorrect : 'off',
+													spellCheck  : false
+												}}
+												onChange={
+													({ newDisplayName }) =>
+														onChangeDisplayName(newDisplayName)}
+											/>
+										}
 									</React.Fragment>
 									:
-									<span className={classes.displayNameStatic}>
-										{displayName}
-									</span>
+									<React.Fragment>
+										{!window.style.isMinContainer(boxSize) &&
+											<span
+												className={classes.displayNameStatic}
+											>
+												{displayName}
+											</span>
+										}
+									</React.Fragment>
 								}
 							</div>
 						</div>
 					}
 				</div>
+
+				{(showPeerInfo & !isMe) &&
+					<div className={classnames(classes.status)}>
+						<PanIcon
+							style={{
+								display : peer.raisedHand ? 'block' : 'none',
+								padding : 2
+							}}
+							color={peer.raisedHand ? 'primary' : ''}
+						/>
+
+						{!micEnabled &&
+						<VolumeOffIcon
+							style={{
+								display : (!micEnabled ? 'block' : 'none'),
+								color   : micLocalePaused ? window.style.color('yellow') :
+									!micEnabled ? window.style.secondaryColor() : window.style.primaryColor(),
+								padding : 2
+							}}
+						/>
+						}
+					</div>
+				}
 
 				<video
 					ref='videoElement'
@@ -419,6 +478,14 @@ class VideoView extends React.PureComponent
 					muted={isMe}
 					controls={false}
 				/>
+
+				{!window.style.isMinContainer(boxSize) &&
+					<ShareScreenTitle
+						isMe={isMe}
+						display={titleVisible}
+						displayName={ScreenShareTitleName}
+					/>
+				}
 
 				{children}
 			</div>
@@ -567,7 +634,10 @@ VideoView.propTypes =
 	children                       : PropTypes.object,
 	classes                        : PropTypes.object.isRequired,
 	netInfo                     			: PropTypes.object,
-	mirrorVideo                  		: PropTypes.bool
+	mirrorVideo                  		: PropTypes.bool,
+	peer                           : PropTypes.object.isRequired,
+	micConsumer                   	: PropTypes.object.isRequired,
+	boxSize                        : PropTypes.number.isRequired
 };
 
 export default withStyles(styles)(VideoView);

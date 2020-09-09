@@ -9,7 +9,8 @@ import { useIntl } from 'react-intl';
 import IconButton from '@material-ui/core/IconButton';
 import Tooltip from '@material-ui/core/Tooltip';
 import PanIcon from '@material-ui/icons/PanTool';
-import EmptyAvatar from '../../../images/avatar-empty.jpeg';
+import Avatar from '@material-ui/core/Avatar';
+import { blueGrey, green } from '@material-ui/core/colors';
 
 const styles = (theme) =>
 	({
@@ -38,9 +39,17 @@ const styles = (theme) =>
 		{
 			padding : theme.spacing(1)
 		},
-		green :
+		avatarColor : {
+			color           : theme.palette.getContrastText(blueGrey[500]),
+			backgroundColor : blueGrey[500]
+		},
+		blue :
 		{
-			color : 'rgba(0, 153, 0, 1)'
+			color : window.style.primaryColor()
+		},
+		green : {
+			color           : theme.palette.getContrastText(green[500]),
+			backgroundColor : green[500]
 		}
 	});
 
@@ -55,11 +64,15 @@ const ListMe = (props) =>
 		classes
 	} = props;
 
-	const picture = me.picture || EmptyAvatar;
+	const picture = me.picture;
 
 	return (
 		<div className={classes.root}>
-			<img alt='My avatar' className={classes.avatar} src={picture} />
+			{me.picture ?
+				<img alt='Peer avatar' className={classes.avatar} src={picture}/>
+				:
+				<Avatar className={classes.avatarColor}>{window.avatar.initials(settings.displayName)}</Avatar>
+			}
 
 			<div className={classes.peerInfo}>
 				{settings.displayName}
@@ -77,10 +90,10 @@ const ListMe = (props) =>
 						defaultMessage : 'Raise hand'
 					})}
 					className={
-						classnames(me.raisedHand ? classes.green : null, classes.buttons)
+						classnames(me.raisedHand ? classes.blue : null, classes.buttons)
 					}
 					disabled={me.raisedHandInProgress}
-					color='primary'
+					color='default'
 					onClick={(e) =>
 					{
 						e.stopPropagation();

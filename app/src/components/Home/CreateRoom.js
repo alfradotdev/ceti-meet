@@ -12,6 +12,8 @@ import { Link } from 'react-router-dom';
 import randomString from 'random-string';
 import Grid from '@material-ui/core/Grid';
 import NuupTitle from '../General/NuupTitle';
+import * as settingsActions from '../../actions/settingsActions';
+import Meetings from './Meetings';
 
 const styles = (theme) =>
 	({
@@ -71,7 +73,7 @@ const DialogContent = withStyles((theme) => ({
 	}
 }))(MuiDialogContent);
 
-const CreateRoom = () =>
+const CreateRoom = ({ changeMeetDescription }) =>
 {
 	const intl = useIntl();
 
@@ -80,12 +82,18 @@ const CreateRoom = () =>
 
 	const name = '';
 
+	const fnSetRoomId = (fnRoomId, fnName, fnDescription) =>
+	{
+		changeMeetDescription(fnDescription);
+		setRoomId(fnRoomId, fnName);
+	};
+
 	return (
 		<div>
 			<NuupTitle/>
 			<DialogContent>
 				<Grid container>
-					<Grid container md={12} spacing={1} alignItems='flex-end' style={{ 'padding-top': '30px' }}>
+					<Grid container md={12} spacing={1} alignItems='flex-end'>
 						<DialogContentText gutterBottom>
 							<FormattedMessage
 								id='room.chooseRoom'
@@ -97,9 +105,15 @@ const CreateRoom = () =>
 							roomId={roomId}
 							onChange={(event) =>
 							{
+								event.stopPropagation();
 								const { value } = event.target;
 
-								setRoomId(value.toLowerCase(), name);
+								fnSetRoomId(value.toLowerCase(), name, 'Collaborative Meeting');
+							}}
+							onClick={(event) =>
+							{
+								event.stopPropagation();
+								fnSetRoomId(roomId, name, 'Collaborative Meeting');
 							}}
 							value={roomId}
 							label={intl.formatMessage({
@@ -114,6 +128,21 @@ const CreateRoom = () =>
 								/>
 							}
 						/>
+						<DialogContentText gutterBottom style={{ paddingTop: '0px' }}>
+							<small>
+								<FormattedMessage
+									id='room.changeCodeMessage'
+									defaultMessage='Change this code based on your preference'
+								/>
+							</small>
+						</DialogContentText>
+
+						<Meetings
+							onClick={(md, rid) =>
+							{
+								fnSetRoomId(rid, rid, md);
+							}}
+						/>
 					</Grid>
 				</Grid>
 			</DialogContent>
@@ -123,12 +152,13 @@ const CreateRoom = () =>
 
 CreateRoom.propTypes =
 {
-	roomClient   : PropTypes.any.isRequired,
-	room         : PropTypes.object.isRequired,
-	loginEnabled : PropTypes.bool.isRequired,
-	loggedIn     : PropTypes.bool.isRequired,
-	myPicture    : PropTypes.string,
-	classes      : PropTypes.object.isRequired
+	roomClient            : PropTypes.any.isRequired,
+	room                  : PropTypes.object.isRequired,
+	loginEnabled          : PropTypes.bool.isRequired,
+	loggedIn              : PropTypes.bool.isRequired,
+	myPicture             : PropTypes.string,
+	classes               : PropTypes.object.isRequired,
+	changeMeetDescription : PropTypes.func.isRequired
 };
 
 const mapStateToProps = (state) =>
@@ -142,9 +172,12 @@ const mapStateToProps = (state) =>
 };
 
 const mapDispatchToProps = (dispatch) =>
-{
-	return {};
-};
+	({
+		changeMeetDescription : (meetDescription) =>
+		{
+			dispatch(settingsActions.setMeetDescription(meetDescription));
+		}
+	});
 
 export default withRoomContext(connect(
 	mapStateToProps,

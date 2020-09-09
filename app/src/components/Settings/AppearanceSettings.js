@@ -2,7 +2,6 @@ import React from 'react';
 import { connect } from 'react-redux';
 import * as appPropTypes from '../appPropTypes';
 import { withStyles } from '@material-ui/core/styles';
-import * as roomActions from '../../actions/roomActions';
 import * as settingsActions from '../../actions/settingsActions';
 import classnames from 'classnames';
 import PropTypes from 'prop-types';
@@ -109,7 +108,6 @@ AppearanceSettings.propTypes =
 	onToggleButtonControlBar  : PropTypes.func.isRequired,
 	onToggleShowNotifications : PropTypes.func.isRequired,
 	onToggleDrawerOverlayed   : PropTypes.func.isRequired,
-	handleChangeMode          : PropTypes.func.isRequired,
 	classes                   : PropTypes.object.isRequired,
 	onToggleAdvancedMode      : PropTypes.func.isRequired
 };
@@ -127,7 +125,6 @@ const mapDispatchToProps = {
 	onToggleShowNotifications : settingsActions.toggleShowNotifications,
 	onToggleButtonControlBar  : settingsActions.toggleButtonControlBar,
 	onToggleDrawerOverlayed   : settingsActions.toggleDrawerOverlayed,
-	handleChangeMode          : roomActions.setDisplayMode,
 	onToggleAdvancedMode      : settingsActions.toggleAdvancedMode
 };
 

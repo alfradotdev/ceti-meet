@@ -7,6 +7,8 @@ import * as appPropTypes from '../appPropTypes';
 import * as roomActions from '../../actions/roomActions';
 import FullScreenExitIcon from '@material-ui/icons/FullscreenExit';
 import VideoView from './VideoView';
+import ShareScreenTitle from './ShareScreenTitle';
+import SmallVideoView from './SmallVideoView';
 
 const styles = (theme) =>
 	({
@@ -73,7 +75,8 @@ const styles = (theme) =>
 				fontSize      : 15,
 				color         : 'rgba(255, 255, 255, 0.55)'
 			}
-		}
+		},
+		titleShareScreen : window.style.titleShareScreen
 	});
 
 const FullScreenView = (props) =>
@@ -94,6 +97,20 @@ const FullScreenView = (props) =>
 		Boolean(consumer) &&
 		!consumer.locallyPaused &&
 		!consumer.remotelyPaused
+	);
+
+	const isScreen = (
+		Boolean(consumer) && consumer.source === 'screen'
+	);
+
+	const displayName = window[`${consumer.peerId}name`];
+
+	const webcamConsumer = window[`${consumer.peerId}web-cam-consumer`];
+
+	const webcamVisible = (
+		Boolean(webcamConsumer) &&
+		!webcamConsumer.locallyPaused &&
+		!webcamConsumer.remotelyPaused
 	);
 
 	return (
@@ -136,6 +153,18 @@ const FullScreenView = (props) =>
 				videoCodec={consumer && consumer.codec}
 				videoScore={consumer ? consumer.score : null}
 			/>
+			<ShareScreenTitle
+				display={isScreen}
+				displayName={displayName}
+			/>
+			{(isScreen && webcamVisible) &&
+				<SmallVideoView
+					VideoView
+					videoTrack={webcamConsumer && webcamConsumer.track}
+					videoVisible
+					videoCodec={webcamConsumer && webcamConsumer.codec}
+				/>
+			}
 		</div>
 	);
 };
@@ -150,8 +179,9 @@ FullScreenView.propTypes =
 	classes                  : PropTypes.object.isRequired
 };
 
-const mapStateToProps = (state) =>
+const mapStateToProps = (state, { id }) =>
 	({
+		peer            : state.peers[id],
 		consumer        : state.consumers[state.room.fullScreenConsumer],
 		toolbarsVisible : state.room.toolbarsVisible,
 		permanentTopBar : state.settings.permanentTopBar
@@ -174,6 +204,7 @@ export default connect(
 		areStatesEqual : (next, prev) =>
 		{
 			return (
+				prev.peers === next.peers &&
 				prev.consumers[prev.room.fullScreenConsumer] ===
 					next.consumers[next.room.fullScreenConsumer] &&
 				prev.room.toolbarsVisible === next.room.toolbarsVisible &&

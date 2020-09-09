@@ -13,8 +13,9 @@ import ParticipantList from './ParticipantList/ParticipantList';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ChevronRightIcon from '@material-ui/icons/ChevronRight';
 import IconButton from '@material-ui/core/IconButton';
-import { AttachFile, Comment, PeopleAlt } from '@material-ui/icons';
+import { Comment, PeopleAlt } from '@material-ui/icons';
 import { FormattedMessage } from 'react-intl';
+import FileCopyIcon from '@material-ui/icons/FileCopy';
 
 const tabs =
 [
@@ -30,7 +31,7 @@ const styles = (theme) =>
 			display         : 'flex',
 			flexDirection   : 'column',
 			width           : '100%',
-			height          : 'calc(100% - 28px)',
+			height          : '100%',
 			backgroundColor : theme.palette.background.paper
 		},
 		appBar :
@@ -97,7 +98,7 @@ const MeetingDrawer = (props) =>
 								defaultMessage='Files'
 							/>
 						}
-						icon={<AttachFile />}
+						icon={<FileCopyIcon />}
 					/>
 				</Tabs>
 			</AppBar>

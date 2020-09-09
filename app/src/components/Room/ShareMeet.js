@@ -68,7 +68,8 @@ const styles = (theme) =>
 const ShareMeet = ({
 	shareOpen,
 	handleCloseShare,
-	classes
+	classes,
+	meetDescription
 }) =>
 {
 	const intl = useIntl();
@@ -97,7 +98,16 @@ const ShareMeet = ({
 		defaultMessage	: 'Access data copied to clipboard'
 	});
 
-	const url = window.location.href;
+	let baseUrl = window.location.href;
+
+	const segmented = baseUrl.split('?meetdescription');
+
+	if (segmented.length > 0)
+	{
+		baseUrl = segmented[0];
+	}
+
+	const url = `${baseUrl}?meetdescription=${ meetDescription}`;
 
 	const [ anchorEl, setAnchorEl ] = React.useState(null);
 
@@ -130,7 +140,7 @@ const ShareMeet = ({
 				<DialogContentText>
 					{invitePeopleMessage}
 					<hr/>
-					{url}
+					{baseUrl}
 				</DialogContentText>
 			</DialogContent>
 			<DialogActions style={{ 'padding': '0px' }}>
@@ -178,12 +188,14 @@ ShareMeet.propTypes =
 	roomClient       : PropTypes.bool.isRequired,
 	shareOpen        : PropTypes.bool.isRequired,
 	handleCloseShare : PropTypes.func.isRequired,
-	classes          : PropTypes.object.isRequired
+	classes          : PropTypes.object.isRequired,
+	meetDescription  : PropTypes.string.isRequired
 };
 
 const mapStateToProps = (state) =>
 	({
-		shareOpen : state.room.shareOpen
+		shareOpen       : state.room.shareOpen,
+		meetDescription	: state.settings.meetDescription
 	});
 
 const mapDispatchToProps = {
@@ -198,6 +210,7 @@ export default connect(
 		areStatesEqual : (next, prev) =>
 		{
 			return (
+				prev.settings.meetDescription === next.settings.meetDescription &&
 				prev.room.shareOpen === next.room.shareOpen
 			);
 		}

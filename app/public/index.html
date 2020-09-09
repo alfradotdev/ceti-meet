@@ -15,10 +15,58 @@
 		<title>CETI Meet</title>
 
 		<script src='%PUBLIC_URL%/config/config.js' type='text/javascript'></script>
+		<script src='%PUBLIC_URL%/components/MeetingsManage.js' type='text/javascript'></script>
+		<script src='%PUBLIC_URL%/components/Avatar.js' type='text/javascript'></script>
+		<script src='%PUBLIC_URL%/components/Styles.js' type='text/javascript'></script>
 
 		<!-- Show an error page to IE browsers -->
 		<script type='text/javascript'>
 			var fallback = '<style type="text/css">body{margin:40px auto;max-width:650px;line-height:1.6;font-size:18px;color:#444;padding:0 10px}h1,h2,h3{line-height:1.2}</style><header><h1>Your browser is not supported</h1><aside>You need to change to a different browser.</aside></header><h3>Supported browsers</h3><ul><li>Google Chrome/Chromium 55 +</li><li>Microsoft Edge 18 +</li><li>Mozilla Firefox 60 +</li><li>Apple Safari 12 +</li><li>Opera 62 +</li><li>Samsung Internet 11.1.1.52 +</li></ul>';
+
+			window.getInitials = function getInitials(name) {
+				const initials = name.match(/\b\w/g) || [];
+
+				const i = ((initials.shift() || '') + (initials.pop() || '')).toUpperCase();
+
+				return i.length === 1 ? name.substring(0, 1).toUpperCase() : i;
+			}
+
+			window.idBasedOnName = function idBasedOnName(name){
+				if(typeof name != "undefined" && name != null && name !== 'null'){
+					return name.replace(/\s/g, '_') + window.create_short_UUID();
+				}
+			}
+
+			window.setTheme = function setTheme(){
+				if (typeof(Storage) !== 'undefined') {
+					localStorage.setItem('theme', window.getTheme() === 'dark' ? 'default' : 'dark');
+				}
+			}
+
+			window.getTheme = function getTheme(){
+				//window.setTheme();
+				let theme = typeof(Storage) !== 'undefined' ? localStorage.getItem('theme') : 'dark';
+				return typeof theme != "undefined" && theme != null && theme !== 'null' ? theme : 'dark';
+			}
+
+			window.meetingTheme = function (theme) {
+				return {
+					dark: {
+						topBarrColor: 'var(--background-color-topbar-dark)',
+						backgroundColor: 'var(--background-color-dark)',
+						backgroundContentColor: 'var(--background-content-color-dark)',
+					},
+					default: {
+						topBarrColor: null,
+						backgroundColor: 'var(--background-color-default)',
+						backgroundContentColor: '#ffffff',
+					}
+				}[['dark', 'default'].includes(theme) ? theme : 'dark']
+			}
+
+			window.MeetingManage = new MeetingsManage();
+			window.avatar = new Avatar();
+			window.style = new Styles();
 
 			var fallbackCall = function() {
 				document.body.innerHTML = fallback;
@@ -51,26 +99,26 @@
 		<noscript>You need to enable JavaScript to run this app.</noscript>
 		<div id='ceti-meet'></div>
 		<script>
-			window.erxesSettings = {
+			window.cetiSettings = {
 				messenger: {
-					brand_id: "SSbwpM",
+					brand_id: "G4eYhy",
 					css: `
-						.erxes-messenger {
-							left: 8px;
-							transform-origin: 0% 100%;
+						.ceti-messenger {
+							/*left: 8px;
+							transform-origin: 0% 100%;*/
 							height: calc(100% - 65px) !important;
     						top: 0 !important;
 						}
 
-						.erxes-launcher {
-							left: 8px;
+						.ceti-launcher {
+							left: 8px !important;
 							right: auto;
 							display: none;
 							width: 0 !important;
 							height: 0 !important;
 						}
 
-						.erxes-launcher.close {
+						.ceti-launcher.close {
 							display: block !important;
 							width: 50px !important;
 							height: 50px !important;
@@ -86,7 +134,6 @@
 				var entry = document.getElementsByTagName('script')[0];
 				entry.parentNode.insertBefore(script, entry);
 			})();
-
 		</script>
 		<!-- Global site tag (gtag.js) - Google Analytics -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-169627272-2"></script>

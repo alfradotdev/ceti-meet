@@ -79,7 +79,6 @@ export default function Input(options)
 				onChange={options.onChange}
 				onBlur={options.onBlur}
 				onKeyDown={handleKeyDown}
-				variant='outlined'
 				margin='normal'
 				placeholder={roomName}
 				inputProps={{ 'aria-label': roomName }}

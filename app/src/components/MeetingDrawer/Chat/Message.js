@@ -7,6 +7,8 @@ import marked from 'marked';
 import Paper from '@material-ui/core/Paper';
 import Typography from '@material-ui/core/Typography';
 import { useIntl } from 'react-intl';
+import Avatar from '@material-ui/core/Avatar';
+import { blueGrey, deepOrange } from '@material-ui/core/colors';
 
 const linkRenderer = new marked.Renderer();
 
@@ -51,6 +53,19 @@ const styles = (theme) =>
 			borderRadius : '50%',
 			height       : '2rem',
 			alignSelf    : 'center'
+		},
+		green :
+			{
+				color      : 'rgba(0, 153, 0, 1)',
+				marginLeft : theme.spacing(2)
+			},
+		orange : {
+			color           : theme.palette.getContrastText(deepOrange[500]),
+			backgroundColor : deepOrange[500]
+		},
+		blue : {
+			color           : theme.palette.getContrastText(blueGrey[500]),
+			backgroundColor : blueGrey[500]
 		}
 	});
 
@@ -67,6 +82,11 @@ const Message = (props) =>
 		classes
 	} = props;
 
+	const meName = intl.formatMessage({
+		id             : 'room.me',
+		defaultMessage : 'Me'
+	});
+
 	return (
 		<Paper
 			className={classnames(
@@ -74,7 +94,11 @@ const Message = (props) =>
 				self ? classes.selfMessage : classes.remoteMessage
 			)}
 		>
-			<img alt='Avatar' className={classes.avatar} src={picture} />
+			{(typeof picture !== 'undefined' && picture != null) ?
+				<img alt='Peer avatar' className={classes.avatar} src={picture}/>
+				:
+				<Avatar className={self ? classes.blue : classes.orange}>{self ? meName : window.avatar.initials(name)}</Avatar>
+			}
 			<div className={classes.content}>
 				<Typography
 					className={classes.text}

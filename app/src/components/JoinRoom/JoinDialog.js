@@ -83,15 +83,26 @@ const JoinDialog = ({
 	roomClient,
 	room,
 	displayName,
+	meetDescription,
 	classes,
 	roomId,
 	displayNameInProgress,
 	changeDisplayName,
+	changeMeetDescription,
 	setShareOpen
 }) =>
 {
 	const intl = useIntl();
 	const [ valueSelect, setValue ] = React.useState(-1);
+
+	const joinMeet = () =>
+	{
+		window.currentMeet = roomId;
+		window.MeetingManage.updateMeet({
+			name : roomId, description : meetDescription, joined : new Date()
+		});
+		roomClient.join({ roomId, joinVideo: false });
+	};
 
 	const handleKeyDown = (e) =>
 	{
@@ -105,7 +116,8 @@ const JoinDialog = ({
 				{
 					e.preventDefault ? e.preventDefault() : (e.returnValue = false);
 
-					roomClient.join({ roomId, joinVideo: false });
+					joinMeet();
+
 					setValue(2);
 
 				}
@@ -124,6 +136,18 @@ const JoinDialog = ({
 				break;
 		}
 	};
+
+	const urlMeetDescription = gup('meetdescription');
+
+	if (typeof urlMeetDescription != 'undefined' && urlMeetDescription != null)
+	{
+		changeMeetDescription(urlMeetDescription);
+	}
+
+	function gup(param)
+	{
+		return new URLSearchParams(window.location.search).get(param);
+	}
 
 	return (
 		<Grid container direction='row' spacing={4} justify='flex-start' alignItems='flex-start'>
@@ -164,6 +188,32 @@ const JoinDialog = ({
 									if (room.inLobby)
 										roomClient.changeDisplayName(displayName);
 								}}
+								autoFocus
+								fullWidth
+							/>
+						</Grid>
+
+						<Grid container md={12} spacing={1} alignItems='flex-end'>
+							<TextField
+								id='meetdescription'
+								label={intl.formatMessage({
+									id             : 'label.meetDescription',
+									defaultMessage : 'Meet Description'
+								})}
+								value={meetDescription}
+								variant='outlined'
+								margin='normal'
+								onChange={(event) =>
+								{
+									const { value } = event.target;
+
+									changeMeetDescription(value);
+								}}
+								onBlur={() =>
+								{
+									if (meetDescription === '')
+										changeMeetDescription('Collaborative Meeting');
+								}}
 								fullWidth
 							/>
 						</Grid>
@@ -182,7 +232,8 @@ const JoinDialog = ({
 								}
 								onClick={() =>
 								{
-									roomClient.join({ roomId, joinVideo: false });
+									// saveMeet();
+									joinMeet();
 									setValue(2);
 								}}
 							/>
@@ -303,11 +354,13 @@ JoinDialog.propTypes =
 	room                  : PropTypes.object.isRequired,
 	roomId                : PropTypes.string.isRequired,
 	displayName           : PropTypes.string.isRequired,
+	meetDescription    	  : PropTypes.string.isRequired,
 	displayNameInProgress : PropTypes.bool.isRequired,
 	loginEnabled          : PropTypes.bool.isRequired,
 	loggedIn              : PropTypes.bool.isRequired,
 	myPicture             : PropTypes.string,
 	changeDisplayName     : PropTypes.func.isRequired,
+	changeMeetDescription : PropTypes.func.isRequired,
 	classes               : PropTypes.object.isRequired,
 	setShareOpen          : PropTypes.any.isRequired
 };
@@ -317,6 +370,7 @@ const mapStateToProps = (state) =>
 	return {
 		room                  : state.room,
 		displayName           : state.settings.displayName,
+		meetDescription     		: state.settings.meetDescription,
 		displayNameInProgress : state.me.displayNameInProgress,
 		loginEnabled          : state.me.loginEnabled,
 		loggedIn              : state.me.loggedIn,
@@ -333,6 +387,10 @@ const mapDispatchToProps = (dispatch) =>
 		changeDisplayName : (displayName) =>
 		{
 			dispatch(settingsActions.setDisplayName(displayName));
+		},
+		changeMeetDescription : (meetDescription) =>
+		{
+			dispatch(settingsActions.setMeetDescription(meetDescription));
 		}
 	});
 
@@ -348,6 +406,7 @@ export default withRoomContext(connect(
 				prev.room.signInRequired === next.room.signInRequired &&
 				prev.room.overRoomLimit === next.room.overRoomLimit &&
 				prev.settings.displayName === next.settings.displayName &&
+				prev.settings.meetDescription === next.settings.meetDescription &&
 				prev.me.displayNameInProgress === next.me.displayNameInProgress &&
 				prev.me.loginEnabled === next.me.loginEnabled &&
 				prev.me.loggedIn === next.me.loggedIn &&

@@ -12,7 +12,6 @@ import ListItemText from '@material-ui/core/ListItemText';
 import IconButton from '@material-ui/core/IconButton';
 import ListItemAvatar from '@material-ui/core/ListItemAvatar';
 import Avatar from '@material-ui/core/Avatar';
-import EmptyAvatar from '../../../images/avatar-empty.jpeg';
 import PromoteIcon from '@material-ui/icons/OpenInBrowser';
 import Tooltip from '@material-ui/core/Tooltip';
 
@@ -36,7 +35,7 @@ const ListLobbyPeer = (props) =>
 
 	const intl = useIntl();
 
-	const picture = peer.picture || EmptyAvatar;
+	const picture = peer.picture;
 
 	return (
 		<ListItem
@@ -46,7 +45,11 @@ const ListLobbyPeer = (props) =>
 			alignItems='flex-start'
 		>
 			<ListItemAvatar>
-				<Avatar alt='Peer avatar' src={picture} />
+				{picture ?
+					<img alt='Peer avatar' className={classes.avatar} src={picture}/>
+					:
+					<Avatar className={classes.blue}>{window.avatar.initials(peer.displayName)}</Avatar>
+				}
 			</ListItemAvatar>
 			<ListItemText
 				primary={peer.displayName}

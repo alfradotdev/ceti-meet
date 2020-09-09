@@ -5,7 +5,6 @@ import * as appPropTypes from '../../appPropTypes';
 import { withStyles } from '@material-ui/core/styles';
 import { injectIntl } from 'react-intl';
 import File from './File';
-import EmptyAvatar from '../../../images/avatar-empty.jpeg';
 
 const styles = (theme) =>
 	({
@@ -55,13 +54,15 @@ class FileList extends React.PureComponent
 			<div className={classes.root} ref={(node) => { this.node = node; }}>
 				{ Object.entries(files).map(([ magnetUri, file ]) =>
 				{
-					let displayName;
-
-					let filePicture;
+					let displayName, filePicture, avatarName;
 
 					if (me.id === file.peerId)
 					{
 						displayName = intl.formatMessage({
+							id             : 'room.you',
+							defaultMessage : 'You'
+						});
+						avatarName = intl.formatMessage({
 							id             : 'room.me',
 							defaultMessage : 'Me'
 						});
@@ -82,10 +83,12 @@ class FileList extends React.PureComponent
 
 					return (
 						<File
+							self={me.id === file.peerId}
 							key={magnetUri}
 							magnetUri={magnetUri}
 							displayName={displayName}
-							picture={filePicture || EmptyAvatar}
+							avatarName={avatarName}
+							picture={filePicture || null}
 						/>
 					);
 				})}

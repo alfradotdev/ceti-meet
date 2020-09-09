@@ -6,7 +6,7 @@ import PropTypes from 'prop-types';
 import * as appPropTypes from '../../appPropTypes';
 import { withRoomContext } from '../../../RoomContext';
 import { useIntl } from 'react-intl';
-import { green } from '@material-ui/core/colors';
+import { green, deepOrange } from '@material-ui/core/colors';
 import IconButton from '@material-ui/core/IconButton';
 import Tooltip from '@material-ui/core/Tooltip';
 import VideocamIcon from '@material-ui/icons/Videocam';
@@ -18,9 +18,9 @@ import VolumeOffIcon from '@material-ui/icons/VolumeOff';
 import ScreenIcon from '@material-ui/icons/ScreenShare';
 import ScreenOffIcon from '@material-ui/icons/StopScreenShare';
 import ExitIcon from '@material-ui/icons/ExitToApp';
-import EmptyAvatar from '../../../images/avatar-empty.jpeg';
 import PanIcon from '@material-ui/icons/PanTool';
 import RecordVoiceOverIcon from '@material-ui/icons/RecordVoiceOver';
+import Avatar from '@material-ui/core/Avatar';
 
 const styles = (theme) =>
 	({
@@ -29,7 +29,8 @@ const styles = (theme) =>
 			width    : '100%',
 			overflow : 'hidden',
 			cursor   : 'auto',
-			display  : 'flex'
+			display  : 'flex',
+			padding  : '6px'
 		},
 		avatar :
 		{
@@ -58,6 +59,10 @@ const styles = (theme) =>
 		{
 			color      : 'rgba(0, 153, 0, 1)',
 			marginLeft : theme.spacing(2)
+		},
+		orange : {
+			color           : theme.palette.getContrastText(deepOrange[500]),
+			backgroundColor : deepOrange[500]
 		}
 	});
 
@@ -89,17 +94,25 @@ const ListPeer = (props) =>
 		!micConsumer.remotelyPaused
 	);
 
+	const micLocalePaused = (
+		Boolean(micConsumer) && micConsumer.locallyPaused && !micConsumer.remotelyPaused
+	);
+
 	const screenVisible = (
 		Boolean(screenConsumer) &&
 		!screenConsumer.locallyPaused &&
 		!screenConsumer.remotelyPaused
 	);
 
-	const picture = peer.picture || EmptyAvatar;
+	const picture = peer.picture;
 
 	return (
 		<div className={classes.root}>
-			<img alt='Peer avatar' className={classes.avatar} src={picture} />
+			{peer.picture ?
+				<img alt='Peer avatar' className={classes.avatar} src={picture}/>
+				:
+				<Avatar className={classes.orange}>{window.avatar.initials(peer.displayName)}</Avatar>
+			}
 
 			<div className={classes.peerInfo}>
 				{peer.displayName}
@@ -107,7 +120,6 @@ const ListPeer = (props) =>
 			{ peer.raisedHand &&
 				<IconButton
 					className={classes.buttons}
-					style={{ color: green[500] }}
 					disabled={!isModerator || peer.raisedHandInProgress}
 					onClick={(e) =>
 					{
@@ -116,7 +128,9 @@ const ListPeer = (props) =>
 						roomClient.lowerPeerHand(peer.id);
 					}}
 				>
-					<PanIcon />
+					<PanIcon
+						color={'primary'}
+					/>
 				</IconButton>
 			}
 			{ spotlight &&
@@ -206,7 +220,10 @@ const ListPeer = (props) =>
 						id             : 'tooltip.muteParticipant',
 						defaultMessage : 'Mute participant'
 					})}
-					color={micEnabled ? 'primary' : 'secondary'}
+					style={{
+						color : micLocalePaused ? window.style.color('yellow') :
+							(micEnabled ? window.style.primaryColor() : window.style.secondaryColor())
+					}}
 					disabled={peer.peerAudioInProgress}
 					className={classes.buttons}
 					onClick={(e) =>

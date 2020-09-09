@@ -2,20 +2,32 @@
 	--peer-shadow: 0px 1px 5px 0px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 3px 1px -2px rgba(0, 0, 0, 0.12);
 	--peer-border: 1px solid rgba(255, 255, 255, 0.15);
 
-	--peer-empty-avatar: url('https://ceti.systems/ceti-meet/avatar.svg');
-
 	--nuup_image: url('https://ceti.systems/ceti-meet/home-image.svg');
+
+	--background-color-dark: linear-gradient(169deg, rgba(33,47,60,1) 0%, rgba(33,47,60,1) 100%);
+	--background-color-default: linear-gradient(90deg, rgb(29, 123, 174) 0%, rgb(13, 121, 181) 100%);
+
 	--molecule_logo_image: url('https://ceti.systems/ceti-meet/compact-logo.svg');
-	--peer-bg-color: rgba(4, 28, 34, 0.7);
+	--background-color-topbar-dark: #071a28;
+	--peer-bg-color: var(--background-color-topbar-dark);
+	--background-color: var(--peer-bg-color);
+	--general-background-color: var(--peer-bg-color);
 	--peer-video-bg-color: rgba(198, 152, 152, 0.75);
 
-	--active-speaker-border-color: rgb(255, 255, 255);
-	--selected-peer-border-color: rgba(198, 152, 152, 0.75);
+	--active-speaker-border-color: 3px solid rgba(74, 179, 5, 0.6);
+	--selected-peer-border-color: 4px solid rgba(233, 135, 98, 0.7);
+	--avatar-background-color: #1d334e;
+	--avatar-me-background-color: #753047;
 	border-radius: 5px;
 }
 
 body{
 	color: #8390a2;
+	background-color: rgb(0,0,0) !important;
+	height: 100%;
+	width: 100%;
+	font-size: 16px;
+	margin: 0;
 }
 
 html
@@ -32,57 +44,43 @@ html
 	box-sizing: inherit;
 }
 
-body
-{
-	height: 100%;
-	width: 100%;
-	font-size: 16px;
-	margin: 0;
-}
-
 #ceti-meet
 {
 	height: 100%;
 	width: 100%;
+	position: fixed;
 }
 
-.erxes-embed-iframe {
+.ceti-embed-iframe {
 	margin-top: 100px !important;
 	margin-bottom: 100px !important;
 	height: 500px !important;
 }
 
-#erxes-messenger-container {
+#ceti-messenger-container {
 	left: 0;
 }
 
-.erxes-messenger-hidden>iframe {
+.ceti-messenger-hidden>iframe {
 	width: 0 !important;
 	height: 0 !important;
 }
 
-#erxes-messenger-iframe {
+#ceti-messenger-iframe {
 	left: 24px;
 }
 
-#erxes-messenger-container:after {
+#ceti-messenger-container:after {
 	left: -300px;
 	transform: scaleX(-1);
 }
 
-#erxes-messenger-container.erxes-messenger-shown:after {
+#ceti-messenger-container.ceti-messenger-shown:after {
 	left: -20px;
 }
 
 @media only screen and (max-width: 500px) {
-	#erxes-messenger-iframe {
+	#ceti-messenger-iframe {
 		left: -5px !important;
-		/*bottom: 30px !important;
-		top: 0 !important;*/
-		/*height: calc(100% - 30px) !important;*/
 	}
-}
-
-.cookieConsent{
-	bottom: 27px !important;
 }

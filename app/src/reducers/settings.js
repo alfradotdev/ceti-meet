@@ -55,6 +55,13 @@ const settings = (state = initialState, action) =>
 			return { ...state, displayName };
 		}
 
+		case 'SET_MEET_DESCRIPTION':
+		{
+			const { meetDescription } = action.payload;
+
+			return { ...state, meetDescription };
+		}
+
 		case 'TOGGLE_ADVANCED_MODE':
 		{
 			const advancedMode = !state.advancedMode;
