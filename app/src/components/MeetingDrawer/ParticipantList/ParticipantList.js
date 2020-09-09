@@ -1,7 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import {
-	participantListSelector,
 	makePermissionSelector
 } from '../../Selectors';
 import { permissions } from '../../../permissions';
@@ -15,6 +14,8 @@ import ListPeer from './ListPeer';
 import ListMe from './ListMe';
 import ListModerator from './ListModerator';
 import Volume from '../../Containers/Volume';
+import * as appPropTypes from '../../appPropTypes';
+import Pagination from '../../Controls/Pagination';
 
 const styles = (theme) =>
 	({
@@ -78,11 +79,25 @@ class ParticipantList extends React.PureComponent
 			roomClient,
 			advancedMode,
 			isModerator,
-			participants,
-			spotlights,
 			selectedPeerId,
-			classes
+			classes,
+			room,
+			peers
 		} = this.props;
+
+		const peersPaged = window.meetingsManage.paginate(Object.keys(peers), window.pageSize);
+
+		let pItems = [];
+
+		window['peerPaginated'] = peersPaged ? peersPaged.length : 0;
+
+		if (typeof peersPaged != 'undefined')
+		{
+			if (typeof peersPaged[room.currentPage] != 'undefined')
+			{
+				pItems = peersPaged[room.currentPage];
+			}
+		}
 
 		return (
 			<div className={classes.root} ref={(node) => { this.node = node; }}>
@@ -114,38 +129,31 @@ class ParticipantList extends React.PureComponent
 						/>
 					</li>
 					<Flipper
-						flipKey={participants}
+						flipKey={pItems}
 					>
-						{ participants.map((peer) => (
-							<Flipped key={peer.id} flipId={peer.id}>
+						{ pItems.map((peerId) => (
+							<Flipped key={peerId} flipId={peerId}>
 								<li
-									key={peer.id}
+									key={peerId}
 									className={classnames(classes.listItem, {
-										selected : peer.id === selectedPeerId
+										selected : peerId === selectedPeerId
 									})}
-									onClick={() => roomClient.setSelectedPeer(peer.id)}
+									onClick={() => roomClient.setSelectedPeer(peerId)}
 								>
-									{ spotlights.includes(peer.id) ?
-										<ListPeer
-											id={peer.id}
-											advancedMode={advancedMode}
-											isModerator={isModerator}
-											spotlight
-										>
-											<Volume small id={peer.id} />
-										</ListPeer>
-										:
-										<ListPeer
-											id={peer.id}
-											advancedMode={advancedMode}
-											isModerator={isModerator}
-										/>
-									}
+									<ListPeer
+										id={peerId}
+										advancedMode={advancedMode}
+										isModerator={isModerator}
+										spotlight
+									>
+										<Volume small id={peerId} />
+									</ListPeer>
 								</li>
 							</Flipped>
 						))}
 					</Flipper>
 				</ul>
+				<Pagination custom/>
 			</div>
 		);
 	}
@@ -153,13 +161,13 @@ class ParticipantList extends React.PureComponent
 
 ParticipantList.propTypes =
 {
+	room           : appPropTypes.Room.isRequired,
 	roomClient     : PropTypes.any.isRequired,
 	advancedMode   : PropTypes.bool,
 	isModerator    : PropTypes.bool,
-	participants   : PropTypes.array,
-	spotlights     : PropTypes.array,
 	selectedPeerId : PropTypes.string,
-	classes        : PropTypes.object.isRequired
+	classes        : PropTypes.object.isRequired,
+	peers          : PropTypes.object.isRequired
 };
 
 const makeMapStateToProps = () =>
@@ -169,10 +177,10 @@ const makeMapStateToProps = () =>
 	const mapStateToProps = (state) =>
 	{
 		return {
+			room           : state.room,
 			isModerator    : hasPermission(state),
-			participants   : participantListSelector(state),
-			spotlights     : state.room.spotlights,
-			selectedPeerId : state.room.selectedPeerId
+			selectedPeerId : state.room.selectedPeerId,
+			peers          : state.peers
 		};
 	};
 

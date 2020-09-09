@@ -25,7 +25,7 @@ class RecentMeetings extends React.Component
 	{
 		super(props);
 
-		this.meetings = window.MeetingManage.getRecentMeetings();
+		this.meetings = window.meetingsManage.getRecentMeetings();
 
 		this.saved = false;
 		this.state = {
@@ -40,7 +40,7 @@ class RecentMeetings extends React.Component
 
 	  	const { saved } = this.state;
 
-		window.MeetingManage.setToFavorite(roomId).then(() =>
+		window.meetingsManage.setToFavorite(roomId).then(() =>
 		{
 			this.saved = true;
 			this.setState({ saved });

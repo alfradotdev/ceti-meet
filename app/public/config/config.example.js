@@ -125,7 +125,7 @@ var config =
 		 */
 		autoMuteThreshold    : 4,
 		background           : 'https://ceti.systems/ceti-meet/chat-background.svg',
-		defaultLayout        : 'democratic', // democratic, filmstrip
+		defaultLayout        : 'democratic', // democratic, speakerView
 		// If true, will show media control buttons in separate
 		// control bar, not in the ME container.
 		buttonControlBar     : true,

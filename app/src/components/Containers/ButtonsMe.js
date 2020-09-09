@@ -91,14 +91,11 @@ const ButtonsMe = (props) =>
 				<React.Fragment>
 					<Tooltip
 						title={micTip}
-						placement={smallScreen ? 'top' : 'left'}
+						placement={smallScreen ? 'top' : 'right'}
 					>
 						<ButtonControl
 							boxSize={boxSize}
-							areaLabel={intl.formatMessage({
-								id             : 'device.muteAudio',
-								defaultMessage : 'Mute audio'
-							})}
+							areaLabel={micTip}
 							color={micState === 'on' ? 'default' : 'secondary'}
 							disabled={!me.canSendMic || me.audioInProgress}
 							onClick={() =>
@@ -122,14 +119,11 @@ const ButtonsMe = (props) =>
 					</Tooltip>
 					<Tooltip
 						title={webcamTip}
-						placement={smallScreen ? 'top' : 'left'}
+						placement={smallScreen ? 'top' : 'right'}
 					>
 						<ButtonControl
 							boxSize={boxSize}
-							areaLabel={intl.formatMessage({
-								id             : 'device.startVideo',
-								defaultMessage : 'Start video'
-							})}
+							areaLabel={webcamTip}
 							disabled={!me.canSendWebcam || me.webcamInProgress}
 							color={webcamState === 'on' ? 'default' : 'secondary'}
 							onClick={() =>
@@ -142,18 +136,14 @@ const ButtonsMe = (props) =>
 					{me.browser.platform !== 'mobile' &&
 						<Tooltip
 							title={screenTip}
-							placement={smallScreen ? 'top' : 'left'}
+							placement={smallScreen ? 'top' : 'right'}
 							open={screenShareTooltipOpen}
 							onClose={screenShareTooltipHandleClose}
 							onOpen={screenShareTooltipHandleOpen}
 						>
 							<ButtonControl
 								boxSize={boxSize}
-								title={webcamTip}
-								areaLabel={intl.formatMessage({
-									id             : 'device.startScreenSharing',
-									defaultMessage : 'Start screen sharing'
-								})}
+								areaLabel={screenTip}
 								color={screenState === 'on' ? 'primary' : 'default'}
 								disabled={!canShareScreen || !me.canShareScreen || me.screenShareInProgress}
 								onClick={() =>
@@ -173,8 +163,11 @@ const ButtonsMe = (props) =>
 
 			{((webcamProducer || screenProducer) && !window.style.isMinContainer(boxSize) && !autoHideControls) &&
 				<Tooltip
-					title={screenTip}
-					placement={smallScreen ? 'top' : 'left'}
+					title={intl.formatMessage({
+						id             : 'label.fullscreen',
+						defaultMessage : 'Fullscreen'
+					})}
+					placement={smallScreen ? 'top' : 'right'}
 				>
 					<ButtonControl
 						boxSize={boxSize}

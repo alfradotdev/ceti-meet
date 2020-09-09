@@ -101,7 +101,7 @@ const styles = (theme) =>
 		}
 	});
 
-class Filmstrip extends React.PureComponent
+class SpeakerView extends React.PureComponent
 {
 	constructor(props)
 	{
@@ -155,11 +155,8 @@ class Filmstrip extends React.PureComponent
 	updateDimensions = () =>
 	{
 		const {
-			toolbarsVisible,
-			permanentTopBar,
 			boxes,
 			aspectRatio,
-			permanentHideTopBar
 		} = this.props;
 
 		const newState = {};
@@ -173,9 +170,8 @@ class Filmstrip extends React.PureComponent
 
 		// Grid is:
 		// 4/5 speaker
-		// 1/5 filmstrip
-		const availableSpeakerHeight = (root.clientHeight * 0.83) -
-			((toolbarsVisible || permanentTopBar) && !permanentHideTopBar ? TOP_V : 0);
+		// 1/5 speakerView
+		const availableSpeakerHeight = (root.clientHeight * 0.83) - PADDING_V;
 
 		const availableFilmstripHeight = root.clientHeight * 0.17;
 
@@ -300,27 +296,13 @@ class Filmstrip extends React.PureComponent
 			height : this.state.filmStripHeight
 		};
 
-		const meIdentifier = `${myId}filmstrip`;
-		const activePeerIdentifier = `${activePeerId}filmstrip-speaker`;
+		const meIdentifier = `${myId}speakerView`;
+		const activePeerIdentifier = `${activePeerId}speakerView-speaker`;
 
 		if (typeof window.currentPage == 'undefined')
 		{
 			window.currentPage = 0;
 		}
-
-		const paginate = (arr, size) =>
-		{
-			return arr.reduce((acc, val, i) =>
-			{
-				const idx = Math.floor(i / size);
-
-				const page = acc[idx] || (acc[idx] = []);
-
-				page.push(val);
-
-				return acc;
-			}, []);
-		};
 
 		window.pageSize = document.body.clientWidth / BOX_SIZE.minWidth;
 
@@ -331,7 +313,7 @@ class Filmstrip extends React.PureComponent
 			showScroll = true;
 		}
 
-		const peersPaged = paginate(Object.keys(peers), window.pageSize);
+		const peersPaged = window.meetingsManage.paginate(Object.keys(peers), window.pageSize);
 
 		let pItems = {};
 
@@ -362,6 +344,9 @@ class Filmstrip extends React.PureComponent
 					}
 					pItems.unshift(lastSpeaker);
 				}
+
+				if(pItems)
+					window.pItems = pItems;
 			}
 		}
 
@@ -415,7 +400,7 @@ class Filmstrip extends React.PureComponent
 							{
 								if (pItems.find((spotlightsElement) => spotlightsElement === peerId))
 								{
-									const peerIdentifier = `${peerId}filmstrip`;
+									const peerIdentifier = `${peerId}speakerView`;
 
 									return (
 										<Grid key={peerId} item>
@@ -465,7 +450,7 @@ class Filmstrip extends React.PureComponent
 	}
 }
 
-Filmstrip.propTypes = {
+SpeakerView.propTypes = {
 	room                : appPropTypes.Room.isRequired,
 	roomClient          : PropTypes.any.isRequired,
 	activeSpeakerId     : PropTypes.string,
@@ -533,4 +518,4 @@ export default withRoomContext(connect(
 			);
 		}
 	}
-)(withStyles(styles, { withTheme: true })(Filmstrip)));
+)(withStyles(styles, { withTheme: true })(SpeakerView)));

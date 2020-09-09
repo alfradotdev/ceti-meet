@@ -31,14 +31,14 @@ class SavedMeetings extends React.Component
 
 	loadMeetings()
 	{
-		this.meetings = window.MeetingManage.getFavoriteMeetings();
+		this.meetings = window.meetingsManage.getFavoriteMeetings();
 	}
 
 	deleteMeeting(meet)
 	{
 		const { meetings } = this.state;
 
-		window.MeetingManage.deleteMeet(meet, window.MeetingManage.FAVORITE_KEY).then(() =>
+		window.meetingsManage.deleteMeet(meet, window.meetingsManage.FAVORITE_KEY).then(() =>
 		{
 			this.loadMeetings();
 			this.setState(meetings);

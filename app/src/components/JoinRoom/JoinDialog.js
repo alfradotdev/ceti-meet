@@ -98,7 +98,7 @@ const JoinDialog = ({
 	const joinMeet = () =>
 	{
 		window.currentMeet = roomId;
-		window.MeetingManage.updateMeet({
+		window.meetingsManage.updateMeet({
 			name : roomId, description : meetDescription, joined : new Date()
 		});
 		roomClient.join({ roomId, joinVideo: false });

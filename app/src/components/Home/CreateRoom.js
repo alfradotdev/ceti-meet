@@ -88,6 +88,11 @@ const CreateRoom = ({ changeMeetDescription }) =>
 		setRoomId(fnRoomId, fnName);
 	};
 
+	const defaultMeetingName = intl.formatMessage({
+		id             : 'room.defaultMeetingName',
+		defaultMessage : 'Collaborative Meeting'
+	});
+
 	return (
 		<div>
 			<NuupTitle/>
@@ -108,12 +113,12 @@ const CreateRoom = ({ changeMeetDescription }) =>
 								event.stopPropagation();
 								const { value } = event.target;
 
-								fnSetRoomId(value.toLowerCase(), name, 'Collaborative Meeting');
+								fnSetRoomId(value.toLowerCase(), name, defaultMeetingName);
 							}}
 							onClick={(event) =>
 							{
 								event.stopPropagation();
-								fnSetRoomId(roomId, name, 'Collaborative Meeting');
+								fnSetRoomId(roomId, name, defaultMeetingName);
 							}}
 							value={roomId}
 							label={intl.formatMessage({

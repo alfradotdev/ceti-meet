@@ -179,4 +179,18 @@ class MeetingsManage
 
 		return typeof meet == 'object' ? meet.hasOwnProperty('name') && meet.hasOwnProperty('description') && meet.hasOwnProperty('joined') : false;
 	}
+
+	paginate = (arr, size) =>
+	{
+		return arr.reduce((acc, val, i) =>
+		{
+			const idx = Math.floor(i / size);
+
+			const page = acc[idx] || (acc[idx] = []);
+
+			page.push(val);
+
+			return acc;
+		}, []);
+	};
 }

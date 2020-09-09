@@ -76,7 +76,7 @@ const Logo = (props) =>
 		withTitle
 	} = props;
 
-	const currentMeet = window.MeetingManage.currentMeetDescription();
+	const currentMeet = window.meetingsManage.currentMeetDescription();
 
 	let segmentTitle=[];
 

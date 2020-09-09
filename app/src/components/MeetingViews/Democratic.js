@@ -209,23 +209,9 @@ class Democratic extends React.PureComponent
 		window.boxHeight = style.peerHeight;
 		window.boxWidth = style.peerWidth;
 
-		const paginate = (arr, size) =>
-		{
-			return arr.reduce((acc, val, i) =>
-			{
-				const idx = Math.floor(i / size);
-
-				const page = acc[idx] || (acc[idx] = []);
-
-				page.push(val);
-
-				return acc;
-			}, []);
-		};
-
 		window.pageSize = window.config.lastN;
 
-		const peersPaged = paginate(Object.keys(peers), window.pageSize);
+		const peersPaged = window.meetingsManage.paginate(Object.keys(peers), window.pageSize);
 
 		let pItems = null;
 
@@ -238,6 +224,9 @@ class Democratic extends React.PureComponent
 				pItems = peersPaged[room.currentPage];
 			}
 		}
+
+		if(pItems)
+			window.pItems = pItems;
 
 		const itemsCount = (pItems ? pItems.length : 0) + 1;
 

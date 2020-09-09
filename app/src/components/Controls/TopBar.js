@@ -50,6 +50,7 @@ import MoreIcon from '@material-ui/icons/MoreVert';
 import Divider from '@material-ui/core/Divider';
 import ViewComfyIcon from '@material-ui/icons/ViewComfy';
 import CallToActionIcon from '@material-ui/icons/CallToAction';
+import PhoneForwardedSharpIcon from '@material-ui/icons/PhoneForwardedSharp';
 
 const styles = (theme) =>
 	({
@@ -331,10 +332,10 @@ const TopBar = (props) =>
 	});
 
 	const layoutButton = fnButton({
-		id             : `tooltip.${room.mode === 'filmstrip' ? 'Grid View' : 'Speaker View'}`,
-		defaultMessage : `${room.mode === 'filmstrip' ? 'Grid View' : 'Speaker View'}`,
-		onClick        : () => { handleChangeMode(room.mode === 'democratic' ? 'filmstrip' : 'democratic'); },
-		icon           : <Badge color='primary'>{room.mode === 'filmstrip' ? <ViewComfyIcon /> : <CallToActionIcon />}</Badge>,
+		id             : `tooltip.${room.mode === 'speakerView' ? 'grid' : 'speaker'}View`,
+		defaultMessage : `${room.mode === 'speakerView' ? 'Grid' : 'Speaker'} View`,
+		onClick        : () => { handleChangeMode(room.mode === 'speakerView' ? 'democratic' : 'speakerView'); },
+		icon           : <Badge color='primary'>{room.mode === 'speakerView' ? <ViewComfyIcon /> : <CallToActionIcon />}</Badge>,
 		style         	: {
 			transform : `scale(1.1) rotate(${!room.permanentHideTopBar ? '180' : '0'}deg)`
 		}
@@ -355,7 +356,7 @@ const TopBar = (props) =>
 	});
 
 	const changeTheme = fnButton({
-		id             : `tooltip.${window.getTheme()}` === 'dark' ? 'defaultTheme' : 'darkTheme',
+		id             : `tooltip.${window.getTheme() === 'dark' ? 'default' : 'dark'}Theme`,
 		defaultMessage : window.getTheme() === 'dark' ? 'Default Theme' : 'Dark Theme',
 		onClick        : () =>
 		{
@@ -366,13 +367,12 @@ const TopBar = (props) =>
 	});
 
 	const hideTopBar = fnButton({
-		id             : 'tooltip.hideTopBar',
-		defaultMessage : 'Hide to bar',
+		id             : `tooltip.${room.permanentHideTopBar ? 'show' : 'hide'}TopBar`,
+		defaultMessage : `${room.permanentHideTopBar ? 'Show' : 'Hide'} top bar`,
 		onClick        : () => { setPermanentHideTopBar(!room.permanentHideTopBar); },
 		icon           : room.permanentHideTopBar ? <ExpandMoreIcon/> : <ExpandLessIcon/>,
 		style         	: {
-			marginLeft : '-20px',
-			opacity    : room.permanentHideTopBar ? 0.3 : 1
+			marginLeft : '-20px'
 		}
 	});
 
@@ -393,7 +393,7 @@ const TopBar = (props) =>
 
 	const autoHideControlsButton = fnButton({
 		id             : `tooltip.${settings.hiddenControls ? 'show' : 'hidden'}Control`,
-		defaultMessage : `${settings.hiddenControls ? 'Show' : 'Hidden' } Control`,
+		defaultMessage : `${settings.hiddenControls ? 'Show' : 'Hidden' } Controls`,
 		onClick        : () => { onToggleHiddenControls(); },
 		icon           : <TuneIcon/>
 	});
@@ -435,7 +435,7 @@ const TopBar = (props) =>
 		id             : 'tooltip.leave',
 		defaultMessage : 'Leave',
 		onClick        : () => { roomClient.close(); },
-		icon           : <ShareIcon/>
+		icon           : <PhoneForwardedSharpIcon/>
 	});
 
 	const fullScreen = fnButton({
@@ -446,8 +446,8 @@ const TopBar = (props) =>
 	});
 
 	const lockRoom = fnButton({
-		id             : `tooltip.${room.locked ? 'unLockRoom' : 'lockRoom'}`,
-		defaultMessage : `${room.locked ? 'Unlock Room' : 'Lock Room'}`,
+		id             : `tooltip.${room.locked ? 'unLock' : 'lock'}Room`,
+		defaultMessage : `${room.locked ? 'Unlock' : 'Lock'} Room`,
 		onClick        : () => { room.locked ? roomClient.unlockRoom() : roomClient.lockRoom(); },
 		icon           : room.locked ? <LockIcon/> : <LockOpenIcon/>
 	});

@@ -31,6 +31,9 @@ const styles = () =>
 			'& .MuiPaginationItem-root' : {
 				color  : 'white',
 				border : '1px solid rgba(100,100,100,0.8)'
+			},
+			'&.custom .MuiPaginationItem-root' : {
+				color : 'black !important'
 			}
 		}
 	});
@@ -41,7 +44,8 @@ const Pagination = (props) =>
 		room,
 		classes,
 		setCurrentPage,
-		permanentTopBar
+		permanentTopBar,
+		custom
 	} = props;
 
 	const setPaginate = (page) =>
@@ -59,7 +63,8 @@ const Pagination = (props) =>
 			{window.peerPaginated > 1 &&
 				<div className={classnames(
 					classes.root,
-					room.toolbarsVisible || permanentTopBar ? classes.show : classes.hide
+					room.toolbarsVisible || permanentTopBar ? classes.show : classes.hide,
+					custom ? 'custom' : null
 				)}
 				>
 					<Pag
@@ -85,7 +90,8 @@ Pagination.propTypes =
 	classes         : PropTypes.object.isRequired,
 	theme           : PropTypes.object.isRequired,
 	setCurrentPage  : PropTypes.func.isRequired,
-	permanentTopBar : PropTypes.bool.isRequired
+	permanentTopBar : PropTypes.bool.isRequired,
+	custom          	: PropTypes.bool
 };
 
 const makeMapStateToProps = () =>

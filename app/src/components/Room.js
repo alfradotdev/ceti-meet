@@ -13,7 +13,7 @@ import Hidden from '@material-ui/core/Hidden';
 import Notifications from './Notifications/Notifications';
 import MeetingDrawer from './MeetingDrawer/MeetingDrawer';
 import Democratic from './MeetingViews/Democratic';
-import Filmstrip from './MeetingViews/Filmstrip';
+import SpeakerView from './MeetingViews/SpeakerView';
 import AudioPeers from './PeerAudio/AudioPeers';
 import FullScreenView from './VideoContainers/FullScreenView';
 import VideoWindow from './VideoWindow/VideoWindow';
@@ -177,8 +177,8 @@ class Room extends React.PureComponent
 
 		const View =
 		{
-			filmstrip  : Filmstrip,
-			democratic : Democratic
+			speakerView : SpeakerView,
+			democratic  : Democratic
 		}[room.mode];
 
 		const container = window !== undefined ? window.document.body : undefined;
@@ -211,7 +211,6 @@ class Room extends React.PureComponent
 					fullscreen={this.state.fullscreen}
 					onFullscreen={this.handleToggleFullscreen}
 				/>
-
 
 				{ (browser.platform === 'mobile' || drawerOverlayed) ?
 					<nav>

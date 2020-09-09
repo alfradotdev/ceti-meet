@@ -345,14 +345,14 @@ export default class RoomClient
 						break;
 					}
 
-					case '2': // Set filmstrip view
+					case '2': // Set speakerView view
 					{
-						store.dispatch(roomActions.setDisplayMode('filmstrip'));
+						store.dispatch(roomActions.setDisplayMode('speakerView'));
 						store.dispatch(requestActions.notify(
 							{
 								text : intl.formatMessage({
-									id             : 'room.setFilmStripView',
-									defaultMessage : 'Changed layout to filmstrip view'
+									id             : 'room.setSpeakerView',
+									defaultMessage : 'Changed layout to speaker view'
 								})
 							}));
 						break;

@@ -44,7 +44,6 @@
 			}
 
 			window.getTheme = function getTheme(){
-				//window.setTheme();
 				let theme = typeof(Storage) !== 'undefined' ? localStorage.getItem('theme') : 'dark';
 				return typeof theme != "undefined" && theme != null && theme !== 'null' ? theme : 'dark';
 			}
@@ -64,9 +63,10 @@
 				}[['dark', 'default'].includes(theme) ? theme : 'dark']
 			}
 
-			window.MeetingManage = new MeetingsManage();
+			window.meetingsManage = new MeetingsManage();
 			window.avatar = new Avatar();
 			window.style = new Styles();
+			window.peersPage = [];
 
 			var fallbackCall = function() {
 				document.body.innerHTML = fallback;
