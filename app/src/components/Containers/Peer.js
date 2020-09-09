@@ -7,7 +7,6 @@ import * as appPropTypes from '../appPropTypes';
 import { withRoomContext } from '../../RoomContext';
 import { withStyles } from '@material-ui/core/styles';
 import * as roomActions from '../../actions/roomActions';
-import { FormattedMessage } from 'react-intl';
 import VideoView from '../VideoContainers/VideoView';
 import SmallVideoView from '../VideoContainers/SmallVideoView';
 import TopLayer from '../VideoContainers/TopLayer';
@@ -85,7 +84,6 @@ const Peer = (props) =>
 		micConsumer,
 		webcamConsumer,
 		screenConsumer,
-		extraVideoConsumers,
 		style,
 		smallContainer,
 		windowConsumer,
@@ -171,17 +169,6 @@ const Peer = (props) =>
 		/>
 	);
 
-	const videoPaused = (
-		<div className={classes.videoInfo}>
-			<p>
-				<FormattedMessage
-					id='room.videoPaused'
-					defaultMessage='This video is paused'
-				/>
-			</p>
-		</div>
-	);
-
 	return (
 		<React.Fragment>
 			<div
@@ -236,7 +223,7 @@ Peer.propTypes =
 	toggleConsumerWindow     : PropTypes.func.isRequired,
 	classes                  : PropTypes.object.isRequired,
 	noSelectOnSpeaker       	: PropTypes.bool.isRequired,
-	autoHideControls	: PropTypes.bool
+	autoHideControls        	: PropTypes.bool
 };
 
 const makeMapStateToProps = (initialState, { id }) =>

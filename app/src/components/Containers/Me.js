@@ -13,7 +13,6 @@ import * as appPropTypes from '../appPropTypes';
 import { useIntl, FormattedMessage } from 'react-intl';
 import VideoView from '../VideoContainers/VideoView';
 import SmallVideoView from '../VideoContainers/SmallVideoView';
-import ExtraVideo from '../VideoContainers/ExtraVideo';
 import useMediaQuery from '@material-ui/core/useMediaQuery';
 import * as roomActions from '../../actions/roomActions';
 import Avatar from '../VideoContainers/Avatar';
@@ -146,7 +145,6 @@ const Me = (props) =>
 		micProducer,
 		webcamProducer,
 		screenProducer,
-		extraVideoProducers,
 		canShareScreen,
 		transports,
 		noiseVolume,
@@ -513,7 +511,6 @@ Me.propTypes =
 		micProducer              : appPropTypes.Producer,
 		webcamProducer           : appPropTypes.Producer,
 		screenProducer           : appPropTypes.Producer,
-		extraVideoProducers      : PropTypes.arrayOf(appPropTypes.Producer),
 		style                    : PropTypes.object,
 		smallContainer           : PropTypes.bool,
 		canShareScreen           : PropTypes.bool.isRequired,

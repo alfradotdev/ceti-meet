@@ -156,7 +156,7 @@ class SpeakerView extends React.PureComponent
 	{
 		const {
 			boxes,
-			aspectRatio,
+			aspectRatio
 		} = this.props;
 
 		const newState = {};
@@ -345,7 +345,7 @@ class SpeakerView extends React.PureComponent
 					pItems.unshift(lastSpeaker);
 				}
 
-				if(pItems)
+				if (pItems)
 					window.pItems = pItems;
 			}
 		}
@@ -421,6 +421,14 @@ class SpeakerView extends React.PureComponent
 										</Grid>
 									);
 								}
+								else
+								{
+									return ('');
+								}
+							}
+							else
+							{
+								return ('');
 							}
 						})}
 					</Grid>

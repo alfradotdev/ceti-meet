@@ -27,7 +27,6 @@ import AccountCircle from '@material-ui/icons/AccountCircle';
 import FullScreenIcon from '@material-ui/icons/Fullscreen';
 import FullScreenExitIcon from '@material-ui/icons/FullscreenExit';
 import SecurityIcon from '@material-ui/icons/Security';
-import VideoCallIcon from '@material-ui/icons/VideoCall';
 import Tooltip from '@material-ui/core/Tooltip';
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
 import InfoIcon from '@material-ui/icons/Info';
@@ -261,7 +260,6 @@ const TopBar = (props) =>
 		setMeetingTheme,
 		setPermanentHideTopBar,
 		setShareOpen,
-		setExtraVideoOpen,
 		setAboutOpen,
 		setLockDialogOpen,
 		openUsersTab,
