@@ -54,7 +54,7 @@ class SavedMeetings extends React.Component
 				{this.meetings.length === 0 &&
 				<Alert severity='info'>
 					<FormattedMessage
-						id='meet.recentMeetings'
+						id='meet.emptySavedMeetings'
 						defaultMessage='No saved meetings'
 					/>
 				</Alert>

@@ -1,6 +1,6 @@
 import React from 'react';
 import classnames from 'classnames';
-import { FormattedMessage, useIntl } from 'react-intl';
+import { useIntl } from 'react-intl';
 import Tooltip from '@material-ui/core/Tooltip';
 import IconButton from '@material-ui/core/IconButton';
 import VideoIcon from '@material-ui/icons/Videocam';
@@ -24,7 +24,8 @@ export default function ExtraVideo(props)
 		advancedMode,
 		me,
 		videoVisible,
-		mirror
+		mirror,
+		avatar
 	} = props.options;
 
 	const intl = useIntl();
@@ -63,18 +64,6 @@ export default function ExtraVideo(props)
 			style={spacingStyle}
 		>
 			<div className={classes.viewContainer} style={style}>
-				<p className={
-					classnames(
-						classes.meTag,
-						hover ? 'hover' : null,
-						smallContainer ? 'smallContainer' : null
-					)}
-				>
-					<FormattedMessage
-						id='room.me'
-						defaultMessage='ME'
-					/>
-				</p>
 				<div
 					className={classnames(
 						classes.controls,
@@ -143,6 +132,8 @@ export default function ExtraVideo(props)
 						}
 					</Tooltip>
 				</div>
+
+				{avatar}
 
 				<VideoView
 					isMe

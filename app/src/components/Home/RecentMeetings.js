@@ -66,7 +66,7 @@ class RecentMeetings extends React.Component
 				{this.meetings.length === 0 &&
 					<Alert severity='info'>
 						<FormattedMessage
-							id='room.emptyRecentMeetings'
+							id='meet.emptyRecentMeetings'
 							defaultMessage='No recent meetings'
 						/>
 					</Alert>

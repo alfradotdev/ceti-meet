@@ -498,31 +498,6 @@ const Me = (props) =>
 					}
 				</div>
 			</div>
-
-			{ extraVideoProducers.map((producer) =>
-			{
-				return (
-					<ExtraVideo
-						options={{
-							producer       : producer,
-							hover          : hover,
-							activeSpeaker  : activeSpeaker,
-							setHover       : setHover(),
-							spacingStyle   : spacingStyle,
-							classes        : classes,
-							style          : style,
-							smallContainer : smallContainer,
-							settings       : settings,
-							webcamTip      : webcamTip,
-							roomClient     : roomClient,
-							advancedMode   : advancedMode,
-							me             : me,
-							videoVisible   : videoVisible,
-							mirror         : mirror
-						}}
-					/>
-				);
-			})}
 		</React.Fragment>
 	);
 };

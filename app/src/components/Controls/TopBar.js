@@ -417,12 +417,12 @@ const TopBar = (props) =>
 		icon           : <InfoIcon/>
 	});
 
-	const addVideo = fnButton({
+	/* const addVideo = fnButton({
 		id             : 'room.label.addVideo',
 		defaultMessage : 'Add video',
 		onClick        : () => { setExtraVideoOpen(!room.extraVideoOpen); },
 		icon           : <VideoCallIcon/>
-	});
+	});*/
 
 	const shareMeet = fnButton({
 		id             : 'tooltip.shareMeet',
@@ -493,7 +493,6 @@ const TopBar = (props) =>
 					{separateControlsButton.menuIcon}
 					{autoHideControlsButton.menuIcon}
 					{aspectRatio.menuIcon}
-					{addVideo.menuIcon}
 				</React.Fragment>
 			}
 

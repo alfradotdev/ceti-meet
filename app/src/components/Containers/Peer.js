@@ -214,27 +214,6 @@ const Peer = (props) =>
 					}
 				</div>
 			</div>
-
-			{ extraVideoConsumers.map((consumer) =>
-			{
-				return (
-					<div key={consumer.id}
-						className={
-							classnames(
-								classes.root,
-								'webcam',
-								activeSpeaker ? 'active-speaker' : null
-							)
-						}
-						style={rootStyle}
-					>
-						<div className={classnames(classes.viewContainer)}>
-							{ !videoVisible && videoPaused }
-							{fnVideoView(webcamConsumer, peer, videoVisible, true)}
-						</div>
-					</div>
-				);
-			})}
 		</React.Fragment>
 	);
 };
