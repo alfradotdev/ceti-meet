@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import * as appPropTypes from '../appPropTypes';
@@ -32,6 +32,9 @@ const styles = () =>
 				color  : 'white',
 				border : '1px solid rgba(100,100,100,0.8)'
 			},
+			'&.focus .MuiPaginationItem-root.Mui-selected' : {
+				backgroundColor : 'rgba(245, 0, 87, 0.12) !important'
+			},
 			'&.custom .MuiPaginationItem-root' : {
 				color : 'black !important'
 			}
@@ -47,6 +50,8 @@ const Pagination = (props) =>
 		permanentTopBar,
 		custom
 	} = props;
+
+	const [ focus, setFocus ] = useState(false);
 
 	const setPaginate = (page) =>
 	{
@@ -64,7 +69,8 @@ const Pagination = (props) =>
 				<div className={classnames(
 					classes.root,
 					room.toolbarsVisible || permanentTopBar ? classes.show : classes.hide,
-					custom ? 'custom' : null
+					custom ? 'custom' : null,
+					focus ? 'focus' : null
 				)}
 				>
 					<Pag
@@ -72,7 +78,7 @@ const Pagination = (props) =>
 						variant='outlined'
 						shape='rounded'
 						color='secondary'
-						defaultPage={room.currentPage + 1}
+						onFocus={() => setFocus(true)}
 						onChange={(event, page) =>
 						{
 							setPaginate(page - 1);
@@ -91,7 +97,7 @@ Pagination.propTypes =
 	theme           : PropTypes.object.isRequired,
 	setCurrentPage  : PropTypes.func.isRequired,
 	permanentTopBar : PropTypes.bool.isRequired,
-	custom          	: PropTypes.bool
+	custom         	: PropTypes.bool
 };
 
 const makeMapStateToProps = () =>
